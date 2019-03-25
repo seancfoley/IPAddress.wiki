@@ -1,4 +1,4 @@
 # IPAddress
 
-Sample code
+[Code examples](samples)
 
