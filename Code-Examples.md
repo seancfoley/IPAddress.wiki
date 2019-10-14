@@ -1,4 +1,94 @@
-[Checking if multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
+[Iterate through Subnet](#iterate-through-subnet)  
+[Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
+[Convert to Binary String](#convert-to-binary-string)  
+[Check if Multicast](#check-if-multicast)
+
+### Iterate through Subnet
+Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
+
+	show("192.168.5.0/24");
+
+	static void show(String subnetStr) throws AddressStringException {
+		iterateAll(new IPAddressString(subnetStr).toAddress(), 3);
+	}
+	
+	static void iterateAll(IPAddress subnet, int edgeCount) {
+		BigInteger count = subnet.getCount();
+		BigInteger bigEdge = BigInteger.valueOf(edgeCount), currentCount = count;
+		int i = 0;
+		for(IPAddress addr: subnet.getIterable()) {
+			currentCount = currentCount.subtract(BigInteger.ONE);
+			if(i < edgeCount) { // initial values
+				System.out.println(++i + ": " + addr);
+			} else if(currentCount.compareTo(bigEdge) < 0) { // end values
+				System.out.println(count.subtract(currentCount) + ": " + addr);
+			} else if(i == edgeCount) {
+				System.out.println("skipping...");
+				i++;
+			}
+		}
+	}
+
+Output:
+
+    1: 192.168.5.0/24
+    2: 192.168.5.1/24
+    3: 192.168.5.2/24
+    skipping...
+    254: 192.168.5.253/24
+    255: 192.168.5.254/24
+    256: 192.168.5.255/24
+
+### Iterate through Subnet Boundaries
+
+	show("2001:db8:abcd:0012::/64");
+
+	static void show(String subnetStr) throws AddressStringException {
+		iterateEdges(new IPAddressString(subnetStr).toAddress(), 3);
+	}
+	
+	static void iterateEdges(IPAddress subnet, int edgeCount) {
+		if(subnet.getCount().compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
+			int i = 0;
+			for(IPAddress addr: subnet.getIterable()) {
+				System.out.println(++i + ": " + addr);
+			}
+		} else {
+			for(int increment = 0; increment < edgeCount; increment++) {
+				System.out.println((increment + 1) + ": " + subnet.getLower().increment(increment));
+			}
+			System.out.println("...skipping...");
+			BigInteger count = subnet.getCount();
+			for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
+	    			System.out.println(count.add(BigInteger.valueOf(decrement)) + ": " + subnet.getUpper().increment(decrement));
+	    		}
+		}
+	}
+
+Output:
+
+    1: 2001:db8:abcd:12::/64
+    2: 2001:db8:abcd:12::1/64
+    3: 2001:db8:abcd:12::2/64
+    ...skipping...
+    18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
+    18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
+    18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
+
+### [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
+
+	String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
+
+	IPAddressString addrStr = new IPAddressString(str);
+	IPAddress addr  = addrStr.getAddress();
+	String binaryStr = addr.toBinaryString();
+	System.out.println(binaryStr);
+
+Output:
+
+	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
+
+### [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
 
 	static void isMulticast(String addressStr) {
 		IPAddressString addrString = new IPAddressString(addressStr);
@@ -22,19 +112,5 @@ Output:
     224-239.0.0.1-5 is multicast true
     1.0.0.0/4 is multicast false
     fe::/64 is multicast false
-
-[Converting to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
-
-	String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
-
-	IPAddressString addrStr = new IPAddressString(str);
-	IPAddress addr  = addrStr.getAddress();
-	String binaryStr = addr.toBinaryString();
-	System.out.println(binaryStr);
-
-Output:
-
-	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
-
 
 
