@@ -1,12 +1,72 @@
-[Parse as Subnet or IP Address](#parse-as-subnet-or-address)  
+[Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
+[Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
+[Parse Prefixed as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
-[Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)  
 [Iterate through Subnet](#iterate-through-subnet)  
 [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 [Convert to Binary String](#convert-to-binary-string)  
 [Check if Multicast](#check-if-multicast)
 
-### Parse as Subnet or IP Address
+### Parse IP Address or Subnet String
+
+Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
+
+You can either validate using exceptions:
+
+    try {
+        IPAddressString str = new IPAddressString("::1");
+        IPAddress addr = str.toAddress();
+    } catch(AddressStringException e) {
+        // e.getMessage has validation error
+    }
+
+or checking for null:
+
+    IPAddressString str = new IPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64");
+    IPAddress addr = str.getAddress();
+    if(addr != null) {
+        // use address
+    } else {
+        AddressStringException e = str.getAddressStringException();
+        // e.getMessage has validation error
+    }
+
+
+### [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
+
+Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
+
+	check("1.2.3.4");
+	check("1.2.a.4");
+	check("::1");
+	check("[::1]");
+	check("1.2.?.4"); 
+
+	static void check(String hostStr) {
+		HostName host = new HostName(hostStr);
+		try {
+			host.validate();
+			if(host.isAddress()) {
+				System.out.println("address: " + host.asAddress());
+			} else {
+				System.out.println("host name: " + host);
+			}
+		} catch(HostNameException e) {
+			System.out.println(e.getMessage());
+		}
+	}
+
+Output:
+
+    address: 1.2.3.4
+    host name: 1.2.a.4
+    address: ::1
+    address: ::1
+    1.2.?.4 Host error: invalid character at index 4
+
+
+
+### Parse Prefixed as Subnet or IP Address
 By default, IP addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
 
 	parse("1.2.0.0/16");
@@ -52,7 +112,8 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
 
-Note that this works the same way with IPv6 addresses.
+Note that the above works the same way with IPv6 prefixed address strings.
+
 
 ### [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
 
@@ -79,38 +140,6 @@ Output:
     1::3-4:5-6 contains 1::4:5 true
     1-2::/64 contains 2:: true
     bla contains foo false
-
-### [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
-
-Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
-
-	check("1.2.3.4");
-	check("1.2.a.4");
-	check("::1");
-	check("[::1]");
-	check("1.2.?.4"); 
-
-	static void check(String hostStr) {
-		HostName host = new HostName(hostStr);
-		try {
-			host.validate();
-			if(host.isAddress()) {
-				System.out.println("address: " + host.asAddress());
-			} else {
-				System.out.println("host name: " + host);
-			}
-		} catch(HostNameException e) {
-			System.out.println(e.getMessage());
-		}
-	}
-
-Output:
-
-    address: 1.2.3.4
-    host name: 1.2.a.4
-    address: ::1
-    address: ::1
-    1.2.?.4 Host error: invalid character at index 4
 
 
 ### [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
