@@ -26,9 +26,6 @@ or checking for null:
     IPAddress addr = str.getAddress();
     if(addr != null) {
         // use address
-    } else {
-        AddressStringException e = str.getAddressStringException();
-        // e.getMessage has validation error
     }
 
 
