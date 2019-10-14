@@ -50,7 +50,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
 
-### Iterate through Subnet
+### [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
 
 	show("192.168.5.0/24");
