@@ -1,12 +1,13 @@
-[Parse as Subnet or Address](#parse-as-subnet-or-address)  
+[Parse as Subnet or IP Address](#parse-as-subnet-or-address)  
 [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
+[Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)  
 [Iterate through Subnet](#iterate-through-subnet)  
 [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 [Convert to Binary String](#convert-to-binary-string)  
 [Check if Multicast](#check-if-multicast)
 
-### Parse as Subnet or Address
-By default, addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
+### Parse as Subnet or IP Address
+By default, IP addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
 
 	parse("1.2.0.0/16");
 	parse("1.2.3.4/16");
@@ -76,6 +77,38 @@ Output:
     1::3-4:5-6 contains 1::4:5 true
     1-2::/64 contains 2:: true
     bla contains foo false
+
+### [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
+
+Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
+
+	check("1.2.3.4");
+	check("1.2.a.4");
+	check("::1");
+	check("[::1]");
+	check("1.2.?.4"); 
+
+	static void check(String hostStr) {
+		HostName host = new HostName(hostStr);
+		try {
+			host.validate();
+			if(host.isAddress()) {
+				System.out.println("address: " + host.asAddress());
+			} else {
+				System.out.println("host name: " + host);
+			}
+		} catch(HostNameException e) {
+			System.out.println(e.getMessage());
+		}
+	}
+
+Output:
+
+    address: 1.2.3.4
+    host name: 1.2.a.4
+    address: ::1
+    address: ::1
+    1.2.?.4 Host error: invalid character at index 4
 
 
 ### [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
