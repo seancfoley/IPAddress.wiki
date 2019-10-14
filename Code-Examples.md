@@ -52,6 +52,8 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
 
+Note that this works the same way with IPv6 addresses.
+
 ### [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
 
 	contains("10.10.20.0/30", "10.10.20.3");
