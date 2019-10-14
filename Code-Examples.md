@@ -1,7 +1,54 @@
+[Parse as Subnet or Address](#parse-as-subnet-or-address)  
 [Iterate through Subnet](#iterate-through-subnet)  
 [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 [Convert to Binary String](#convert-to-binary-string)  
 [Check if Multicast](#check-if-multicast)
+
+### Parse as Subnet or Address
+By default, addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
+
+	parse("1.2.0.0/16");
+	parse("1.2.3.4/16");
+
+	static void parse(String addressStr) {
+		IPAddress addr = new IPAddressString(addressStr).getAddress();
+		System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	}
+
+Output:
+
+    count of 1.2.0.0/16 is 65536
+    count of 1.2.3.4/16 is 1
+
+To get just the address:
+
+	parseAddress("1.2.0.0/16");
+	parseAddress("1.2.3.4/16");
+		
+	static void parseAddress(String addressStr) {
+		IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
+		System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	}
+
+Output:
+
+    count of 1.2.0.0/16 is 1
+    count of 1.2.3.4/16 is 1
+
+To get just the subnet:
+
+	parseSubnet("1.2.0.0/16");
+	parseSubnet("1.2.3.4/16");
+
+	static void parseSubnet(String addressStr) {
+		IPAddress addr = new IPAddressString(addressStr).getAddress().toPrefixBlock();
+		System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	}
+
+Output:
+
+    count of 1.2.0.0/16 is 65536
+    count of 1.2.3.4/16 is 65536
 
 ### Iterate through Subnet
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
