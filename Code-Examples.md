@@ -1,4 +1,5 @@
 [Parse as Subnet or Address](#parse-as-subnet-or-address)  
+[Check if Address is in Subnet](#check-if-address-is-in-subnet)  
 [Iterate through Subnet](#iterate-through-subnet)  
 [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 [Convert to Binary String](#convert-to-binary-string)  
@@ -49,6 +50,33 @@ Output:
 
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
+
+### [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+
+	contains("10.10.20.0/30", "10.10.20.3");
+	contains("10.10.20.0/30", "10.10.20.5");
+	contains("1::/64", "1::1");
+	contains("1::/64", "2::1");
+	contains("1::3-4:5-6", "1::4:5");   	
+	contains("1-2::/64", "2::");
+	contains("bla", "foo");
+
+	static void contains(String network, String address) {
+		IPAddressString one = new IPAddressString(network);
+		IPAddressString two = new IPAddressString(address);
+		System.out.println(one +  " contains " + two + " " + one.contains(two));
+	}
+
+Output:
+
+    10.10.20.0/30 contains 10.10.20.3 true
+    10.10.20.0/30 contains 10.10.20.5 false
+    1::/64 contains 1::1 true
+    1::/64 contains 2::1 false
+    1::3-4:5-6 contains 1::4:5 true
+    1-2::/64 contains 2:: true
+    bla contains foo false
+
 
 ### [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
