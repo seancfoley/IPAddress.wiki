@@ -264,13 +264,16 @@ List addresses at the beginning and end of a subnet's address range.
 				System.out.println(++i + ": " + addr);
 			}
 		} else {
+			IPAddress lower = subnet.getLower();
+			IPAddress upper = subnet.getUpper();
 			for(int increment = 0; increment < edgeCount; increment++) {
-				System.out.println((increment + 1) + ": " + subnet.getLower().increment(increment));
+				System.out.println((increment + 1) + ": " + lower.increment(increment));
 			}
 			System.out.println("...skipping...");
 			BigInteger count = subnet.getCount();
 			for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    			System.out.println(count.add(BigInteger.valueOf(decrement)) + ": " + subnet.getUpper().increment(decrement));
+	    			System.out.println(count.add(BigInteger.valueOf(decrement)) + ": " +
+	    				upper.increment(decrement));
 	    		}
 		}
 	}
