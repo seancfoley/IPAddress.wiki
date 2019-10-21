@@ -138,7 +138,7 @@ Output:
 
 
 ## Parse Prefixed as Subnet or IP Address
-By default, an IP address with a host of zero (or a range with boundaries with hosts of zero) are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
+By default, an IP address with a host of zero (or a range whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
 
 	parse("1.2.0.0/16"); // this is a subnet of many addresses
 	parse("1.2.3.4/16"); // this is a single address
