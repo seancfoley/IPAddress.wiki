@@ -137,10 +137,10 @@ Output:
 
 
 ## Parse Prefixed as Subnet or IP Address
-By default, IP addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
+By default, an IP address with a host of zero (or a range with boundaries with hosts of zero) are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
 
-	parse("1.2.0.0/16");
-	parse("1.2.3.4/16");
+	parse("1.2.0.0/16"); // this is a subnet of many addresses
+	parse("1.2.3.4/16"); // this is a single address
 
 	static void parse(String addressStr) {
 		IPAddress addr = new IPAddressString(addressStr).getAddress();
@@ -152,7 +152,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 1
 
-To get just the address:
+**To get just the address:**
 
 	parseAddress("1.2.0.0/16");
 	parseAddress("1.2.3.4/16");
@@ -167,7 +167,7 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-To get just the subnet:
+**To get just the subnet:**
 
 	parseSubnet("1.2.0.0/16");
 	parseSubnet("1.2.3.4/16");
