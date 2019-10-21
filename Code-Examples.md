@@ -18,16 +18,20 @@ You can either validate using exceptions:
     try {
         IPAddressString str = new IPAddressString("::1");
         IPAddress addr = str.toAddress();
+       // use address
     } catch(AddressStringException e) {
         // e.getMessage has validation error
     }
 
-or checking for null:
+Avoid exceptions, instead checking for null:
 
     IPAddressString str = new IPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64");
     IPAddress addr = str.getAddress();
     if(addr != null) {
         // use address
+    } else {
+        String errMessage = str.getAddressStringException().getMessage();
+        // errMessage has validation error
     }
 
 
