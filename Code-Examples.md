@@ -1,11 +1,12 @@
-[Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
-[Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
-[Parse Prefixed as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
-[Check if Address is in Subnet](#check-if-address-is-in-subnet)  
-[Iterate through Subnet](#iterate-through-subnet)  
-[Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
-[Convert to Binary String](#convert-to-binary-string)  
-[Check if Multicast](#check-if-multicast)
+* [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
+* [Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
+* [Convert to/from Bytes or Integers](#convert-to-or-from-bytes-or-integers)
+* [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
+* [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
+* [Iterate through Subnet](#iterate-through-subnet)  
+* [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
+* [Convert to Binary String](#convert-to-binary-string)  
+* [Check if Multicast](#check-if-multicast)
 
 ### Parse IP Address or Subnet String
 
@@ -61,7 +62,65 @@ Output:
     address: ::1
     1.2.?.4 Host error: invalid character at index 4
 
+### Convert to or from Bytes or Integers
 
+IP-version agnostic to BigInteger and back again
+
+		IPAddress loopback = new IPAddressString("::1").getAddress();
+		BigInteger value = loopback.getValue();
+		System.out.println(value);
+		byte bigIntBytes[] = value.toByteArray();
+		int byteCount = loopback.getByteCount();
+		if(bigIntBytes.length < byteCount) { // byte length determines version
+			byte bytes[] = new byte[byteCount];
+			System.arraycopy(bigIntBytes, 0, bytes, bytes.length - bigIntBytes.length, bigIntBytes.length);
+			bigIntBytes = bytes;
+		}
+		IPAddress andAgain = new IPAddressGenerator().from(bigIntBytes);
+		System.out.println(andAgain);
+
+Output:
+
+    1
+    ::1
+
+IP-version agnostic to byte[] and back again
+
+		byte bytes[] = loopback.getBytes();
+		System.out.println(Arrays.toString(bytes));
+		IPAddress backAgain = new IPAddressGenerator().from(bytes);
+		System.out.println(backAgain);
+
+Output:
+
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    ::1
+		
+IPv4 to int and back again
+
+		IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").getAddress().toIPv4();
+		int val = loopbackv4.intValue();
+		System.out.println(val);
+		IPv4Address backAgainv4 = new IPv4Address(val);
+		System.out.println(backAgainv4);
+
+Output:
+
+    2130706433
+    127.0.0.1
+
+IPv6 to BigInteger and back again
+
+		IPv6Address loopbackv6 = new IPAddressString("::1").getAddress().toIPv6();
+		value = loopbackv6.getValue();
+		System.out.println(value);
+		IPv6Address backAgainv6 = new IPv6Address(value);
+		System.out.println(backAgainv6);
+
+Output:
+
+    1
+    ::1
 
 ### Parse Prefixed as Subnet or IP Address
 By default, IP addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
