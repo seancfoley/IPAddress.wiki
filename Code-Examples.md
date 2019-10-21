@@ -29,11 +29,7 @@ Avoid exceptions, instead checking for null:
     IPAddress addr = str.getAddress();
     if(addr != null) {
         // use address
-    } else {
-        String errMessage = str.getAddressStringException().getMessage();
-        // errMessage has validation error
     }
-
 
 ## [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
