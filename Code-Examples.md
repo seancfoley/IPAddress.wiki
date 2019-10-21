@@ -249,6 +249,7 @@ Output:
     256: 192.168.5.255/24
 
 ## Iterate through Subnet Boundaries
+List addresses at the beginning and end of a subnet's address range.
 
 	show("2001:db8:abcd:0012::/64");
 
