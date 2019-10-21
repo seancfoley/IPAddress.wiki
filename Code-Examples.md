@@ -5,6 +5,7 @@
 * [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
+* [From Start and End Address, Get a Minimal List of CIDR Subnets Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-subnets-covering-the-range)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
@@ -287,6 +288,30 @@ Output:
     18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
     18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
+
+## [From Start and End Address, Get a Minimal List of CIDR Subnets Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
+
+	toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
+	toPrefixBlocks("1.1.1.111", "1.1.1.120");
+	
+	static void toPrefixBlocks(String str1, String str2) {
+	    IPAddressString string1 = new IPAddressString(str1),
+	    		string2 = new IPAddressString(str2);
+	    IPAddress addr1 = string1.getAddress(),
+	    		addr2 = string2.getAddress();
+	    IPAddressSeqRange range = addr1.toSequentialRange(addr2);
+	    IPAddress blocks[] = range.spanWithPrefixBlocks();
+	    System.out.println("Starting with range " + range + 
+	    		",\nCIDR prefix blocks are " + Arrays.asList(blocks) + "\n");
+	}
+
+Output:
+
+    Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
+    CIDR prefix blocks are [2001:db8:abcd:12:1::/80, 2001:db8:abcd:12:2::/80, 2001:db8:abcd:12:3::/128]
+
+    Starting with range 1.1.1.111 -> 1.1.1.120,
+    CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
 
 ## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
 
