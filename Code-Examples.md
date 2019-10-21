@@ -1,6 +1,6 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
-* [Convert to/from Bytes or Integers](#convert-to-or-from-bytes-or-integers)
+* [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
@@ -8,7 +8,7 @@
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
-### Parse IP Address or Subnet String
+## Parse IP Address or Subnet String
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
 
@@ -30,7 +30,7 @@ or checking for null:
     }
 
 
-### [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
+## [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
 
@@ -62,21 +62,22 @@ Output:
     address: ::1
     1.2.?.4 Host error: invalid character at index 4
 
-### Convert to or from Bytes or Integers
+## Convert to or from bytes, int, BigInteger or InetAddress
 
-IP-version agnostic to BigInteger and back again
+**IP-version agnostic to BigInteger and back:**
 
 		IPAddress loopback = new IPAddressString("::1").getAddress();
 		BigInteger value = loopback.getValue();
 		System.out.println(value);
 		byte bigIntBytes[] = value.toByteArray();
 		int byteCount = loopback.getByteCount();
-		if(bigIntBytes.length < byteCount) { // byte length determines version
+		if(bigIntBytes.length < byteCount) { // byte count determines version
 			byte bytes[] = new byte[byteCount];
 			System.arraycopy(bigIntBytes, 0, bytes, bytes.length - bigIntBytes.length, bigIntBytes.length);
 			bigIntBytes = bytes;
 		}
-		IPAddress andAgain = new IPAddressGenerator().from(bigIntBytes);
+		IPAddressGenerator generator = new IPAddressGenerator();
+		IPAddress andAgain = generator.from(bigIntBytes);
 		System.out.println(andAgain);
 
 Output:
@@ -84,19 +85,44 @@ Output:
     1
     ::1
 
-IP-version agnostic to byte[] and back again
+**IP-version agnostic to byte[] and back:**
 
 		byte bytes[] = loopback.getBytes();
 		System.out.println(Arrays.toString(bytes));
-		IPAddress backAgain = new IPAddressGenerator().from(bytes);
+		IPAddress backAgain = generator.from(bytes);
 		System.out.println(backAgain);
 
 Output:
 
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
     ::1
-		
-IPv4 to int and back again
+
+**IP-version agnostic to InetAddress and back:**
+
+		InetAddress inetAddress = loopback.toInetAddress();
+		System.out.println(inetAddress);
+		IPAddress andBackAgain = generator.from(inetAddress);
+		System.out.println(andBackAgain);
+
+Output:
+
+    /0:0:0:0:0:0:0:1
+    ::1
+
+**IPv6 to BigInteger and back:**
+
+		IPv6Address loopbackv6 = loopback.toIPv6();
+		value = loopbackv6.getValue();
+		System.out.println(value);
+		IPv6Address backAgainv6 = new IPv6Address(value);
+		System.out.println(backAgainv6);
+
+Output:
+
+    1
+    ::1
+
+**IPv4 to int and back:**
 
 		IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").getAddress().toIPv4();
 		int val = loopbackv4.intValue();
@@ -109,20 +135,8 @@ Output:
     2130706433
     127.0.0.1
 
-IPv6 to BigInteger and back again
 
-		IPv6Address loopbackv6 = new IPAddressString("::1").getAddress().toIPv6();
-		value = loopbackv6.getValue();
-		System.out.println(value);
-		IPv6Address backAgainv6 = new IPv6Address(value);
-		System.out.println(backAgainv6);
-
-Output:
-
-    1
-    ::1
-
-### Parse Prefixed as Subnet or IP Address
+## Parse Prefixed as Subnet or IP Address
 By default, IP addresses with zero hosts are treated as subnets, addresses with non-zero hosts are treated as single addresses.  For example:
 
 	parse("1.2.0.0/16");
@@ -171,7 +185,7 @@ Output:
 Note that the above works the same way with IPv6 prefixed address strings.
 
 
-### [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+## [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
 
 	contains("10.10.20.0/30", "10.10.20.3");
 	contains("10.10.20.0/30", "10.10.20.5");
@@ -198,7 +212,7 @@ Output:
     bla contains foo false
 
 
-### [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
+## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
 
 	show("192.168.5.0/24");
@@ -234,7 +248,7 @@ Output:
     255: 192.168.5.254/24
     256: 192.168.5.255/24
 
-### Iterate through Subnet Boundaries
+## Iterate through Subnet Boundaries
 
 	show("2001:db8:abcd:0012::/64");
 
@@ -270,7 +284,7 @@ Output:
     18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
 
-### [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
+## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
 
 	String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
 
@@ -283,7 +297,7 @@ Output:
 
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
-### [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
+## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
 
 	static void isMulticast(String addressStr) {
 		IPAddressString addrString = new IPAddressString(addressStr);
