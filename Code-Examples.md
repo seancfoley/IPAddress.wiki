@@ -66,7 +66,7 @@ Output:
 
 ## Convert to or from bytes, int, BigInteger or InetAddress
 
-**IP-version agnostic to BigInteger and back:**
+**IP-version polymorphic to BigInteger and back:**
 
 		IPAddress loopback = new IPAddressString("::1").getAddress();
 		BigInteger value = loopback.getValue();
@@ -88,7 +88,7 @@ Output:
     1
     ::1
 
-**IP-version agnostic to byte[] and back:**
+**IP-version polymorphic to byte[] and back:**
 
 		byte bytes[] = loopback.getBytes();
 		System.out.println(Arrays.toString(bytes));
@@ -100,7 +100,7 @@ Output:
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
     ::1
 
-**IP-version agnostic to InetAddress and back:**
+**IP-version polymorphic to InetAddress and back:**
 
 		InetAddress inetAddress = loopback.toInetAddress();
 		System.out.println(inetAddress);
