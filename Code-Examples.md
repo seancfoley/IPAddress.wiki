@@ -5,7 +5,8 @@
 * [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
-* [From Start and End Address, Get a Minimal List of CIDR Subnets Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-subnets-covering-the-range)
+* [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-subnets-covering-the-range)
+* [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
@@ -289,7 +290,7 @@ Output:
     18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
 
-## [From Start and End Address, Get a Minimal List of CIDR Subnets Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
+## [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
 
 	toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 	toPrefixBlocks("1.1.1.111", "1.1.1.120");
@@ -312,6 +313,30 @@ Output:
 
     Starting with range 1.1.1.111 -> 1.1.1.120,
     CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
+
+## [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://stackoverflow.com/questions/46584725/java-code-library-to-merge-continous-cidr-blocks/57828684#57828684)
+
+	print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
+	print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
+	print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66", 
+		"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
+	
+	static void print(IPAddress addresses[]) {
+		System.out.println("blocks are " + Arrays.asList(addresses));
+	}
+	
+	static IPAddress[] merge(String ...strs) {
+		IPAddress first = new IPAddressString(strs[0]).getAddress();
+		IPAddress remaining[] = Arrays.stream(strs, 1, strs.length).
+				map(str -> new IPAddressString(str).getAddress()).toArray(IPAddress[]::new);
+		return first.mergeToPrefixBlocks(remaining);
+	}
+
+Output:
+
+    blocks are [209.152.214.112/29]
+    blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
+    blocks are [1:2:3:4::/63]
 
 ## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
 
