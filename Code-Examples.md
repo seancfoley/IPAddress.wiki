@@ -5,7 +5,7 @@
 * [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
-* [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-subnets-covering-the-range)
+* [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
