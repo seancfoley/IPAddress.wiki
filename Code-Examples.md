@@ -24,7 +24,7 @@ You can either validate using exceptions:
         // e.getMessage has validation error
     }
 
-Avoid exceptions, instead checking for null:
+... or avoid exceptions, instead checking for null:
 
     IPAddressString str = new IPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64");
     IPAddress addr = str.getAddress();
