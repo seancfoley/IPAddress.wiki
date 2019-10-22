@@ -277,8 +277,8 @@ List addresses at the beginning and end of a subnet's address range.
 			System.out.println("...skipping...");
 			BigInteger count = subnet.getCount();
 			for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    			System.out.println(count.add(BigInteger.valueOf(decrement)) +
-	    				": " + upper.increment(decrement));
+	    			System.out.println(count.add(BigInteger.valueOf(decrement))
+	    				+ ": " + upper.increment(decrement));
 	    		}
 		}
 	}
@@ -331,7 +331,8 @@ Output:
 	static IPAddress[] merge(String ...strs) {
 		IPAddress first = new IPAddressString(strs[0]).getAddress();
 		IPAddress remaining[] = Arrays.stream(strs, 1, strs.length).
-				map(str -> new IPAddressString(str).getAddress()).toArray(IPAddress[]::new);
+				map(str -> new IPAddressString(str).getAddress()).
+				toArray(IPAddress[]::new);
 		return first.mergeToPrefixBlocks(remaining);
 	}
 
