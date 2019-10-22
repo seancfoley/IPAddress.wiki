@@ -2,7 +2,7 @@
 * [Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
 * [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
-* [Check if Address is in Subnet](#check-if-address-is-in-subnet)  
+* [Check if Address or Subnet is in Subnet](#check-if-address-or-subnet-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
@@ -206,12 +206,15 @@ Output:
 Note that the above works the same way with IPv6 prefixed address strings.
 
 
-## [Check if Address is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+## [Check if Address or Subnet is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
 
 	contains("10.10.20.0/30", "10.10.20.3");
 	contains("10.10.20.0/30", "10.10.20.5");
+	contains("10.10.20.0/30", "10.10.20.0/31");
 	contains("1::/64", "1::1");
 	contains("1::/64", "2::1");
+	contains("1::/64", "1::/32");
+	contains("1::/64", "1::/112");
 	contains("1::3-4:5-6", "1::4:5");   	
 	contains("1-2::/64", "2::");
 	contains("bla", "foo");
@@ -226,8 +229,11 @@ Output:
 
     10.10.20.0/30 contains 10.10.20.3 true
     10.10.20.0/30 contains 10.10.20.5 false
+    10.10.20.0/30 contains 10.10.20.0/31 true
     1::/64 contains 1::1 true
     1::/64 contains 2::1 false
+    1::/64 contains 1::/32 false
+    1::/64 contains 1::/112 true
     1::3-4:5-6 contains 1::4:5 true
     1-2::/64 contains 2:: true
     bla contains foo false
