@@ -75,7 +75,8 @@ Output:
 		int byteCount = loopback.getByteCount();
 		if(bigIntBytes.length < byteCount) { // byte count determines version
 			byte bytes[] = new byte[byteCount];
-			System.arraycopy(bigIntBytes, 0, bytes, bytes.length - bigIntBytes.length, bigIntBytes.length);
+			System.arraycopy(bigIntBytes, 0, bytes, 
+				bytes.length - bigIntBytes.length, bigIntBytes.length);
 			bigIntBytes = bytes;
 		}
 		IPAddressGenerator generator = new IPAddressGenerator();
@@ -126,7 +127,8 @@ Output:
 
 **IPv4 to int and back:**
 
-		IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").getAddress().toIPv4();
+		IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").
+			getAddress().toIPv4();
 		int val = loopbackv4.intValue();
 		System.out.println(val);
 		IPv4Address backAgainv4 = new IPv4Address(val);
@@ -174,9 +176,9 @@ Output:
 	parseSubnet("1.2.0.0/16");
 	parseSubnet("1.2.3.4/16");
 
-	static void parseSubnet(String addressStr) {
-		IPAddress addr = new IPAddressString(addressStr).getAddress().toPrefixBlock();
-		System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	static void parseSubnet(String addrStr) {
+		IPAddress addr = new IPAddressString(addrStr).getAddress().toPrefixBlock();
+		System.out.println("count of "+  addrStr + " is " + addr.getCount());
 	}
 
 Output:
@@ -225,14 +227,14 @@ Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744
 	
 	static void iterateAll(IPAddress subnet, int edgeCount) {
 		BigInteger count = subnet.getCount();
-		BigInteger bigEdge = BigInteger.valueOf(edgeCount), currentCount = count;
+		BigInteger bigEdge = BigInteger.valueOf(edgeCount), currCount = count;
 		int i = 0;
 		for(IPAddress addr: subnet.getIterable()) {
-			currentCount = currentCount.subtract(BigInteger.ONE);
+			currCount = currCount.subtract(BigInteger.ONE);
 			if(i < edgeCount) { // initial values
 				System.out.println(++i + ": " + addr);
-			} else if(currentCount.compareTo(bigEdge) < 0) { // end values
-				System.out.println(count.subtract(currentCount) + ": " + addr);
+			} else if(currCount.compareTo(bigEdge) < 0) { // end values
+				System.out.println(count.subtract(currCount) + ": " + addr);
 			} else if(i == edgeCount) {
 				System.out.println("skipping...");
 				i++;
@@ -269,13 +271,14 @@ List addresses at the beginning and end of a subnet's address range.
 			IPAddress lower = subnet.getLower();
 			IPAddress upper = subnet.getUpper();
 			for(int increment = 0; increment < edgeCount; increment++) {
-				System.out.println((increment + 1) + ": " + lower.increment(increment));
+				System.out.println((increment + 1) + ": " +
+					lower.increment(increment));
 			}
 			System.out.println("...skipping...");
 			BigInteger count = subnet.getCount();
 			for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    			System.out.println(count.add(BigInteger.valueOf(decrement)) + ": " +
-	    				upper.increment(decrement));
+	    			System.out.println(count.add(BigInteger.valueOf(decrement)) +
+	    				": " + upper.increment(decrement));
 	    		}
 		}
 	}
