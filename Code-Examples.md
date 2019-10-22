@@ -171,6 +171,23 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
+Alternatively, you can parse the address separately from the prefix:
+
+	parseHostAddress("1.2.0.0/16");
+	parseHostAddress("1.2.3.4/16");
+		
+	static void parseHostAddress(String addressStr) {
+		IPAddressString addrStr = new IPAddressString(addressStr);
+		IPAddress addr = addrStr.getHostAddress();
+		addr.setPrefixLength(addrStr.getNetworkPrefixLength());
+		System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	}
+
+Output:
+
+    count of 1.2.0.0/16 is 1
+    count of 1.2.3.4/16 is 1
+
 **To get just the subnet:**
 
 	parseSubnet("1.2.0.0/16");
