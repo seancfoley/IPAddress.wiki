@@ -1,6 +1,7 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
 * [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
+* [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Address or Subnet is in Subnet](#check-if-address-or-subnet-is-in-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
@@ -139,6 +140,41 @@ Output:
     2130706433
     127.0.0.1
 
+## Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet
+
+	cidr("192.168.10.0/24");
+	cidr("2001:db8:abcd:0012::/64");
+
+	static void cidr(String str) {
+		IPAddressString addrString = new IPAddressString(str);
+		IPAddress addr = addrString.getAddress();
+		Integer prefixLen = addr.getNetworkPrefixLength();
+		IPAddress mask = addr.getNetworkMask();
+		IPAddress maskNoPrefix = mask.removePrefixLength();
+		IPAddress networkAddr = addr.mask(mask);
+		IPAddress networkAddrAnotherWay = addr.getLower().withoutPrefixLength();
+		IPAddress networkAddrOneMoreWay = addr.toZeroHost().withoutPrefixLength();
+		
+		System.out.println("address: " + addr);
+		System.out.println("prefix length: " + prefixLen);
+		System.out.println("mask with prefix length: " + mask);
+		System.out.println("mask: " + maskNoPrefix);
+		System.out.println("network address: " + networkAddr + "\n");
+	}
+
+Output:
+
+    address: 192.168.10.0/24
+    prefix length: 24
+    mask with prefix length: 255.255.255.0/24
+    mask: 255.255.255.0
+    network address: 192.168.10.0
+
+    address: 2001:db8:abcd:12::/64
+    prefix length: 64
+    mask with prefix: ffff:ffff:ffff:ffff::/64
+    mask: ffff:ffff:ffff:ffff::
+    network address: 2001:db8:abcd:12::
 
 ## Parse Prefixed as Subnet or IP Address
 By default, an IP address with a host of zero (or a range whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
