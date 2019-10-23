@@ -232,9 +232,9 @@ Output:
 	parseSubnet("1.2.0.0/16");
 	parseSubnet("1.2.3.4/16");
 
-	static void parseSubnet(String addrStr) {
-		IPAddress addr = new IPAddressString(addrStr).getAddress().toPrefixBlock();
-		System.out.println("count of "+  addrStr + " is " + addr.getCount());
+	static void parseSubnet(String str) {
+		IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
+		System.out.println("count of "+  str + " is " + addr.getCount());
 	}
 
 Output:
