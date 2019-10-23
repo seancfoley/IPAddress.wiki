@@ -91,7 +91,7 @@ Output:
 
 **IP-version polymorphic to byte[] and back:**
 
-		byte bytes[] = loopback.getBytes();
+		byte bytes[] = loopback.getBytes(); // using loopback IPAddress from above
 		System.out.println(Arrays.toString(bytes));
 		IPAddress backAgain = generator.from(bytes);
 		System.out.println(backAgain);
@@ -103,7 +103,7 @@ Output:
 
 **IP-version polymorphic to InetAddress and back:**
 
-		InetAddress inetAddress = loopback.toInetAddress();
+		InetAddress inetAddress = loopback.toInetAddress(); // using loopback IPAddress from above
 		System.out.println(inetAddress);
 		IPAddress andBackAgain = generator.from(inetAddress);
 		System.out.println(andBackAgain);
@@ -115,10 +115,10 @@ Output:
 
 **IPv6 to BigInteger and back:**
 
-		IPv6Address loopbackv6 = loopback.toIPv6();
-		value = loopbackv6.getValue();
-		System.out.println(value);
-		IPv6Address backAgainv6 = new IPv6Address(value);
+		IPv6Address loopbackv6 = loopback.toIPv6(); // using loopback IPAddress from above
+		BigInteger bigVal = loopbackv6.getValue();
+		System.out.println(bigVal);
+		IPv6Address backAgainv6 = new IPv6Address(bigVal);
 		System.out.println(backAgainv6);
 
 Output:
