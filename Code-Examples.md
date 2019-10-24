@@ -361,21 +361,21 @@ Output:
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
 
 ## [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
-
-	toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
-	toPrefixBlocks("1.1.1.111", "1.1.1.120");
+```java
+toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
+toPrefixBlocks("1.1.1.111", "1.1.1.120");
 	
-	static void toPrefixBlocks(String str1, String str2) {
-	    IPAddressString string1 = new IPAddressString(str1),
-	    		string2 = new IPAddressString(str2);
-	    IPAddress addr1 = string1.getAddress(),
-	    		addr2 = string2.getAddress();
-	    IPAddressSeqRange range = addr1.toSequentialRange(addr2);
-	    IPAddress blocks[] = range.spanWithPrefixBlocks();
-	    System.out.println("Starting with range " + range + 
-	    		",\nCIDR prefix blocks are " + Arrays.asList(blocks) + "\n");
-	}
-
+static void toPrefixBlocks(String str1, String str2) {
+	IPAddressString string1 = new IPAddressString(str1),
+		string2 = new IPAddressString(str2);
+	IPAddress addr1 = string1.getAddress(),
+		addr2 = string2.getAddress();
+	IPAddressSeqRange range = addr1.toSequentialRange(addr2);
+	IPAddress blocks[] = range.spanWithPrefixBlocks();
+	System.out.println("Starting with range " + range + ",\n" + 
+		"CIDR prefix blocks are " + Arrays.asList(blocks) + "\n");
+}
+```
 Output:
 
     Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
@@ -385,24 +385,24 @@ Output:
     CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
 
 ## [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://stackoverflow.com/questions/46584725/java-code-library-to-merge-continous-cidr-blocks/57828684#57828684)
-
-	print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
-	print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
-	print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66", 
-		"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
+```java
+print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
+print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
+print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66", 
+	"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
 	
-	static void print(IPAddress addresses[]) {
-		System.out.println("blocks are " + Arrays.asList(addresses));
-	}
+static void print(IPAddress addresses[]) {
+	System.out.println("blocks are " + Arrays.asList(addresses));
+}
 	
-	static IPAddress[] merge(String ...strs) {
-		IPAddress first = new IPAddressString(strs[0]).getAddress();
-		IPAddress remaining[] = Arrays.stream(strs, 1, strs.length).
-				map(str -> new IPAddressString(str).getAddress()).
-				toArray(IPAddress[]::new);
-		return first.mergeToPrefixBlocks(remaining);
-	}
-
+static IPAddress[] merge(String ...strs) {
+	IPAddress first = new IPAddressString(strs[0]).getAddress();
+	IPAddress remaining[] = Arrays.stream(strs, 1, strs.length).
+			map(str -> new IPAddressString(str).getAddress()).
+			toArray(IPAddress[]::new);
+	return first.mergeToPrefixBlocks(remaining);
+}
+```
 Output:
 
     blocks are [209.152.214.112/29]
@@ -515,7 +515,8 @@ static void recurseBlocks(IPAddress subnet, String indent, String secondIndent,
 		if(blocksIterator.hasNext()) {
 			recurseBlocks(next, indent, secIndent, bitShift);
 		} else {
-			recurseBlocks(next, indent, secondIndent + "  ", bitShift);
+			recurseBlocks(next, indent, secondIndent + "  ",
+				bitShift);
 			if(prefLength >= subnet.getBitCount()) {
 				System.out.println(secondIndent);
 			}
