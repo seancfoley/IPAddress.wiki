@@ -8,7 +8,8 @@
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
-* [Break a CIDR Prefix Block into Component Blocks](#break-a-cidr-prefix-block-into-component-blocks)
+* [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
+* [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
@@ -406,34 +407,58 @@ Output:
     blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
     blocks are [1:2:3:4::/63]
 
-## [Break a CIDR Prefix Block into Component Blocks](https://stackoverflow.com/questions/558038/ipv4-ipv6-network-calculations-and-validation-for-java/40079805#40079805)
+## [Break a CIDR Prefix Block into Direct Component Blocks](https://stackoverflow.com/questions/558038/ipv4-ipv6-network-calculations-and-validation-for-java/40079805#40079805)
+
+```java
+sortedSet("192.168.0.0/28", 2);
+	
+static void sortedSet(String original, int bitShift) {
+	IPAddress subnet = new IPAddressString(original).getAddress();
+	IPAddress newSubnets = subnet.setPrefixLength(subnet.getPrefixLength() + bitShift, false);
+	TreeSet<IPAddress> subnetSet = new TreeSet<IPAddress>();
+	Iterator<? extends IPAddress> iterator = newSubnets.prefixBlockIterator();
+	while (iterator.hasNext()) {
+		subnetSet.add(iterator.next());
+	}
+	System.out.println("original block: " + subnet);
+	System.out.println("prefix length increased by " + bitShift + ": " + newSubnets);
+	System.out.println("subnets: " + subnetSet + "\n");
+}
+```
+Output:
+
+    original block: 192.168.0.0/28
+    prefix length increased by 2: 192.168.0.0-12/30
+    subnets: [192.168.0.0/30, 192.168.0.4/30, 192.168.0.8/30, 192.168.0.12/30]
+
+## [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/issues/17)
 
 Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefixes.
 
 Iterate, ordered by block size (breadth-first traversal)...
+```java
+IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+listByDecreasingSize(subnet, 1);
 
-	IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
-	listByDecreasingSize(subnet, 1);
-
-	static void listByDecreasingSize(IPAddress subnet, int bitShift) {
-		int subnetPrefixLength = subnet.getPrefixLength();
-		System.out.println(subnet + " size " + subnet.getCount());
-		String indent = "|-", secondIndent = "  ";
-		while(subnetPrefixLength + bitShift <= subnet.getBitCount()) {
-			// adjust original subnet prefix length
-			subnetPrefixLength += bitShift;
-			IPAddress blocks = subnet.setPrefixLength(subnetPrefixLength, false);
-			// iterate through all prefixes
-			Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
-			while(blocksIterator.hasNext()) {
-				IPAddress next = blocksIterator.next();
-				System.out.println(indent + next + " size " + next.getCount());
-			}
-			indent = secondIndent + "|-";
-			secondIndent += "  ";
+static void listByDecreasingSize(IPAddress subnet, int bitShift) {
+	int subnetPrefixLength = subnet.getPrefixLength();
+	System.out.println(subnet + " size " + subnet.getCount());
+	String indent = "|-", secondIndent = "  ";
+	while(subnetPrefixLength + bitShift <= subnet.getBitCount()) {
+		// adjust original subnet prefix length
+		subnetPrefixLength += bitShift;
+		IPAddress blocks = subnet.setPrefixLength(subnetPrefixLength, false);
+		// iterate through all prefixes
+		Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+		while(blocksIterator.hasNext()) {
+			IPAddress next = blocksIterator.next();
+			System.out.println(indent + next + " size " + next.getCount());
 		}
+		indent = secondIndent + "|-";
+		secondIndent += "  ";
 	}
-
+}
+```
 Output:
 
     192.168.0.0/29 size 8
@@ -453,41 +478,41 @@ Output:
         |-192.168.0.7/32 size 1
 
 Iterate, ordered by block containment (depth-first traversal)...
-	
-	IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
-	listByContainment(subnet, 1);
+```java
+IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+listByContainment(subnet, 1);
 
-	static void listByContainment(IPAddress subnet, int bitShift) {
-		recurseBlocks(subnet, "", "", bitShift);
-	}
+static void listByContainment(IPAddress subnet, int bitShift) {
+	recurseBlocks(subnet, "", "", bitShift);
+}
 	
-	static void recurseBlocks(IPAddress subnet, String indent, String secondIndent, int bitShift) {
-		System.out.println(indent + subnet + " size " + subnet.getCount());
-		int prefLength = subnet.getPrefixLength();
-		if(prefLength >= subnet.getBitCount()) {
-			return;
-		}
-		prefLength += bitShift;
-		// adjust the current block prefix length by the increment
-		IPAddress blocks = subnet.setPrefixLength(prefLength, false);
-		// iterate through those blocks
-		Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
-		indent = secondIndent + "|-";
-		String secIndent = secondIndent + "| ";
-		while(true) {
-			IPAddress next = blocksIterator.next();
-			if(blocksIterator.hasNext()) {
-				recurseBlocks(next, indent, secIndent, bitShift);
-			} else {
-				recurseBlocks(next, indent, secondIndent + "  ", bitShift);
-				if(prefLength >= subnet.getBitCount()) {
-					System.out.println(secondIndent);
-				}
-				break;
+static void recurseBlocks(IPAddress subnet, String indent, String secondIndent, int bitShift) {
+	System.out.println(indent + subnet + " size " + subnet.getCount());
+	int prefLength = subnet.getPrefixLength();
+	if(prefLength >= subnet.getBitCount()) {
+		return;
+	}
+	prefLength += bitShift;
+	// adjust the current block prefix length by the increment
+	IPAddress blocks = subnet.setPrefixLength(prefLength, false);
+	// iterate through those blocks
+	Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+	indent = secondIndent + "|-";
+	String secIndent = secondIndent + "| ";
+	while(true) {
+		IPAddress next = blocksIterator.next();
+		if(blocksIterator.hasNext()) {
+			recurseBlocks(next, indent, secIndent, bitShift);
+		} else {
+			recurseBlocks(next, indent, secondIndent + "  ", bitShift);
+			if(prefLength >= subnet.getBitCount()) {
+				System.out.println(secondIndent);
 			}
+			break;
 		}
 	}
-
+}
+```
 Output:
 
     192.168.0.0/29 size 8
