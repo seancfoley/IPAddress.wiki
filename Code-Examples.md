@@ -18,22 +18,23 @@ Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of su
 
 You can either validate using exceptions:
 
-    try {
-        IPAddressString str = new IPAddressString("::1");
-        IPAddress addr = str.toAddress();
-       // use address
-    } catch(AddressStringException e) {
-        // e.getMessage has validation error
-    }
-
+```java
+try {
+	IPAddressString str = new IPAddressString("::1");
+	IPAddress addr = str.toAddress();
+	// use address
+} catch(AddressStringException e) {
+	// e.getMessage has validation error
+}
+```
 ... or avoid exceptions, instead checking for null:
-
-    IPAddressString str = new IPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64");
-    IPAddress addr = str.getAddress();
-    if(addr != null) {
-        // use address
-    }
-
+```java
+IPAddressString str = new IPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64");
+IPAddress addr = str.getAddress();
+if(addr != null) {
+	// use address
+}
+```
 ## [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
