@@ -182,64 +182,64 @@ Output:
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
 
-## Parse Prefixed as Subnet or IP Address
+## [Parse Prefixed as Subnet or IP Address](https://github.com/seancfoley/IPAddress/issues/26)
 By default, an IP address with a host of zero (or a range whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
+```java
+parse("1.2.0.0/16"); // this is a subnet of many addresses
+parse("1.2.3.4/16"); // this is a single address
 
-	parse("1.2.0.0/16"); // this is a subnet of many addresses
-	parse("1.2.3.4/16"); // this is a single address
-
-	static void parse(String addressStr) {
-		IPAddress addr = new IPAddressString(addressStr).getAddress();
-		System.out.println("count of "+  addressStr + " is " + addr.getCount());
-	}
-
+static void parse(String addressStr) {
+	IPAddress addr = new IPAddressString(addressStr).getAddress();
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
 Output:
 
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 1
 
 **To get just the address:**
-
-	parseAddress("1.2.0.0/16");
-	parseAddress("1.2.3.4/16");
+```java
+parseAddress("1.2.0.0/16");
+parseAddress("1.2.3.4/16");
 		
-	static void parseAddress(String addressStr) {
-		IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
-		System.out.println("count of "+  addressStr + " is " + addr.getCount());
-	}
-
+static void parseAddress(String addressStr) {
+	IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
 Output:
 
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
 Alternatively, you can parse the address separately from the prefix:
-
-	parseHostAddress("1.2.0.0/16");
-	parseHostAddress("1.2.3.4/16");
+```java
+parseHostAddress("1.2.0.0/16");
+parseHostAddress("1.2.3.4/16");
 		
-	static void parseHostAddress(String addressStr) {
-		IPAddressString addrStr = new IPAddressString(addressStr);
-		IPAddress addr = addrStr.getHostAddress();
-		addr.setPrefixLength(addrStr.getNetworkPrefixLength());
-		System.out.println("count of "+  addressStr + " is " + addr.getCount());
-	}
-
+static void parseHostAddress(String addressStr) {
+	IPAddressString addrStr = new IPAddressString(addressStr);
+	IPAddress addr = addrStr.getHostAddress();
+	addr.setPrefixLength(addrStr.getNetworkPrefixLength());
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
 Output:
 
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
 **To get just the subnet:**
+```java
+parseSubnet("1.2.0.0/16");
+parseSubnet("1.2.3.4/16");
 
-	parseSubnet("1.2.0.0/16");
-	parseSubnet("1.2.3.4/16");
-
-	static void parseSubnet(String str) {
-		IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
-		System.out.println("count of "+  str + " is " + addr.getCount());
-	}
-
+static void parseSubnet(String str) {
+	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
+	System.out.println("count of "+  str + " is " + addr.getCount());
+}
+```
 Output:
 
     count of 1.2.0.0/16 is 65536
