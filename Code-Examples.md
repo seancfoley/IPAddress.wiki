@@ -3,7 +3,7 @@
 * [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
-* [Check if Address or Subnet is in Subnet](#check-if-address-or-subnet-is-in-subnet)  
+* [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
@@ -94,7 +94,7 @@ Output:
 
 **IP-version polymorphic to byte[] and back:**
 ```java
-// using loopback IPAddress from above
+IPAddress loopback = new IPAddressString("::1").getAddress();
 byte bytes[] = loopback.getBytes(); 
 System.out.println(Arrays.toString(bytes));
 IPAddress backAgain = generator.from(bytes);
@@ -107,7 +107,7 @@ Output:
 
 **IP-version polymorphic to InetAddress and back:**
 ```java
-// using loopback IPAddress from above
+IPAddress loopback = new IPAddressString("::1").getAddress();
 InetAddress inetAddress = loopback.toInetAddress();
 System.out.println(inetAddress);
 IPAddress andBackAgain = generator.from(inetAddress);
@@ -120,8 +120,7 @@ Output:
 
 **IPv6 to BigInteger and back:**
 ```java
-// using loopback IPAddress from above
-IPv6Address loopbackv6 = loopback.toIPv6();
+IPv6Address loopbackv6 = new IPAddressString("::1").getAddress().toIPv6();
 BigInteger bigVal = loopbackv6.getValue();
 System.out.println(bigVal);
 IPv6Address backAgainv6 = new IPv6Address(bigVal);
@@ -248,25 +247,25 @@ Output:
 Note that the above works the same way with IPv6 prefixed address strings.
 
 
-## [Check if Address or Subnet is in Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+```java
+contains("10.10.20.0/30", "10.10.20.3");
+contains("10.10.20.0/30", "10.10.20.5");
+contains("10.10.20.0/30", "10.10.20.0/31");
+contains("1::/64", "1::1");
+contains("1::/64", "2::1");
+contains("1::/64", "1::/32");
+contains("1::/64", "1::/112");
+contains("1::3-4:5-6", "1::4:5");   	
+contains("1-2::/64", "2::");
+contains("bla", "foo");
 
-	contains("10.10.20.0/30", "10.10.20.3");
-	contains("10.10.20.0/30", "10.10.20.5");
-	contains("10.10.20.0/30", "10.10.20.0/31");
-	contains("1::/64", "1::1");
-	contains("1::/64", "2::1");
-	contains("1::/64", "1::/32");
-	contains("1::/64", "1::/112");
-	contains("1::3-4:5-6", "1::4:5");   	
-	contains("1-2::/64", "2::");
-	contains("bla", "foo");
-
-	static void contains(String network, String address) {
-		IPAddressString one = new IPAddressString(network);
-		IPAddressString two = new IPAddressString(address);
-		System.out.println(one +  " contains " + two + " " + one.contains(two));
-	}
-
+static void contains(String network, String address) {
+	IPAddressString one = new IPAddressString(network);
+	IPAddressString two = new IPAddressString(address);
+	System.out.println(one +  " contains " + two + " " + one.contains(two));
+}
+```
 Output:
 
     10.10.20.0/30 contains 10.10.20.3 true
@@ -283,31 +282,31 @@ Output:
 
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
+```java
+show("192.168.5.0/24");
 
-	show("192.168.5.0/24");
-
-	static void show(String subnetStr) throws AddressStringException {
-		iterateAll(new IPAddressString(subnetStr).toAddress(), 3);
-	}
+static void show(String subnetStr) throws AddressStringException {
+	iterateAll(new IPAddressString(subnetStr).toAddress(), 3);
+}
 	
-	static void iterateAll(IPAddress subnet, int edgeCount) {
-		BigInteger count = subnet.getCount();
-		BigInteger bigEdge = BigInteger.valueOf(edgeCount), currCount = count;
-		int i = 0;
-		for(IPAddress addr: subnet.getIterable()) {
-			currCount = currCount.subtract(BigInteger.ONE);
-			if(i < edgeCount) { // initial values
-				System.out.println(++i + ": " + addr);
-			} else if(currCount.compareTo(bigEdge) < 0) { // end values
-				System.out.println(count.subtract(currCount) + ": " +
-					addr);
-			} else if(i == edgeCount) {
-				System.out.println("skipping...");
-				i++;
-			}
+static void iterateAll(IPAddress subnet, int edgeCount) {
+	BigInteger count = subnet.getCount();
+	BigInteger bigEdge = BigInteger.valueOf(edgeCount), currCount = count;
+	int i = 0;
+	for(IPAddress addr: subnet.getIterable()) {
+		currCount = currCount.subtract(BigInteger.ONE);
+		if(i < edgeCount) { // initial values
+			System.out.println(++i + ": " + addr);
+		} else if(currCount.compareTo(bigEdge) < 0) { // end values
+			System.out.println(count.subtract(currCount) + ": " +
+				addr);
+		} else if(i == edgeCount) {
+			System.out.println("skipping...");
+			i++;
 		}
 	}
-
+}
+```
 Output:
 
     1: 192.168.5.0/24
@@ -320,42 +319,42 @@ Output:
 
 ## Iterate through Subnet Boundaries
 List addresses at the beginning and end of a subnet's address range.
+```java
+show("2001:db8:abcd:0012::/64");
 
-	show("2001:db8:abcd:0012::/64");
-
-	static void show(String subnetStr) throws AddressStringException {
-		iterateEdges(new IPAddressString(subnetStr).toAddress(), 3);
-	}
+static void show(String subnetStr) throws AddressStringException {
+	iterateEdges(new IPAddressString(subnetStr).toAddress(), 3);
+}
 	
-	static void iterateEdges(IPAddress subnet, int edgeCount) {
-		if(subnet.getCount().
-				compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
-			int i = 0;
-			for(IPAddress addr: subnet.getIterable()) {
-				System.out.println(++i + ": " + addr);
-			}
-		} else {
-			IPAddress lower = subnet.getLower();
-			IPAddress upper = subnet.getUpper();
-			for(int increment = 0; increment < edgeCount; increment++) {
-				System.out.println((increment + 1) + ": " +
-					lower.increment(increment));
-			}
-			System.out.println("...skipping...");
-			BigInteger count = subnet.getCount();
-			for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    			System.out.println(count.add(BigInteger.valueOf(decrement))
-	    				+ ": " + upper.increment(decrement));
-	    		}
+static void iterateEdges(IPAddress subnet, int edgeCount) {
+	if(subnet.getCount().
+			compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
+		int i = 0;
+		for(IPAddress addr: subnet.getIterable()) {
+			System.out.println(++i + ": " + addr);
 		}
+	} else {
+		IPAddress lower = subnet.getLower();
+		IPAddress upper = subnet.getUpper();
+		for(int increment = 0; increment < edgeCount; increment++) {
+			System.out.println((increment + 1) + ": " +
+				lower.increment(increment));
+		}
+		System.out.println("skipping...");
+		BigInteger count = subnet.getCount();
+		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
+	    		System.out.println(count.add(BigInteger.valueOf(decrement))
+	    			+ ": " + upper.increment(decrement));
+	    	}
 	}
-
+}
+```
 Output:
 
     1: 2001:db8:abcd:12::/64
     2: 2001:db8:abcd:12::1/64
     3: 2001:db8:abcd:12::2/64
-    ...skipping...
+    skipping...
     18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
     18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
@@ -441,7 +440,7 @@ Output:
 
 You can iterate through prefixes repeatedly, in different orders.
 
-Iterate, ordered by block size (breadth-first traversal)...
+Iterate, ordered by block size (breadth-first traversal):
 ```java
 IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
 listByDecreasingSize(subnet, 1);
@@ -486,7 +485,7 @@ Output:
         |-192.168.0.6/32 size 1
         |-192.168.0.7/32 size 1
 
-Iterate, ordered by block containment (depth-first traversal)...
+Iterate, ordered by block containment (depth-first traversal):
 ```java
 IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
 listByContainment(subnet, 1);
