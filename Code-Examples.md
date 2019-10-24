@@ -39,27 +39,27 @@ if(addr != null) {
 ## [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
+```java
+check("1.2.3.4");
+check("1.2.a.4");
+check("::1");
+check("[::1]");
+check("1.2.?.4"); 
 
-	check("1.2.3.4");
-	check("1.2.a.4");
-	check("::1");
-	check("[::1]");
-	check("1.2.?.4"); 
-
-	static void check(String hostStr) {
-		HostName host = new HostName(hostStr);
-		try {
-			host.validate();
-			if(host.isAddress()) {
-				System.out.println("address: " + host.asAddress());
-			} else {
-				System.out.println("host name: " + host);
-			}
-		} catch(HostNameException e) {
-			System.out.println(e.getMessage());
+static void check(String hostStr) {
+	HostName host = new HostName(hostStr);
+	try {
+		host.validate();
+		if(host.isAddress()) {
+			System.out.println("address: " + host.asAddress());
+		} else {
+			System.out.println("host name: " + host);
 		}
+	} catch(HostNameException e) {
+		System.out.println(e.getMessage());
 	}
-
+}
+```
 Output:
 
     address: 1.2.3.4
@@ -71,103 +71,103 @@ Output:
 ## Convert to or from bytes, int, BigInteger or InetAddress
 
 **IP-version polymorphic to BigInteger and back:**
-
-		IPAddress loopback = new IPAddressString("::1").getAddress();
-		BigInteger value = loopback.getValue();
-		System.out.println(value);
-		byte bigIntBytes[] = value.toByteArray();
-		int byteCount = loopback.getByteCount();
-		if(bigIntBytes.length < byteCount) { // byte count determines version
-			byte bytes[] = new byte[byteCount];
-			System.arraycopy(bigIntBytes, 0, bytes, 
-				bytes.length - bigIntBytes.length, bigIntBytes.length);
-			bigIntBytes = bytes;
-		}
-		IPAddressGenerator generator = new IPAddressGenerator();
-		IPAddress andAgain = generator.from(bigIntBytes);
-		System.out.println(andAgain);
-
+```java
+IPAddress loopback = new IPAddressString("::1").getAddress();
+BigInteger value = loopback.getValue();
+System.out.println(value);
+byte bigIntBytes[] = value.toByteArray();
+int byteCount = loopback.getByteCount();
+if(bigIntBytes.length < byteCount) { // byte count determines version
+	byte bytes[] = new byte[byteCount];
+	System.arraycopy(bigIntBytes, 0, bytes, 
+		bytes.length - bigIntBytes.length, bigIntBytes.length);
+	bigIntBytes = bytes;
+}
+IPAddressGenerator generator = new IPAddressGenerator();
+IPAddress andAgain = generator.from(bigIntBytes);
+System.out.println(andAgain);
+```
 Output:
 
     1
     ::1
 
 **IP-version polymorphic to byte[] and back:**
-
-		// using loopback IPAddress from above
-		byte bytes[] = loopback.getBytes(); 
-		System.out.println(Arrays.toString(bytes));
-		IPAddress backAgain = generator.from(bytes);
-		System.out.println(backAgain);
-
+```java
+// using loopback IPAddress from above
+byte bytes[] = loopback.getBytes(); 
+System.out.println(Arrays.toString(bytes));
+IPAddress backAgain = generator.from(bytes);
+System.out.println(backAgain);
+```
 Output:
 
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
     ::1
 
 **IP-version polymorphic to InetAddress and back:**
-
-		// using loopback IPAddress from above
-		InetAddress inetAddress = loopback.toInetAddress();
-		System.out.println(inetAddress);
-		IPAddress andBackAgain = generator.from(inetAddress);
-		System.out.println(andBackAgain);
-
+```java
+// using loopback IPAddress from above
+InetAddress inetAddress = loopback.toInetAddress();
+System.out.println(inetAddress);
+IPAddress andBackAgain = generator.from(inetAddress);
+System.out.println(andBackAgain);
+```
 Output:
 
     /0:0:0:0:0:0:0:1
     ::1
 
 **IPv6 to BigInteger and back:**
-
-		// using loopback IPAddress from above
-		IPv6Address loopbackv6 = loopback.toIPv6();
-		BigInteger bigVal = loopbackv6.getValue();
-		System.out.println(bigVal);
-		IPv6Address backAgainv6 = new IPv6Address(bigVal);
-		System.out.println(backAgainv6);
-
+```java
+// using loopback IPAddress from above
+IPv6Address loopbackv6 = loopback.toIPv6();
+BigInteger bigVal = loopbackv6.getValue();
+System.out.println(bigVal);
+IPv6Address backAgainv6 = new IPv6Address(bigVal);
+System.out.println(backAgainv6);
+```
 Output:
 
     1
     ::1
 
 **IPv4 to int and back:**
-
-		IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").
-			getAddress().toIPv4();
-		int val = loopbackv4.intValue();
-		System.out.println(val);
-		IPv4Address backAgainv4 = new IPv4Address(val);
-		System.out.println(backAgainv4);
-
+```java
+IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").
+	getAddress().toIPv4();
+int val = loopbackv4.intValue();
+System.out.println(val);
+IPv4Address backAgainv4 = new IPv4Address(val);
+System.out.println(backAgainv4);
+```
 Output:
 
     2130706433
     127.0.0.1
 
 ## Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet
+```java
+cidr("192.168.10.0/24");
+cidr("2001:db8:abcd:0012::/64");
 
-	cidr("192.168.10.0/24");
-	cidr("2001:db8:abcd:0012::/64");
-
-	static void cidr(String str) {
-		IPAddressString addrString = new IPAddressString(str);
-		IPAddress addr = addrString.getAddress();
-		Integer prefixLen = addr.getNetworkPrefixLength();
-		IPAddress mask = addr.getNetworkMask();
-		IPAddress maskNoPrefix = mask.removePrefixLength();
-		IPAddress networkAddr = addr.mask(mask);
-		IPAddress networkAddrAnotherWay = addr.getLower().withoutPrefixLength();
-		IPAddress networkAddrOneMoreWay = addr.toZeroHost().withoutPrefixLength();
+static void cidr(String str) {
+	IPAddressString addrString = new IPAddressString(str);
+	IPAddress addr = addrString.getAddress();
+	Integer prefixLen = addr.getNetworkPrefixLength();
+	IPAddress mask = addr.getNetworkMask();
+	IPAddress maskNoPrefix = mask.removePrefixLength();
+	IPAddress networkAddr = addr.mask(mask);
+	IPAddress networkAddrAnotherWay = addr.getLower().withoutPrefixLength();
+	IPAddress networkAddrOneMoreWay = addr.toZeroHost().withoutPrefixLength();
 		
-		System.out.println("address: " + addr);
-		System.out.println("prefix length: " + prefixLen);
-		System.out.println("mask with prefix length: " + mask);
-		System.out.println("mask: " + maskNoPrefix);
-		System.out.println("network address: " + networkAddr + "\n");
-	}
-
+	System.out.println("address: " + addr);
+	System.out.println("prefix length: " + prefixLen);
+	System.out.println("mask with prefix length: " + mask);
+	System.out.println("mask: " + maskNoPrefix);
+	System.out.println("network address: " + networkAddr + "\n");
+}
+```
 Output:
 
     address: 192.168.10.0/24
