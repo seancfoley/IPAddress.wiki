@@ -8,6 +8,7 @@
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
+* [Break a CIDR Prefix Block into Component Blocks](#break-a-cidr-prefix-block-into-component-blocks)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
@@ -404,6 +405,109 @@ Output:
     blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
     blocks are [1:2:3:4::/63]
 
+## [Break a CIDR Prefix Block into Component Blocks](https://stackoverflow.com/questions/558038/ipv4-ipv6-network-calculations-and-validation-for-java/40079805#40079805)
+
+Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefixes.
+
+Iterate, ordered by block size (breadth-first traversal)...
+
+	IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+	listByDecreasingSize(subnet, 1);
+
+	static void listByDecreasingSize(IPAddress subnet, int bitShift) {
+		int subnetPrefixLength = subnet.getPrefixLength();
+		System.out.println(subnet + " size " + subnet.getCount());
+		String indent = "|-", secondIndent = "  ";
+		while(subnetPrefixLength + bitShift <= subnet.getBitCount()) {
+			// adjust original subnet prefix length
+			subnetPrefixLength += bitShift;
+			IPAddress blocks = subnet.setPrefixLength(subnetPrefixLength, false);
+			// iterate through all prefixes
+			Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+			while(blocksIterator.hasNext()) {
+				IPAddress next = blocksIterator.next();
+				System.out.println(indent + next + " size " + next.getCount());
+			}
+			indent = secondIndent + "|-";
+			secondIndent += "  ";
+		}
+	}
+
+Output:
+
+    192.168.0.0/29 size 8
+    |-192.168.0.0/30 size 4
+    |-192.168.0.4/30 size 4
+      |-192.168.0.0/31 size 2
+      |-192.168.0.2/31 size 2
+      |-192.168.0.4/31 size 2
+      |-192.168.0.6/31 size 2
+        |-192.168.0.0/32 size 1
+        |-192.168.0.1/32 size 1
+        |-192.168.0.2/32 size 1
+        |-192.168.0.3/32 size 1
+        |-192.168.0.4/32 size 1
+        |-192.168.0.5/32 size 1
+        |-192.168.0.6/32 size 1
+        |-192.168.0.7/32 size 1
+
+Iterate, ordered by block containment (depth-first traversal)...
+	
+	IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+	listByContainment(subnet, 1);
+
+	static void listByContainment(IPAddress subnet, int bitShift) {
+		recurseBlocks(subnet, "", "", bitShift);
+	}
+	
+	static void recurseBlocks(IPAddress subnet, String indent, String secondIndent, int bitShift) {
+		System.out.println(indent + subnet + " size " + subnet.getCount());
+		int prefLength = subnet.getPrefixLength();
+		if(prefLength >= subnet.getBitCount()) {
+			return;
+		}
+		prefLength += bitShift;
+		// adjust the current block prefix length by the increment
+		IPAddress blocks = subnet.setPrefixLength(prefLength, false);
+		// iterate through those blocks
+		Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+		indent = secondIndent + "|-";
+		String secIndent = secondIndent + "| ";
+		while(true) {
+			IPAddress next = blocksIterator.next();
+			if(blocksIterator.hasNext()) {
+				recurseBlocks(next, indent, secIndent, bitShift);
+			} else {
+				recurseBlocks(next, indent, secondIndent + "  ", bitShift);
+				if(prefLength >= subnet.getBitCount()) {
+					System.out.println(secondIndent);
+				}
+				break;
+			}
+		}
+	}
+
+Output:
+
+    192.168.0.0/29 size 8
+    |-192.168.0.0/30 size 4
+    | |-192.168.0.0/31 size 2
+    | | |-192.168.0.0/32 size 1
+    | | |-192.168.0.1/32 size 1
+    | | 
+    | |-192.168.0.2/31 size 2
+    |   |-192.168.0.2/32 size 1
+    |   |-192.168.0.3/32 size 1
+    |   
+    |-192.168.0.4/30 size 4
+      |-192.168.0.4/31 size 2
+      | |-192.168.0.4/32 size 1
+      | |-192.168.0.5/32 size 1
+      | 
+      |-192.168.0.6/31 size 2
+        |-192.168.0.6/32 size 1
+        |-192.168.0.7/32 size 1
+
 ## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
 
 	String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
@@ -414,7 +518,6 @@ Output:
 	System.out.println(binaryStr);
 
 Output:
-
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
 ## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
