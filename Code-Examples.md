@@ -299,7 +299,8 @@ Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744
 			if(i < edgeCount) { // initial values
 				System.out.println(++i + ": " + addr);
 			} else if(currCount.compareTo(bigEdge) < 0) { // end values
-				System.out.println(count.subtract(currCount) + ": " + addr);
+				System.out.println(count.subtract(currCount) + ": " +
+					addr);
 			} else if(i == edgeCount) {
 				System.out.println("skipping...");
 				i++;
@@ -327,7 +328,8 @@ List addresses at the beginning and end of a subnet's address range.
 	}
 	
 	static void iterateEdges(IPAddress subnet, int edgeCount) {
-		if(subnet.getCount().compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
+		if(subnet.getCount().
+				compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
 			int i = 0;
 			for(IPAddress addr: subnet.getIterable()) {
 				System.out.println(++i + ": " + addr);
@@ -504,7 +506,8 @@ static void recurseBlocks(IPAddress subnet, String indent, String secondIndent,
 	// adjust the current block prefix length by the increment
 	IPAddress blocks = subnet.setPrefixLength(prefLength, false);
 	// iterate through those blocks
-	Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+	Iterator<? extends IPAddress> blocksIterator = 
+		blocks.prefixBlockIterator();
 	indent = secondIndent + "|-";
 	String secIndent = secondIndent + "| ";
 	while(true) {
@@ -543,33 +546,32 @@ Output:
         |-192.168.0.7/32 size 1
 
 ## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
-
-	String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
-
-	IPAddressString addrStr = new IPAddressString(str);
-	IPAddress addr  = addrStr.getAddress();
-	String binaryStr = addr.toBinaryString();
-	System.out.println(binaryStr);
-
+```java
+String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
+IPAddressString addrStr = new IPAddressString(str);
+IPAddress addr  = addrStr.getAddress();
+String binaryStr = addr.toBinaryString();
+System.out.println(binaryStr);
+```
 Output:
+	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
 ## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
+```java
+static void isMulticast(String addressStr) {
+	IPAddressString addrString = new IPAddressString(addressStr);
+	IPAddress addr = addrString.getAddress();
+	boolean result = addr.isMulticast();
+	System.out.println(addr +  " is multicast " + result);
+}
 
-	static void isMulticast(String addressStr) {
-		IPAddressString addrString = new IPAddressString(addressStr);
-		IPAddress addr = addrString.getAddress();
-		boolean result = addr.isMulticast();
-		System.out.println(addr +  " is multicast " + result);
-	}
-
-	isMulticast("224.0.0.0/4");
-	isMulticast("ff00::/64");
-	isMulticast("224-239.0.0.1-5");
-	isMulticast("1.0.0.0/4");
-	isMulticast("fe::/64");
-
-    
+isMulticast("224.0.0.0/4");
+isMulticast("ff00::/64");
+isMulticast("224-239.0.0.1-5");
+isMulticast("1.0.0.0/4");
+isMulticast("fe::/64");
+```
 
 Output:
 
