@@ -10,6 +10,7 @@
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+* [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Check if Multicast](#check-if-multicast)
 
@@ -544,6 +545,81 @@ Output:
       |-192.168.0.6/31 size 2
         |-192.168.0.6/32 size 1
         |-192.168.0.7/32 size 1
+
+## Produce a Variety of Strings of an Address for Text Search
+```java
+strings("ffff::a000:0/108");
+strings("ffff::8fff:ffff:0:ffff");	
+
+static void strings(String str) {
+	IPAddress addr = new IPAddressString(str).getAddress();
+	String strings[] = addr.toStandardStrings();
+	HashSet<String> stringSet = new HashSet<String>();
+	Collections.addAll(stringSet, strings);
+	System.out.println(stringSet.size() + " strings:\n" + toString(stringSet) + '\n');
+}
+	
+static String toString(Set<String> s) {
+	Iterator<String> it = s.iterator();
+	StringBuilder sb = new StringBuilder();
+	if (it.hasNext()) {
+		sb.append(it.next());
+		while(it.hasNext()) {
+			sb.append(",\n");
+			sb.append(it.next());
+		}
+	}
+	return sb.toString();
+}
+```
+Output:
+
+    18 strings:
+    ffff:0000:0000:0000:0000:0000:160.000.000.000/108,
+    FFFF:0:0:0:0:0:160.000.000.000/108,
+    FFFF:0:0:0:0:0:A000:0/108,
+    ffff::a000:0/108,
+    FFFF::160.000.000.000/108,
+    FFFF:0000:0000:0000:0000:0000:160.000.000.000/108,
+    FFFF:0000:0000:0000:0000:0000:160.0.0.0/108,
+    ffff::160.0.0.0/108,
+    FFFF::160.0.0.0/108,
+    ffff:0:0:0:0:0:160.000.000.000/108,
+    FFFF::A000:0/108,
+    ffff:0000:0000:0000:0000:0000:160.0.0.0/108,
+    FFFF:0:0:0:0:0:160.0.0.0/108,
+    ffff:0:0:0:0:0:a000:0/108,
+    ffff:0000:0000:0000:0000:0000:a000:0000/108,
+    ffff::160.000.000.000/108,
+    FFFF:0000:0000:0000:0000:0000:A000:0000/108,
+    ffff:0:0:0:0:0:160.0.0.0/108
+
+    24 strings:
+    FFFF:0000:0000:0000:8FFF:FFFF:0000:FFFF,
+    ffff::8fff:ffff:0:ffff,
+    ffff:0:0:0:8fff:ffff:000.000.255.255,
+    FFFF::8FFF:FFFF:000.000.255.255,
+    FFFF:0000:0000:0000:8FFF:FFFF:000.000.255.255,
+    ffff:0000:0000:0000:8fff:ffff:0000:ffff,
+    ffff:0:0:0:8fff:ffff:0.0.255.255,
+    ffff:0:0:0:8fff:ffff:0:ffff,
+    ffff:0000:0000:0000:8fff:ffff:000.000.255.255,
+    FFFF:0000:0000:0000:8FFF:FFFF::FFFF,
+    FFFF:0000:0000:0000:8FFF:FFFF:0.0.255.255,
+    ffff::8fff:ffff:0000:ffff,
+    FFFF:0:0:0:8FFF:FFFF:0.0.255.255,
+    ffff:0000:0000:0000:8fff:ffff:0.0.255.255,
+    FFFF:0:0:0:8FFF:FFFF:000.000.255.255,
+    ffff::8fff:ffff:0.0.255.255,
+    FFFF:0:0:0:8FFF:FFFF:0:FFFF,
+    ffff:0:0:0:8fff:ffff::ffff,
+    FFFF:0:0:0:8FFF:FFFF::FFFF,
+    FFFF::8FFF:FFFF:0:FFFF,
+    FFFF::8FFF:FFFF:0000:FFFF,
+    ffff:0000:0000:0000:8fff:ffff::ffff,
+    ffff::8fff:ffff:000.000.255.255,
+    FFFF::8FFF:FFFF:0.0.255.255
+
 
 ## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
 ```java
