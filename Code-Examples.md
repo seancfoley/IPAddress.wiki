@@ -680,7 +680,7 @@ System.out.println("combined " + subnet + " with " + mac + " resulting in " +
 				
 // back to mac again
 MACAddress macAgain = converted.toEUI(false);
-System.out.println("MAC extracted " + macAgain);
+System.out.println("extracted " + macAgain);
 		
 // convert to the link-local IPv6 address
 IPv6Address linkLocal = macAgain.toLinkLocalIPv6();
@@ -690,7 +690,7 @@ Output:
 
     combined 1111:2222:3333:4444::/64 with aa:bb:cc:dd:ee:ff resulting in 1111:2222:3333:4444:a8bb:ccff:fedd:eeff/64
     combined 1111:2222:3333:4444::/64 with aa:bb:cc:dd:ee:ff resulting in 1111:2222:3333:4444:a8bb:ccff:fedd:eeff/64
-    MAC extracted aa:bb:cc:dd:ee:ff
+    extracted aa:bb:cc:dd:ee:ff
     converted aa:bb:cc:dd:ee:ff to link local fe80::a8bb:ccff:fedd:eeff
 
 ## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
