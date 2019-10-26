@@ -1,5 +1,5 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
-* [Check if String is an IP Address or Host Name](#check-if-string-is-an-ip-address-or-host-name)   
+* [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
@@ -37,7 +37,7 @@ if(addr != null) {
 	// use address
 }
 ```
-## [Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
+## [Parse and Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
 ```java
