@@ -344,7 +344,8 @@ static void iterateEdges(IPAddress subnet, int edgeCount) {
 		System.out.println("skipping...");
 		BigInteger count = subnet.getCount();
 		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    		System.out.println(count.add(BigInteger.valueOf(decrement))
+	    		System.out.println(
+				count.add(BigInteger.valueOf(decrement))
 	    			+ ": " + upper.increment(decrement));
 	    	}
 	}
