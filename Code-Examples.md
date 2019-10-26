@@ -12,6 +12,7 @@
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
 * [Convert to Binary String](#convert-to-binary-string)  
+* [Convert IPv6 address to/from MAC Address](#convert-ipv6-address-to-or-from-mac-address)  
 * [Check if Multicast](#check-if-multicast)
 
 ## Parse IP Address or Subnet String
@@ -634,6 +635,37 @@ System.out.println(binaryStr);
 Output:
 	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
+
+## Convert IPv6 address to or from MAC Address
+```java
+// start with a /64 prefix and a mac address
+IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").getAddress().toIPv6();
+MACAddress mac = new MACAddressString("aa:bb:cc:dd:ee:ff").getAddress();
+		
+// break into the components and combine ourselves
+IPv6AddressSection prefix = subnet.getNetworkSection();
+IPv6AddressSection macConverted = mac.toEUI64IPv6();
+IPv6Address converted = new IPv6Address(prefix.append(macConverted));
+System.out.println("combined " + subnet + " with " + mac + " resulting in " + converted);
+
+// or use a shortcut
+IPv6Address convertedAgain = new IPv6Address(subnet, mac);
+System.out.println("combined " + subnet + " with " + mac + " resulting in " + convertedAgain);
+				
+// back to mac again
+MACAddress macAgain = converted.toEUI(false);
+System.out.println("MAC extracted " + macAgain);
+		
+// convert to the link-local IPv6 address
+IPv6Address linkLocal = macAgain.toLinkLocalIPv6();
+System.out.println("converted " + mac + " to link local " + linkLocal);
+```
+Output:
+
+    combined 1111:2222:3333:4444::/64 with aa:bb:cc:dd:ee:ff resulting in 1111:2222:3333:4444:a8bb:ccff:fedd:eeff/64
+    combined 1111:2222:3333:4444::/64 with aa:bb:cc:dd:ee:ff resulting in 1111:2222:3333:4444:a8bb:ccff:fedd:eeff/64
+    MAC extracted aa:bb:cc:dd:ee:ff
+    converted aa:bb:cc:dd:ee:ff to link local fe80::a8bb:ccff:fedd:eeff
 
 ## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
 ```java
