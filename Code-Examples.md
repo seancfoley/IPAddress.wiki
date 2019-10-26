@@ -1,5 +1,6 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
+* [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
@@ -70,6 +71,28 @@ Output:
     address: ::1
     1.2.?.4 Host error: invalid character at index 4
 
+## [Parse Socket Address](https://stackoverflow.com/questions/2345063/java-common-way-to-validate-and-convert-hostport-to-inetsocketaddress/54059023#54059023)
+A socket address, or TCP address, consists of address and port, or possibly a host name and port.  Use HostName to parse.
+```java
+String hostName = "[a:b:c:d:e:f:a:b]:8080";
+String hostName2 = "1.2.3.4:8080";
+String hostName3 = "a.com:8080";
+try {
+	HostName host = new HostName(hostName);
+	host.validate(); // use to throw parse exception, rather than check for null
+	InetSocketAddress address = host.asInetSocketAddress();
+	HostName host2 = new HostName(hostName2);
+	host2.validate();
+	InetSocketAddress address2 = host2.asInetSocketAddress();
+	HostName host3 = new HostName(hostName3);
+	host3.validate();
+	InetSocketAddress address3 = host3.asInetSocketAddress();
+	// use socket addresses
+} catch (HostNameException e) {
+	String msg = e.getMessage();
+	// handle improperly formatted host name or address string
+}
+```
 ## Convert to or from bytes, int, BigInteger or InetAddress
 
 **IP-version polymorphic to BigInteger and back:**
