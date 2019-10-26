@@ -662,18 +662,21 @@ Output:
 ## Convert IPv6 address to or from MAC Address
 ```java
 // start with a /64 prefix and a mac address
-IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").getAddress().toIPv6();
+IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").
+	getAddress().toIPv6();
 MACAddress mac = new MACAddressString("aa:bb:cc:dd:ee:ff").getAddress();
 		
 // break into the components and combine ourselves
 IPv6AddressSection prefix = subnet.getNetworkSection();
 IPv6AddressSection macConverted = mac.toEUI64IPv6();
 IPv6Address converted = new IPv6Address(prefix.append(macConverted));
-System.out.println("combined " + subnet + " with " + mac + " resulting in " + converted);
+System.out.println("combined " + subnet + " with " + mac + " resulting in " + 
+	converted);
 
 // or use a shortcut
 IPv6Address convertedAgain = new IPv6Address(subnet, mac);
-System.out.println("combined " + subnet + " with " + mac + " resulting in " + convertedAgain);
+System.out.println("combined " + subnet + " with " + mac + " resulting in " + 
+	convertedAgain);
 				
 // back to mac again
 MACAddress macAgain = converted.toEUI(false);
