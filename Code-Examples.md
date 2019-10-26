@@ -557,7 +557,8 @@ static void strings(String str) {
 	String strings[] = addr.toStandardStrings();
 	HashSet<String> stringSet = new HashSet<String>();
 	Collections.addAll(stringSet, strings);
-	System.out.println(stringSet.size() + " strings:\n" + toString(stringSet) + '\n');
+	System.out.println(stringSet.size() + " strings:\n" + 
+		toString(stringSet) + '\n');
 }
 	
 static String toString(Set<String> s) {
