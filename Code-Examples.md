@@ -15,7 +15,7 @@
 * [Convert IPv6 address to/from MAC Address](#convert-ipv6-address-to-or-from-mac-address)  
 * [Check if Multicast](#check-if-multicast)
 
-## Parse IP Address or Subnet String
+## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
 
