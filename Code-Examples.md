@@ -787,7 +787,8 @@ static IPv6Address[] filterIPv6(IPAddressString ipAddrStrs[]) {
 }
 	
 static ByteBuffer writeToBuffer(IPv4Address ipv4Addresses[]) {
-	ByteBuffer buf = ByteBuffer.allocateDirect(ipv4Addresses.length * IPv4Address.BYTE_COUNT);
+	ByteBuffer buf = ByteBuffer.allocateDirect(
+		ipv4Addresses.length * IPv4Address.BYTE_COUNT);
 	buf.order(ByteOrder.nativeOrder()); // use correct order when writing ints
 	for(IPv4Address addr : ipv4Addresses) {
 		buf.putInt(addr.intValue());
@@ -797,8 +798,10 @@ static ByteBuffer writeToBuffer(IPv4Address ipv4Addresses[]) {
 
 static ByteBuffer writeToBuffer(IPv6Address ipv6Addresses[]) {
 	int addressByteSize = IPv6Address.BYTE_COUNT;
-	ByteBuffer buf = ByteBuffer.allocateDirect(ipv6Addresses.length * addressByteSize);
-	boolean isLittleEndian = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
+	ByteBuffer buf = ByteBuffer.allocateDirect(
+		ipv6Addresses.length * addressByteSize);
+	boolean isLittleEndian = 
+		ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
 	byte bytes[] = new byte[addressByteSize];
 	for(IPAddress addr : ipv6Addresses) {
 		if(isLittleEndian) {
