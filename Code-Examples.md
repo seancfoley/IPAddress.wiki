@@ -1,7 +1,7 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](#parse-socket-address)
-* [Convert to/from byte[] or int or BigInteger or InetAddress](#convert-to-or-from-bytes-int-biginteger-or-inetaddress)
+* [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
@@ -13,7 +13,7 @@
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
 * [Convert to Binary String](#convert-to-binary-string)  
-* [Convert IPv6 address to/from MAC Address](#convert-ipv6-address-to-or-from-mac-address)  
+* [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Check if Multicast](#check-if-multicast)
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
@@ -93,7 +93,7 @@ try {
 	// handle improperly formatted host name or address string
 }
 ```
-## Convert to or from bytes, int, BigInteger or InetAddress
+## Convert to/from bytes, int, BigInteger or InetAddress
 
 **IP-version polymorphic to BigInteger and back:**
 ```java
@@ -659,7 +659,7 @@ Output:
 	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
-## Convert IPv6 address to or from MAC Address
+## Convert to/from IPv6 address from/to MAC Address
 ```java
 // start with a /64 prefix and a mac address
 IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").
