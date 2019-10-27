@@ -16,6 +16,7 @@
 * [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Check if Multicast](#check-if-multicast)
 * [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) 
+* [Write Addresses to Direct Byte Buffer in Native Byte Order](#write-addresses-to-direct-byte-buffer-in-native-byte-order)
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
 
@@ -747,3 +748,65 @@ Output:
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1]
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
+## Write Addresses to Direct Byte Buffer in Native Byte Order
+
+Addresses transmitted across a network as multi-byte integers, such as in the header of an IPv4 or IPv6 packet, are in network byte order (big endian), the IP protocol standard ordering of bytes for multi-byte integers.
+
+IPAddress uses the same ordering for segments, byte arrays and integers, much like java.net.InetAddress.
+
+When using a native integer on a little-endian machine, or any other address value in little-endian byte order, you can switch the byte order after reading, or before writing.
+```java
+IPAddressString ipAddrStrings[] = getAddressStrings(
+	"1.2.3.4", 
+	"1:2:3:4:5:6:7:8",
+	"127.0.0.1",
+	"::1");
+ByteBuffer ipv4Bytes = writeToBuffer(filterIPv4(ipAddrStrings));
+ByteBuffer ipv6Bytes = writeToBuffer(filterIPv6(ipAddrStrings));
+System.out.println(ipv4Bytes); //java.nio.DirectByteBuffer[pos=8 lim=8 cap=8]
+System.out.println(ipv6Bytes); //java.nio.DirectByteBuffer[pos=32 lim=32 cap=32]
+	
+static IPAddressString[] getAddressStrings(String ...addrStr) {
+	return Arrays.stream(addrStr).
+		map(str -> new IPAddressString(str)).
+		toArray(IPAddressString[]::new);
+}
+	
+static IPv4Address[] filterIPv4(IPAddressString ipAddrStrs[]) {
+	return Arrays.stream(ipAddrStrs).
+		filter(ipAddrStr -> ipAddrStr.isIPv4()).
+		map(ipAddrStr -> ipAddrStr.getAddress().toIPv4()).
+		toArray(IPv4Address[]::new);
+}
+	
+static IPv6Address[] filterIPv6(IPAddressString ipAddrStrs[]) {
+	return Arrays.stream(ipAddrStrs).
+		filter(ipAddrStr -> ipAddrStr.isIPv6()).
+		map(ipAddrStr -> ipAddrStr.getAddress().toIPv6()).
+		toArray(IPv6Address[]::new);
+}
+	
+static ByteBuffer writeToBuffer(IPv4Address ipv4Addresses[]) {
+	ByteBuffer buf = ByteBuffer.allocateDirect(ipv4Addresses.length * IPv4Address.BYTE_COUNT);
+	buf.order(ByteOrder.nativeOrder()); // use correct order when writing ints
+	for(IPv4Address addr : ipv4Addresses) {
+		buf.putInt(addr.intValue());
+	}
+	return buf;
+}
+
+static ByteBuffer writeToBuffer(IPv6Address ipv6Addresses[]) {
+	int addressByteSize = IPv6Address.BYTE_COUNT;
+	ByteBuffer buf = ByteBuffer.allocateDirect(ipv6Addresses.length * addressByteSize);
+	boolean isLittleEndian = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
+	byte bytes[] = new byte[addressByteSize];
+	for(IPAddress addr : ipv6Addresses) {
+		if(isLittleEndian) {
+			addr = addr.reverseBytes();
+		}
+		addr.getBytes(bytes);
+		buf.put(bytes);
+	}
+	return buf; 
+}
+```
