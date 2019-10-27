@@ -824,7 +824,8 @@ static interface Creator {
 static IPAddress[] readFromBuffer(byte bytes[], int addressByteCount,
 		Creator creator) {
 	IPAddress result[] = new IPAddress[bytes.length / addressByteCount];
-	boolean isLittleEndian = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
+	boolean isLittleEndian = 
+		ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
 	for(int i = 0, j = addressByteCount, k = 0; k < result.length; 
 			i = j, j += addressByteCount, k++) {
 		IPAddress addr = creator.apply(bytes, i, j);
