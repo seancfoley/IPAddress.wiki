@@ -273,6 +273,7 @@ Note that the above works the same way with IPv6 prefixed address strings.
 
 
 ## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+Containment and equality checks work the same regardless of whether something is a subnet or address.  The same operations are available from IPAddress.  IPAddress object creation is not always necessary when using IPAddressString to check. 
 ```java
 contains("10.10.20.0/30", "10.10.20.3");
 contains("10.10.20.0/30", "10.10.20.5");
