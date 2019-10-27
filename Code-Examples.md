@@ -720,7 +720,7 @@ Output:
     1.0.0.0/4 is multicast false
     fe::/64 is multicast false
 
-## Convert to/from IPv6 address from/to Ascii Base 85 Encoding
+## [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](https://tools.ietf.org/html/rfc1924)
 
 Storing an IPv6 address, with no scope or zone, takes 16 bytes.  When using ascii chars with conventional notation, it takes anywhere from two bytes ("::") to 45 bytes ("aaaa:bbbb:cccc:dddd:eeee:ffff:255.255.255.255"), typically extending to 39 bytes ("aaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb").  Using a base 85 ascii string takes 20 bytes, not much more than using bytes directly.
 ```java
