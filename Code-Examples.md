@@ -15,6 +15,7 @@
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Check if Multicast](#check-if-multicast)
+* [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) 
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
 
@@ -718,4 +719,31 @@ Output:
     1.0.0.0/4 is multicast false
     fe::/64 is multicast false
 
+## Convert to/from IPv6 address from/to Ascii Base 85 Encoding
+
+Storing an IPv6 address, with no scope or zone, takes 16 bytes.  When using ascii chars with conventional notation, it takes anywhere from two bytes ("::") to 45 bytes ("aaaa:bbbb:cccc:dddd:eeee:ffff:255.255.255.255"), typically extending to 39 bytes ("aaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb").  Using a base 85 ascii string takes 20 bytes, not much more than using bytes directly.
+```java
+IPv6Address addr = new IPAddressString("102:304:506:708:90a:b0c:d0e:fff").
+	toAddress().toIPv6();
+				
+// to bytes and back
+bytes = addr.getBytes();
+addr = new IPv6Address(bytes);
+print(addr, bytes);
+		
+// to ascii bytes and back
+Charset utf8 = StandardCharsets.UTF_8;
+bytes = addr.toBase85String().getBytes(utf8);
+addr = new IPAddressString(new String(bytes, utf8)).toAddress().toIPv6();
+print(addr, bytes);
+	
+static void print(IPAddress addr, byte bytes[]) {
+	System.out.println("got " + addr + " from byte[] len " + bytes.length +
+		' ' + Arrays.toString(bytes));
+}
+```
+Output:
+
+    got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1]
+    got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
