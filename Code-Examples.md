@@ -757,7 +757,7 @@ Addresses transmitted across a network as multi-byte integers, such as in the he
 
 IPAddress uses the same ordering for segments, byte arrays and integers, much like java.net.InetAddress.
 
-When using a native integer on a little-endian machine, or any other address value in little-endian byte order, you can switch the byte order before writing, or after reading.
+When using a native integer on a little-endian machine, or any other address value in little-endian byte order, you can switch the byte order before writing, or after reading.  Most architectures in widespread use today use little-endian, whether intel (mac or windows), arm (supports both but most devices using arm are little-endian), power (was big endian but now little), so doing the byte reversal between network and native architecture is common.
 ```java
 IPAddressString ipAddrStrings[] = getAddressStrings(
 	"1.2.3.4", 
