@@ -734,7 +734,9 @@ print(addr, bytes);
 		
 // to ascii bytes and back
 Charset utf8 = StandardCharsets.UTF_8;
-bytes = addr.toBase85String().getBytes(utf8);
+String base85Str = addr.toBase85String();
+System.out.println("base 85 string is " + base85Str);
+bytes = base85Str.getBytes(utf8);
 addr = new IPAddressString(new String(bytes, utf8)).toAddress().toIPv6();
 print(addr, bytes);
 	
@@ -746,6 +748,7 @@ static void print(IPAddress addr, byte bytes[]) {
 Output:
 
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1]
+    base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
