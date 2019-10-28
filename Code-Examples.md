@@ -81,7 +81,7 @@ String hostName2 = "1.2.3.4:8080";
 String hostName3 = "a.com:8080";
 try {
 	HostName host = new HostName(hostName);
-	host.validate(); // use to throw parse exception, rather than check for null
+	host.validate(); // to throw parse exception, rather than check for null
 	InetSocketAddress address = host.asInetSocketAddress();
 	HostName host2 = new HostName(hostName2);
 	host2.validate();
