@@ -124,7 +124,7 @@ Output:
 IPAddress loopback = new IPAddressString("::1").getAddress();
 byte bytes[] = loopback.getBytes(); 
 System.out.println(Arrays.toString(bytes));
-IPAddress backAgain = generator.from(bytes);
+IPAddress backAgain = new IPAddressGenerator().from(bytes);
 System.out.println(backAgain);
 ```
 Output:
@@ -137,7 +137,7 @@ Output:
 IPAddress loopback = new IPAddressString("::1").getAddress();
 InetAddress inetAddress = loopback.toInetAddress();
 System.out.println(inetAddress);
-IPAddress andBackAgain = generator.from(inetAddress);
+IPAddress andBackAgain = new IPAddressGenerator().from(inetAddress);
 System.out.println(andBackAgain);
 ```
 Output:
