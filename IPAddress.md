@@ -1,8 +1,6 @@
-# IPAddress
-
 [Code examples](Code-Examples)
 
-# Users
+## Users
 * [REWE digital](https://www.rewe-digital.com/)
 * [Screenovate](https://www.screenovate.com/)
 * [Ericsson](https://www.ericsson.com)
