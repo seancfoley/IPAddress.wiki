@@ -2,7 +2,7 @@
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
-* [Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-from-CIDR-address-or-subnet)
+* [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
@@ -172,7 +172,8 @@ Output:
     2130706433
     127.0.0.1
 
-## Get Prefix Length, Network Mask, Network Address from CIDR Address or Subnet
+## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
+The code is entirely polymorphic.
 ```java
 cidr("192.168.10.0/24");
 cidr("2001:db8:abcd:0012::/64");
@@ -180,30 +181,45 @@ cidr("2001:db8:abcd:0012::/64");
 static void cidr(String str) {
 	IPAddressString addrString = new IPAddressString(str);
 	IPAddress addr = addrString.getAddress();
+	IPVersion version = addrString.getIPVersion();
+	IPAddressSegment[] segments = addr.getSegments();
+	int bitLength = addr.getBitCount();
+	BigInteger size = addr.getCount();
 	Integer prefixLen = addr.getNetworkPrefixLength();
 	IPAddress mask = addr.getNetworkMask();
 	IPAddress maskNoPrefix = mask.removePrefixLength();
+
+	// three different ways to get the network address
 	IPAddress networkAddr = addr.mask(mask);
 	IPAddress networkAddrAnotherWay = addr.getLower().withoutPrefixLength();
 	IPAddress networkAddrOneMoreWay = addr.toZeroHost().withoutPrefixLength();
 		
-	System.out.println("address: " + addr);
+	System.out.println(version + " address: " + addr);
 	System.out.println("prefix length: " + prefixLen);
-	System.out.println("mask with prefix length: " + mask);
+	System.out.println("bit length: " + bitLength);
+	System.out.println("segments: " + Arrays.asList(segments));
+	System.out.println("size: " + size);
+	System.out.println("mask with prefix: " + mask);
 	System.out.println("mask: " + maskNoPrefix);
 	System.out.println("network address: " + networkAddr + "\n");
 }
 ```
 Output:
 
-    address: 192.168.10.0/24
+    IPV4 address: 192.168.10.0/24
     prefix length: 24
-    mask with prefix length: 255.255.255.0/24
+    bit length: 32
+    segments: [192, 168, 10, 0-255]
+    size: 256
+    mask with prefix: 255.255.255.0/24
     mask: 255.255.255.0
     network address: 192.168.10.0
 
-    address: 2001:db8:abcd:12::/64
+    IPV6 address: 2001:db8:abcd:12::/64
     prefix length: 64
+    bit length: 128
+    segments: [0x2001, 0xdb8, 0xabcd, 0x12, 0x0-0xffff, 0x0-0xffff, 0x0-0xffff, 0x0-0xffff]
+    size: 18446744073709551616
     mask with prefix: ffff:ffff:ffff:ffff::/64
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
