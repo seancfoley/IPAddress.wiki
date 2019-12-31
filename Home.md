@@ -1,5 +1,6 @@
 [Code examples](Code-Examples)
-[Getting started with Intellij, Android, and Eclipse IDEs](IDEs)
+
+[Integrating into Development: Intellij, Android, and Eclipse](Development-IDEs)
 
 ## Users
 * [REWE digital](https://www.rewe-digital.com/)
