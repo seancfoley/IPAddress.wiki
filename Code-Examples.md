@@ -783,9 +783,9 @@ IPAddressString ipAddrStrings[] = getAddressStrings(
 ByteBuffer ipv4Bytes = writeToBuffer(filterIPv4(ipAddrStrings));
 ByteBuffer ipv6Bytes = writeToBuffer(filterIPv6(ipAddrStrings));
 IPAddress ipv4Addresses[] = readFromBuffer(getBufferBytes(ipv4Bytes), 
-	IPv4Address.BYTE_COUNT, IPv4Address::new);
+	IPv4Address.BYTE_COUNT);
 IPAddress ipv6Addresses[] = readFromBuffer(getBufferBytes(ipv6Bytes), 
-	IPv6Address.BYTE_COUNT, IPv6Address::new);
+	IPv6Address.BYTE_COUNT);
 System.out.println("IPv4: " + Arrays.asList(ipv4Addresses));
 System.out.println("IPv6: " + Arrays.asList(ipv6Addresses));
 
@@ -836,18 +836,13 @@ static ByteBuffer writeToBuffer(IPv6Address ipv6Addresses[]) {
 	return buf; 
 }
 
-static interface Creator {
-	IPAddress apply(byte bytes[], int index, int endIndex);
-}
-	
-static IPAddress[] readFromBuffer(byte bytes[], int addressByteCount,
-		Creator creator) {
+static IPAddress[] readFromBuffer(byte bytes[], int addressByteCount) {
+	IPAddressGenerator generator = new IPAddressGenerator();
 	IPAddress result[] = new IPAddress[bytes.length / addressByteCount];
-	boolean isLittleEndian = 
-		ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
-	for(int i = 0, j = addressByteCount, k = 0; k < result.length; 
+	boolean isLittleEndian = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
+	for(int i = 0, j = i + addressByteCount, k = 0; i < bytes.length; 
 			i = j, j += addressByteCount, k++) {
-		IPAddress addr = creator.apply(bytes, i, j);
+		IPAddress addr = generator.from(bytes, i, j);
 		if(isLittleEndian) {
 			addr = addr.reverseBytes();
 		}
