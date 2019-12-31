@@ -1,4 +1,5 @@
 [Code examples](Code-Examples)
+[Getting started with Intellij, Android, and Eclipse IDEs](IDEs)
 
 ## Users
 * [REWE digital](https://www.rewe-digital.com/)
