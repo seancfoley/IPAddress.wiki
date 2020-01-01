@@ -458,6 +458,7 @@ Output:
     Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
 
 ## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
+In this example, subnets are first filtered as IPv4 or IPv6, then IPv4 operations use longs while IPv6 operations use BigInteger to provide the integer values.
 ```java
 boolean inParallel = true;
 collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"},
