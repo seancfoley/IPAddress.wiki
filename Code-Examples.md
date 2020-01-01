@@ -8,6 +8,7 @@
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
+* [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
@@ -453,6 +454,41 @@ Output:
     Handling ::c/124 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
     Handling ::/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
     Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+
+## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
+```java
+boolean inParallel = true;
+collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"}, inParallel);
+	
+static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList, boolean inParallel) {
+	Stream<? extends IPAddress> joinedStream = AddressComponentRange.stream(IPAddress::stream, subnetList);
+	if(inParallel) {
+		joinedStream = joinedStream.parallel();
+	}
+	return joinedStream;
+}
+	
+static void collectInts(String strs[], boolean inParallel) {
+	System.out.println("Converting to integers the following " + strs.length + " subnets: " + Arrays.asList(strs));
+	List<? extends IPAddress> subnets = 
+			Arrays.stream(strs).map(IPAddressString::new).
+			map(IPAddressString::getAddress).collect(Collectors.toList());
+	List<Long> ipv4s = toStream(subnets, inParallel).
+			filter(IPAddress::isIPv4).map(IPAddress::toIPv4).
+			mapToLong(IPv4Address::longValue).boxed().collect(Collectors.toList());
+	List<BigInteger> ipv6s = toStream(subnets, inParallel).
+			filter(IPAddress::isIPv6).map(IPAddress::getValue).collect(Collectors.toList());
+	System.out.println("IPv4 addresses as unsigned ints: " + ipv4s);
+	System.out.println("IPv6 addresses as unsigned ints: " + ipv6s);
+}
+```
+Output:
+
+    Converting to integers the following 4 subnets: [1.2.3.8/29, 2.2.3.8/29, ::/124, 1::/124]
+    IPv4 addresses as unsigned ints: [16909064, 16909065, 16909066, 16909067, 16909068, 16909069, 16909070, 16909071, 33686280, 33686281, 33686282, 33686283, 33686284, 33686285, 33686286, 33686287]
+    IPv6 addresses as unsigned ints: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 5192296858534827628530496329220096, 5192296858534827628530496329220097, 5192296858534827628530496329220098, 5192296858534827628530496329220099, 5192296858534827628530496329220100, 5192296858534827628530496329220101, 5192296858534827628530496329220102, 5192296858534827628530496329220103, 5192296858534827628530496329220104, 5192296858534827628530496329220105, 5192296858534827628530496329220106, 5192296858534827628530496329220107, 5192296858534827628530496329220108, 5192296858534827628530496329220109, 5192296858534827628530496329220110, 5192296858534827628530496329220111]
+
+
 
 ## [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
 ```java
