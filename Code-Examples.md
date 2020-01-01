@@ -415,11 +415,13 @@ operate("::/124", inParallel);
 
 static void operate(String str, boolean inParallel) {
 	forEach(str, inParallel, (addr) -> {
-		System.out.println("Handling " + addr + " in thread " + Thread.currentThread());
+		System.out.println("Handling " + addr + " in thread " +
+			Thread.currentThread());
 	});
 }
 	
-static void forEach(String str, boolean inParallel, Consumer<? super IPAddress> action) {
+static void forEach(String str, boolean inParallel,
+		Consumer<? super IPAddress> action) {
 	IPAddress addr = new IPAddressString(str).getAddress();
 	Stream<? extends IPAddress> stream = addr.stream();
 	if(inParallel) {
@@ -458,10 +460,13 @@ Output:
 ## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
 ```java
 boolean inParallel = true;
-collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"}, inParallel);
+collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"},
+	inParallel);
 	
-static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList, boolean inParallel) {
-	Stream<? extends IPAddress> joinedStream = AddressComponentRange.stream(IPAddress::stream, subnetList);
+static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList,
+		boolean inParallel) {
+	Stream<? extends IPAddress> joinedStream =
+		AddressComponentRange.stream(IPAddress::stream, subnetList);
 	if(inParallel) {
 		joinedStream = joinedStream.parallel();
 	}
@@ -469,15 +474,19 @@ static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList
 }
 	
 static void collectInts(String strs[], boolean inParallel) {
-	System.out.println("Converting to integers the following " + strs.length + " subnets: " + Arrays.asList(strs));
+	System.out.println("Converting to integers the following " + strs.length +
+		" subnets: " + Arrays.asList(strs));
 	List<? extends IPAddress> subnets = 
 			Arrays.stream(strs).map(IPAddressString::new).
-			map(IPAddressString::getAddress).collect(Collectors.toList());
+			map(IPAddressString::getAddress).
+			collect(Collectors.toList());
 	List<Long> ipv4s = toStream(subnets, inParallel).
 			filter(IPAddress::isIPv4).map(IPAddress::toIPv4).
-			mapToLong(IPv4Address::longValue).boxed().collect(Collectors.toList());
+			mapToLong(IPv4Address::longValue).boxed().
+			collect(Collectors.toList());
 	List<BigInteger> ipv6s = toStream(subnets, inParallel).
-			filter(IPAddress::isIPv6).map(IPAddress::getValue).collect(Collectors.toList());
+			filter(IPAddress::isIPv6).map(IPAddress::getValue).
+			collect(Collectors.toList());
 	System.out.println("IPv4 addresses as unsigned ints: " + ipv4s);
 	System.out.println("IPv6 addresses as unsigned ints: " + ipv6s);
 }
