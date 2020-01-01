@@ -6,7 +6,8 @@
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
-* [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)  
+* [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
+* [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
@@ -403,6 +404,55 @@ Output:
     18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
     18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
     18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
+
+## Sequential or Parallel Operations on Subnets using Streams
+The output for the example shows the worker threads in use for parallel processing.
+```java
+boolean inParallel = true;
+operate("1.2.3.8/29", inParallel);
+operate("::/124", inParallel);
+
+static void operate(String str, boolean inParallel) {
+	forEach(str, inParallel, (addr) -> {
+		System.out.println("Handling " + addr + " in thread " + Thread.currentThread());
+	});
+}
+	
+static void forEach(String str, boolean inParallel, Consumer<? super IPAddress> action) {
+	IPAddress addr = new IPAddressString(str).getAddress();
+	Stream<? extends IPAddress> stream = addr.stream();
+	if(inParallel) {
+		stream = stream.parallel();
+	}
+	stream.forEach(action);
+}
+```
+Output:
+
+    Handling 1.2.3.12/29 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling 1.2.3.8/29 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling 1.2.3.14/29 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+    Handling 1.2.3.15/29 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling 1.2.3.11/29 in thread Thread[ForkJoinPool.commonPool-worker-13,5,main]
+    Handling 1.2.3.10/29 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling 1.2.3.9/29 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling 1.2.3.13/29 in thread Thread[main,5,main]
+    Handling ::e/124 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling ::d/124 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling ::7/124 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling ::b/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::5/124 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling ::4/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::2/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+    Handling ::a/124 in thread Thread[main,5,main]
+    Handling ::3/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::9/124 in thread Thread[ForkJoinPool.commonPool-worker-13,5,main]
+    Handling ::1/124 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling ::6/124 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling ::f/124 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling ::c/124 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling ::/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
 
 ## [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
 ```java
