@@ -478,15 +478,18 @@ static void collectInts(String strs[], boolean inParallel) {
 	System.out.println("Converting to integers the following " + strs.length +
 		" subnets: " + Arrays.asList(strs));
 	List<? extends IPAddress> subnets = 
-			Arrays.stream(strs).map(IPAddressString::new).
+			Arrays.stream(strs).
+			map(IPAddressString::new).
 			map(IPAddressString::getAddress).
 			collect(Collectors.toList());
 	List<Long> ipv4s = toStream(subnets, inParallel).
-			filter(IPAddress::isIPv4).map(IPAddress::toIPv4).
+			filter(IPAddress::isIPv4).
+			map(IPAddress::toIPv4).
 			mapToLong(IPv4Address::longValue).boxed().
 			collect(Collectors.toList());
 	List<BigInteger> ipv6s = toStream(subnets, inParallel).
-			filter(IPAddress::isIPv6).map(IPAddress::getValue).
+			filter(IPAddress::isIPv6).
+			map(IPAddress::getValue).
 			collect(Collectors.toList());
 	System.out.println("IPv4 addresses as unsigned ints: " + ipv4s);
 	System.out.println("IPv6 addresses as unsigned ints: " + ipv6s);
