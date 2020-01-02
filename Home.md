@@ -1,6 +1,6 @@
 [Code examples](Code-Examples)
 
-[Integrating into Development: Intellij, Android, and Eclipse](Development-IDEs)
+[Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
 * [REWE digital](https://www.rewe-digital.com/)
