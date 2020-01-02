@@ -14,15 +14,8 @@
 
 ### Add to Android Studio 3.5 Project
 
-First Open your project's build.gradle.  Add maven central to the end of the list of repositories, as shown:
-```allprojects {
-    repositories {
-        google()
-        jcenter()
-        mavenCentral()
-    }
-}
-```
+JCentral is one of Android Studio's default java repositories, which includes all Maven Central artifacts including ipaddress.
+
 1. Click File from the toolbar
 1. Project Structure (CTRL + SHIFT + ALT + S on Windows/Linux, ⌘ + ; on Mac OS X)
 1. Select Modules in the left panel, and app under modules, in the dialogs for Source and Target Compatibility choose 1.8 (Java 8)
