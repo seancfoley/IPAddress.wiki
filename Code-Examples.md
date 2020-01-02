@@ -208,7 +208,7 @@ static void cidr(String str) {
 ```
 Output:
 
-    IPV4 address: 192.168.10.0/24
+    IPv4 address: 192.168.10.0/24
     prefix length: 24
     bit length: 32
     segments: [192, 168, 10, 0-255]
@@ -217,7 +217,7 @@ Output:
     mask: 255.255.255.0
     network address: 192.168.10.0
 
-    IPV6 address: 2001:db8:abcd:12::/64
+    IPv6 address: 2001:db8:abcd:12::/64
     prefix length: 64
     bit length: 128
     segments: [0x2001, 0xdb8, 0xabcd, 0x12, 0x0-0xffff, 0x0-0xffff, 0x0-0xffff, 0x0-0xffff]
