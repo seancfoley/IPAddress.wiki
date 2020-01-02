@@ -9,7 +9,8 @@
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
 * [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
-* [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-covering-the-range)
+* [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
+* [From Start and End Address, Get a Single CIDR Block Covering Both](#from-start-and-end-address-get-a-single-cidr-block-covering-both)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
@@ -503,7 +504,7 @@ Output:
 
 
 
-## [From Start and End Address, Get a Minimal List of CIDR Blocks Covering the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
+## [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
 ```java
 toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 toPrefixBlocks("1.1.1.111", "1.1.1.120");
@@ -526,6 +527,29 @@ Output:
 
     Starting with range 1.1.1.111 -> 1.1.1.120,
     CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
+
+## From Start and End Address, Get a Single CIDR Block Covering Both
+In the example above, the prefix blocks span the range exactly.  If you are looking for just a single prefix block including both addresses:
+```java
+toPrefixBlock("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
+toPrefixBlock("1.1.1.111", "1.1.1.120");
+
+static void toPrefixBlock(String str1, String str2) {
+	IPAddressString string1 = new IPAddressString(str1),
+		string2 = new IPAddressString(str2);
+	IPAddress addr1 = string1.getAddress(),
+		addr2 = string2.getAddress();
+	System.out.println("Starting with range " + addr1.toSequentialRange(addr2) + 
+	    		",\nCIDR prefix block is " + addr1.coverWithPrefixBlock(addr2) + "\n");
+}
+```
+Output:
+
+    Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
+    CIDR prefix block is 2001:db8:abcd:12::/78
+
+    Starting with range 1.1.1.111 -> 1.1.1.120,
+    CIDR prefix block is 1.1.1.96/27
 
 ## [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://stackoverflow.com/questions/46584725/java-code-library-to-merge-continous-cidr-blocks/57828684#57828684)
 ```java
