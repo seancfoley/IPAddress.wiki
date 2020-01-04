@@ -801,7 +801,7 @@ Output:
 	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
-## Convert to/from IPv6 address from/to MAC Address
+## [Convert to/from IPv6 address from/to MAC Address](https://stackoverflow.com/questions/56132467/convert-macaddress-to-ipv6-link-local-in-java)
 ```java
 // start with a /64 prefix and a mac address
 IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").
