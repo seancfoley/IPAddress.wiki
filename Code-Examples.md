@@ -1058,11 +1058,15 @@ static class MyIPv4Address extends IPv4Address {
 					segs[0] = creator.createSegment(0x2001);
 					segs[1] = zero;
 					segs[2] = teredoServer.getSegment(0).join(
-						creator, teredoServer.getSegment(1));
+						creator, 
+						teredoServer.getSegment(1));
 					segs[3] = teredoServer.getSegment(2).join(
-						creator, teredoServer.getSegment(3));
-					segs[4] = creator.createSegment(teredoFlags);
-					segs[5] = creator.createSegment(~teredoPort);
+						creator,
+						teredoServer.getSegment(3));
+					segs[4] = creator.
+						createSegment(teredoFlags);
+					segs[5] = creator.
+						createSegment(~teredoPort);
 					IPv4Address embeddedAddress =
 						new MyIPv4Address(~intValue());
 					return embeddedAddress.getIPv6Address(segs);
@@ -1072,7 +1076,8 @@ static class MyIPv4Address extends IPv4Address {
 					segs[0] = creator.createSegment(0xfe80);
 					return getIPv6Address(segs);
 				} else if(isIsatap) {
-					segs[1] = segs[2] = segs[3] = segs[4] = zero;
+					segs[1] = segs[2] = segs[3] = segs[4] =
+						zero;
 					segs[0] = creator.createSegment(0xfe80);
 					segs[5] = creator.createSegment(0x5efe);
 					return getIPv6Address(segs);
@@ -1086,8 +1091,10 @@ static class MyIPv4Address extends IPv4Address {
 				IPv6AddressSegment segs[] = new IPv6AddressSegment[
 					IPv6Address.SEGMENT_COUNT];
 				segs[0] = creator.createSegment(0x2002);
-				segs[1] = getSegment(0).join(creator, getSegment(1));
-				segs[2] = getSegment(2).join(creator, getSegment(3));
+				segs[1] = getSegment(0).join(creator,
+					getSegment(1));
+				segs[2] = getSegment(2).join(creator,
+					getSegment(3));
 				segs[3] = segs[4] = segs[5] = segs[6] = segs[7] =
 					zero;
 				return new MyIPv6Address(segs);
