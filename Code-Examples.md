@@ -891,7 +891,7 @@ Output:
     base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
-## Extend Address Classes for Customized IPv4/v6 Address Conversion
+## [Extend Address Classes for Customized IPv4/v6 Address Conversion](https://stackoverflow.com/a/49516679/6801443)
 
 You can customize how IPv4/v6 conversion takes place, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
 
