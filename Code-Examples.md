@@ -897,8 +897,8 @@ You can customize how IPv4/v6 conversion takes place, if you are using a tunneli
 
 Here we extend the IPAddress IPv4 and IPv6 address types.  This is not absolutely necessary, you could also simply write routines for conversion using the existing IPv4Address and IPv6Address address types.  But extending the type system allows the conversion to be customized with no calls to external conversion routines required, instead using the built-in toIPv4/v6() methods, with the conversion rules governed by the instances themselves, thus reducing the potential for error.  This also allows the IPv4 addresses converted from IPv6 to remember details about their IPv6 counterparts.
 
-All address creation done within the IPAddress library goes through the network address creator instances.
-Providing your own network instances allows you to insert your own address types.  You override the address creation methods to create your own address instances.  In the creator types there are a few methods that create address instances, but for the purposes of this example we need override only one method in each creator, the one used from most places in the library, taking an address section as its only argument.  
+All address creation within the IPAddress library goes through the network address creator instances.
+Providing your own network instances allows you to insert your own address types.  You override the address creation methods to create your own address instances.  In the creator types there are a few methods that create address instances, but for the purposes of this example we need override only one method in each, the one used from most places in the library taking an address section as its only argument.  
 ```java
 static IPv4AddressNetwork myIPv4Network = new IPv4AddressNetwork() {
 		
@@ -907,7 +907,8 @@ static IPv4AddressNetwork myIPv4Network = new IPv4AddressNetwork() {
 		return new IPv4AddressCreator(myIPv4Network) {
 				
 			@Override
-			public IPv4Address createAddress(IPv4AddressSection section) {
+			public IPv4Address createAddress(
+					IPv4AddressSection section) {
 				return new MyIPv4Address(section);
 			}
 		};
@@ -921,16 +922,15 @@ static IPv6AddressNetwork myIPv6Network = new IPv6AddressNetwork() {
 		return new IPv6AddressCreator(this) {
 
 			@Override
-			public IPv6Address createAddress(IPv6AddressSection section) {
+			public IPv6Address createAddress(
+					IPv6AddressSection section) {
 				return new MyIPv6Address(section);
 			}
 		};
 	}
 };
 ```
-
-We override the getNetwork, getIPv4Network, and getIPv6Network methods to return our own network instances.  For the purpose of using our own IPv4/v6 address conversion, we override the isIPv4/v6Convertible() and toIPv4/v6() methods.
-
+You can override the getNetwork, getIPv4Network, and getIPv6Network methods to return your own network instances.  For the purpose of using our customized IPv4/v6 address conversion, we also override the isIPv4/v6Convertible() and toIPv4/v6() methods and put the conversion code in the toIPv4/v6() methods.
 ```java
 static class MyIPv6Address extends IPv6Address {
 		
@@ -967,8 +967,10 @@ static class MyIPv6Address extends IPv6Address {
 	public IPv4Address toIPv4() {
 		MyIPv4Address result;
 		if(isTeredo()) {
-			result = new MyIPv4Address(~getEmbeddedIPv4Address().intValue());
-			result.teredoServer = (MyIPv4Address) getEmbeddedIPv4Address(4);
+			result = new MyIPv4Address(
+				~getEmbeddedIPv4Address().intValue());
+			result.teredoServer =
+				(MyIPv4Address) getEmbeddedIPv4Address(4);
 			result.teredoFlags = getSegment(4).getSegmentValue();
 			result.teredoPort = ~getSegment(5).getSegmentValue();
 			result.isTeredo = true;
@@ -997,22 +999,24 @@ static class MyIPv6Address extends IPv6Address {
 		
 	String typeStr() {
 		return isTeredo() ? "Teredo " : 
-				is6To4() ? "6 To 4 " : 
-					is6Over4() ? "6 Over 4 " : 
-						isIsatap() ? "Isatap " : 
-							isIPv4Translatable() ? "IPv4-translated " :
-								isLoopback() ? "loopback " :
-									isIPv4Mapped() ? "IPv4-mapped " : "";
+			is6To4() ? "6 To 4 " : 
+			is6Over4() ? "6 Over 4 " : 
+			isIsatap() ? "Isatap " : 
+			isIPv4Translatable() ? "IPv4-translated " :
+			isLoopback() ? "loopback " :
+			isIPv4Mapped() ? "IPv4-mapped " : "";
 	}
 		
 	@Override
 	public String toString() {
-		return typeStr() + getClass().getSimpleName() + ' ' + super.toString();
+		return typeStr() + getClass().getSimpleName() + ' ' +
+			super.toString();
 	}
 }
 
 static class MyIPv4Address extends IPv4Address {
-	boolean isTeredo, is6To4, is6Over4, isIsatap, isIPv4Translatable, isIPv4Mapped;
+	boolean isTeredo, is6To4, is6Over4, isIsatap, isIPv4Translatable,
+		isIPv4Mapped;
 	int teredoFlags, teredoPort;
 	MyIPv4Address teredoServer;
 		
@@ -1042,22 +1046,29 @@ static class MyIPv4Address extends IPv4Address {
 		
 	@Override
 	public IPv6Address toIPv6() {
-		if(isTeredo || is6To4 || is6Over4 || isIsatap || isIPv4Translatable) {
-			IPv6AddressCreator creator = getIPv6Network().getAddressCreator();
+		if(isTeredo || is6To4 || is6Over4 || isIsatap ||
+				isIPv4Translatable) {
+			IPv6AddressCreator creator =
+				getIPv6Network().getAddressCreator();
 			IPv6AddressSegment zero = creator.createSegment(0);
 			if(isTeredo || is6Over4 || isIsatap || isIPv4Translatable) {
-				IPv6AddressSegment segs[] = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+				IPv6AddressSegment segs[] = new IPv6AddressSegment[
+						IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
 				if(isTeredo) {
 					segs[0] = creator.createSegment(0x2001);
 					segs[1] = zero;
-					segs[2] = teredoServer.getSegment(0).join(creator, teredoServer.getSegment(1));
-					segs[3] = teredoServer.getSegment(2).join(creator, teredoServer.getSegment(3));
+					segs[2] = teredoServer.getSegment(0).join(
+						creator, teredoServer.getSegment(1));
+					segs[3] = teredoServer.getSegment(2).join(
+						creator, teredoServer.getSegment(3));
 					segs[4] = creator.createSegment(teredoFlags);
 					segs[5] = creator.createSegment(~teredoPort);
-					IPv4Address embeddedAddress = new MyIPv4Address(~intValue());
+					IPv4Address embeddedAddress =
+						new MyIPv4Address(~intValue());
 					return embeddedAddress.getIPv6Address(segs);
 				} else if(is6Over4) {
-					segs[1] = segs[2] = segs[3] = segs[4] = segs[5] = zero;
+					segs[1] = segs[2] = segs[3] = segs[4] =
+						segs[5] = zero;
 					segs[0] = creator.createSegment(0xfe80);
 					return getIPv6Address(segs);
 				} else if(isIsatap) {
@@ -1066,16 +1077,19 @@ static class MyIPv4Address extends IPv4Address {
 					segs[5] = creator.createSegment(0x5efe);
 					return getIPv6Address(segs);
 				} else if(isIPv4Translatable) {
-					segs[0] = segs[1] = segs[2] = segs[3] = segs[5] = zero;
+					segs[0] = segs[1] = segs[2] = segs[3] =
+						segs[5] = zero;
 					segs[4] = creator.createSegment(0xffff);
 					return getIPv6Address(segs);
 				}
 			} else { // is6To4
-				IPv6AddressSegment segs[] = new IPv6AddressSegment[IPv6Address.SEGMENT_COUNT];
+				IPv6AddressSegment segs[] = new IPv6AddressSegment[
+					IPv6Address.SEGMENT_COUNT];
 				segs[0] = creator.createSegment(0x2002);
 				segs[1] = getSegment(0).join(creator, getSegment(1));
 				segs[2] = getSegment(2).join(creator, getSegment(3));
-				segs[3] = segs[4] = segs[5] = segs[6] = segs[7] = zero;
+				segs[3] = segs[4] = segs[5] = segs[6] = segs[7] =
+					zero;
 				return new MyIPv6Address(segs);
 			}
 		} else if(isLoopback()) {
@@ -1090,6 +1104,138 @@ static class MyIPv4Address extends IPv4Address {
 	}
 }
 ```
+String parameters allow you to select the network to use for address creation.
+```java	
+static final IPAddressStringParameters params = new IPAddressStringParameters.Builder().
+	getIPv6AddressParametersBuilder().setNetwork(myIPv6Network).getParentBuilder().
+	getIPv4AddressParametersBuilder().setNetwork(myIPv4Network).getParentBuilder().
+	toParams();
+```
+We extend IPAddressString for our own type that will always use the configured string parameters.
+```java
+static class MyIPAddressString extends IPAddressString {
+	public MyIPAddressString(String addr) {
+		super(addr, params);
+	}
+}
+```
+Here we show some sample code demonstrating the conversion.  We show both the default standard conversion provided by IPAddress that uses IPv4-mapped addresses, and we show the custom types using their own conversion.
+```java
+String addressStrs[] = {
+	"1.2.3.4",
+	"::ffff:a:b", // IPv4-mapped
+	"a:b:c:d:e:f:a:b",
+	"::1",
+	"2002:c000:0204::", // 6 to 4 192.0.2.4
+	"2001:0000:4136:e378:8000:63bf:3fff:fdd2", // Teredo, 192.0.2.45
+	"fe80::192.0.2.142", // 6 over 4
+	"::ffff:0:192.0.2.4", // IPv4-translatable
+	"fe80::0000:5efe:192.0.2.143" // Isatap
+};
+System.out.println("Using standard IPv4-mapped conversion");
+for(String addrStr : addressStrs) {
+	convert(addrStr, IPAddressString::new);
+}
+System.out.println("\n\nUsing customized conversion");
+for(String addrStr : addressStrs) {
+	convert(addrStr, MyIPAddressString::new);
+}
+
+static void convert(String str, Function<String, IPAddressString> creator) {
+	IPAddress address = creator.apply(str).getAddress();
+	if(address.isIPv4()) {
+		convertAndBack(address, IPAddress::toIPv6, IPAddress::toIPv4);
+	} else {
+		convertAndBack(address, IPAddress::toIPv4, IPAddress::toIPv6);
+	}
+}
+	
+static void convertAndBack(IPAddress addr, UnaryOperator<IPAddress> converter, UnaryOperator<IPAddress> converterBack) {
+	System.out.println("\nstarting with " + addr);
+	addr = converter.apply(addr);
+	if(addr != null) {
+		System.out.println("converted to " + addr);
+		addr = converterBack.apply(addr);
+		if(addr != null) {
+			System.out.println("converted back to " + addr);
+		} else {
+			System.out.println("not convertible back");
+		}
+	} else {
+		System.out.println("not convertible");
+	}
+}
+```
+Output:
+
+    Using standard IPv4-mapped conversion
+
+    starting with 1.2.3.4
+    converted to ::ffff:102:304
+    converted back to 1.2.3.4
+
+    starting with ::ffff:a:b
+    converted to 0.10.0.11
+    converted back to ::ffff:a:b
+
+    starting with a:b:c:d:e:f:a:b
+    not convertible
+
+    starting with ::1
+    not convertible
+
+    starting with 2002:c000:204::
+    not convertible
+
+    starting with 2001:0:4136:e378:8000:63bf:3fff:fdd2
+    not convertible
+
+    starting with fe80::c000:28e
+    not convertible
+
+    starting with ::ffff:0:c000:204
+    not convertible
+
+    starting with fe80::5efe:c000:28f
+    not convertible
+
+
+    Using customized conversion
+
+    starting with MyIPv4Address 1.2.3.4
+    converted to IPv4-mapped MyIPv6Address ::ffff:102:304
+    converted back to MyIPv4Address 1.2.3.4
+
+    starting with IPv4-mapped MyIPv6Address ::ffff:a:b
+    converted to MyIPv4Address 0.10.0.11
+    converted back to IPv4-mapped MyIPv6Address ::ffff:a:b
+
+    starting with MyIPv6Address a:b:c:d:e:f:a:b
+    not convertible
+
+    starting with loopback MyIPv6Address ::1
+    converted to MyIPv4Address 127.0.0.1
+    converted back to loopback MyIPv6Address ::1
+
+    starting with 6 To 4 MyIPv6Address 2002:c000:204::
+    converted to MyIPv4Address 192.0.2.4
+    converted back to 6 To 4 MyIPv6Address 2002:c000:204::
+
+    starting with Teredo MyIPv6Address 2001:0:4136:e378:8000:63bf:3fff:fdd2
+    converted to MyIPv4Address 192.0.2.45
+    converted back to Teredo MyIPv6Address 2001:0:4136:e378:8000:63bf:3fff:fdd2
+
+    starting with 6 Over 4 MyIPv6Address fe80::c000:28e
+    converted to MyIPv4Address 192.0.2.142
+    converted back to 6 Over 4 MyIPv6Address fe80::c000:28e
+
+    starting with IPv4-translated MyIPv6Address ::ffff:0:c000:204
+    converted to MyIPv4Address 192.0.2.4
+    converted back to IPv4-translated MyIPv6Address ::ffff:0:c000:204
+
+    starting with Isatap MyIPv6Address fe80::5efe:c000:28f
+    converted to MyIPv4Address 192.0.2.143
+    converted back to Isatap MyIPv6Address fe80::5efe:c000:28f
 
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
 
