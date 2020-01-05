@@ -18,7 +18,8 @@
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Check if Multicast](#check-if-multicast)
-* [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) 
+* [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
+* [Extend Address Classes for Customized IPv4/v6 Address Conversion](#extend-address-classes-for-customized-IPv4v6-address-conversion)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
@@ -889,6 +890,10 @@ Output:
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1]
     base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
+
+## Extend Address Classes for Customized IPv4/v6 Address Conversion
+
+TODO
 
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
 
