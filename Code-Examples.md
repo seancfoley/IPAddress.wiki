@@ -1179,8 +1179,6 @@ static void convertAndBack(IPAddress addr, UnaryOperator<IPAddress> converter,
 	}
 }
 ```
-In the output, you can see the standard conversion co-existing with the customized conversion, since it is governed by the chosen types, starting with either IPAddressString or MyIPAddressString.  With the customized conversion, the IPv4 addresses "remember" the conversion to use to go back to their IPv6 counterparts.
-
 Output:
 
     Using standard IPv4-mapped conversion
@@ -1251,6 +1249,8 @@ Output:
     starting with Isatap MyIPv6Address fe80::5efe:c000:28f
     converted to MyIPv4Address 192.0.2.143
     converted back to Isatap MyIPv6Address fe80::5efe:c000:28f
+
+In the output, you can see the standard conversion co-existing with the customized conversion, since it is governed by the address types, starting with either IPAddressString or MyIPAddressString.  With the customized conversion, the IPv4 addresses "remember" the conversion to use to go back to their IPv6 counterparts.
 
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
 
