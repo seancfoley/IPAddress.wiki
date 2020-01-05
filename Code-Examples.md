@@ -1053,7 +1053,7 @@ static class MyIPv4Address extends IPv4Address {
 			IPv6AddressSegment zero = creator.createSegment(0);
 			if(isTeredo || is6Over4 || isIsatap || isIPv4Translatable) {
 				IPv6AddressSegment segs[] = new IPv6AddressSegment[
-						IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+					IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
 				if(isTeredo) {
 					segs[0] = creator.createSegment(0x2001);
 					segs[1] = zero;
