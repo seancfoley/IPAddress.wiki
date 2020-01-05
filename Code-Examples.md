@@ -1,4 +1,4 @@
-Creating, Parsing, Checking Address/Subnet, Extracting Address/Subnet Info
+Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
