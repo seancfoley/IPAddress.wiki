@@ -997,7 +997,7 @@ static class MyIPv6Address extends IPv6Address {
 		return result;
 	}
 		
-	String typeStr() {
+	private String typeStr() {
 		return isTeredo() ? "Teredo " : 
 			is6To4() ? "6 To 4 " : 
 			is6Over4() ? "6 Over 4 " : 
@@ -1106,9 +1106,12 @@ static class MyIPv4Address extends IPv4Address {
 ```
 String parameters allow you to select the network to use for address creation.
 ```java	
-static final IPAddressStringParameters params = new IPAddressStringParameters.Builder().
-	getIPv6AddressParametersBuilder().setNetwork(myIPv6Network).getParentBuilder().
-	getIPv4AddressParametersBuilder().setNetwork(myIPv4Network).getParentBuilder().
+static final IPAddressStringParameters params =
+	new IPAddressStringParameters.Builder().
+		getIPv6AddressParametersBuilder().
+			setNetwork(myIPv6Network).getParentBuilder().
+		getIPv4AddressParametersBuilder().
+			setNetwork(myIPv4Network).getParentBuilder().
 	toParams();
 ```
 We extend IPAddressString for our own type that will always use the configured string parameters.
@@ -1150,7 +1153,8 @@ static void convert(String str, Function<String, IPAddressString> creator) {
 	}
 }
 	
-static void convertAndBack(IPAddress addr, UnaryOperator<IPAddress> converter, UnaryOperator<IPAddress> converterBack) {
+static void convertAndBack(IPAddress addr, UnaryOperator<IPAddress> converter,
+		UnaryOperator<IPAddress> converterBack) {
 	System.out.println("\nstarting with " + addr);
 	addr = converter.apply(addr);
 	if(addr != null) {
@@ -1166,6 +1170,8 @@ static void convertAndBack(IPAddress addr, UnaryOperator<IPAddress> converter, U
 	}
 }
 ```
+In the output, you can see the standard conversion co-existing with the customized conversion, since it is governed by the chosen types, starting with either IPAddressString or MyIPAddressString.  With the customized conversion, the IPv4 addresses "remember" the conversion to use to go back to their IPv6 counterparts.
+
 Output:
 
     Using standard IPv4-mapped conversion
