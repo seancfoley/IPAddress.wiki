@@ -1,9 +1,15 @@
+Creating, Parsing, Checking, Extracting Address Info
+
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
 * [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
+* [Check if Multicast](#check-if-multicast)
+
+Subnetting and Other Subnet Operations
+
 * [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
@@ -14,10 +20,12 @@
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+
+Converting to/from Other Formats
+
 * [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
 * [Convert to Binary String](#convert-to-binary-string)  
 * [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
-* [Check if Multicast](#check-if-multicast)
 * [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
 * [Extend Address Classes for Customized IPv4/v6 Address Conversion](#extend-address-classes-for-customized-IPv4v6-address-conversion)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
@@ -293,6 +301,29 @@ Output:
 
 Note that the above works the same way with IPv6 prefixed address strings.
 
+## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
+```java
+static void isMulticast(String addressStr) {
+	IPAddressString addrString = new IPAddressString(addressStr);
+	IPAddress addr = addrString.getAddress();
+	boolean result = addr.isMulticast();
+	System.out.println(addr +  " is multicast " + result);
+}
+
+isMulticast("224.0.0.0/4");
+isMulticast("ff00::/64");
+isMulticast("224-239.0.0.1-5");
+isMulticast("1.0.0.0/4");
+isMulticast("fe::/64");
+```
+
+Output:
+
+    224.0.0.0/4 is multicast true
+    ff00::/64 is multicast true
+    224-239.0.0.1-5 is multicast true
+    1.0.0.0/4 is multicast false
+    fe::/64 is multicast false
 
 ## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
 Containment and equality checks work the same regardless of whether something is a subnet or address.  The same operations are available from IPAddress.  IPAddress object creation is not always necessary when using IPAddressString to check. 
@@ -835,30 +866,6 @@ Output:
     combined 1111:2222:3333:4444::/64 with aa:bb:cc:dd:ee:ff resulting in 1111:2222:3333:4444:a8bb:ccff:fedd:eeff/64
     extracted aa:bb:cc:dd:ee:ff
     converted aa:bb:cc:dd:ee:ff to link local fe80::a8bb:ccff:fedd:eeff
-
-## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
-```java
-static void isMulticast(String addressStr) {
-	IPAddressString addrString = new IPAddressString(addressStr);
-	IPAddress addr = addrString.getAddress();
-	boolean result = addr.isMulticast();
-	System.out.println(addr +  " is multicast " + result);
-}
-
-isMulticast("224.0.0.0/4");
-isMulticast("ff00::/64");
-isMulticast("224-239.0.0.1-5");
-isMulticast("1.0.0.0/4");
-isMulticast("fe::/64");
-```
-
-Output:
-
-    224.0.0.0/4 is multicast true
-    ff00::/64 is multicast true
-    224-239.0.0.1-5 is multicast true
-    1.0.0.0/4 is multicast false
-    fe::/64 is multicast false
 
 ## [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](https://tools.ietf.org/html/rfc1924)
 
