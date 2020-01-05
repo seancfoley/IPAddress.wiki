@@ -1051,7 +1051,8 @@ static class MyIPv4Address extends IPv4Address {
 			IPv6AddressCreator creator =
 				getIPv6Network().getAddressCreator();
 			IPv6AddressSegment zero = creator.createSegment(0);
-			if(isTeredo || is6Over4 || isIsatap || isIPv4Translatable) {
+			if(isTeredo || is6Over4 || isIsatap || 
+					isIPv4Translatable) {
 				IPv6AddressSegment segs[] = new IPv6AddressSegment[
 					IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
 				if(isTeredo) {
@@ -1069,7 +1070,8 @@ static class MyIPv4Address extends IPv4Address {
 						createSegment(~teredoPort);
 					IPv4Address embeddedAddress =
 						new MyIPv4Address(~intValue());
-					return embeddedAddress.getIPv6Address(segs);
+					return embeddedAddress.
+						getIPv6Address(segs);
 				} else if(is6Over4) {
 					segs[1] = segs[2] = segs[3] = segs[4] =
 						segs[5] = zero;
