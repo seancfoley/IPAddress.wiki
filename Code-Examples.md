@@ -1046,50 +1046,53 @@ static class MyIPv4Address extends IPv4Address {
 		
 	@Override
 	public IPv6Address toIPv6() {
-		if(isTeredo || is6To4 || is6Over4 || isIsatap ||
-				isIPv4Translatable) {
-			IPv6AddressCreator creator =
-				getIPv6Network().getAddressCreator();
-			IPv6AddressSegment zero = creator.createSegment(0);
-			IPv6AddressSegment segs[];
-			if(isTeredo) {
-				segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
-				segs[0] = creator.createSegment(0x2001);
-				segs[1] = zero;
-				segs[2] = teredoServer.getSegment(0).join(creator, teredoServer.getSegment(1));
-				segs[3] = teredoServer.getSegment(2).join(creator, teredoServer.getSegment(3));
-				segs[4] = creator.createSegment(teredoFlags);
-				segs[5] = creator.createSegment(~teredoPort);
-				IPv4Address embeddedAddress = new MyIPv4Address(~intValue());
-				return embeddedAddress.getIPv6Address(segs);
-			} else if(is6Over4) {
-				segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
-				segs[1] = segs[2] = segs[3] = segs[4] = segs[5] = zero;
-				segs[0] = creator.createSegment(0xfe80);
-				return getIPv6Address(segs);
-			} else if(isIsatap) {
-				segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
-				segs[1] = segs[2] = segs[3] = segs[4] = zero;
-				segs[0] = creator.createSegment(0xfe80);
-				segs[5] = creator.createSegment(0x5efe);
-				return getIPv6Address(segs);
-			} else if(isIPv4Translatable) {
-				segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
-				segs[0] = segs[1] = segs[2] = segs[3] = segs[5] = zero;
-				segs[4] = creator.createSegment(0xffff);
-				return getIPv6Address(segs);
-			} else { // is6To4
-				segs = new IPv6AddressSegment[IPv6Address.SEGMENT_COUNT];
-				segs[0] = creator.createSegment(0x2002);
-				segs[1] = getSegment(0).join(creator, getSegment(1));
-				segs[2] = getSegment(2).join(creator, getSegment(3));
-				segs[3] = segs[4] = segs[5] = segs[6] = segs[7] = zero;
-				return new MyIPv6Address(segs);
-			}
+		if(isTeredo || is6To4 || is6Over4 || isIsatap || isIPv4Translatable) {
+			return convert();
 		} else if(isLoopback()) {
 			return getIPv6Network().getLoopback();
 		}
 		return super.toIPv6();
+	}
+		
+	private IPv6Address convert() {
+		IPv6AddressCreator creator = getIPv6Network().getAddressCreator();
+		IPv6AddressSegment zero = creator.createSegment(0);
+		IPv6AddressSegment segs[];
+		if(isTeredo) {
+			segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+			segs[0] = creator.createSegment(0x2001);
+			segs[1] = zero;
+			segs[2] = teredoServer.getSegment(0).join(creator, teredoServer.getSegment(1));
+			segs[3] = teredoServer.getSegment(2).join(creator, teredoServer.getSegment(3));
+			segs[4] = creator.createSegment(teredoFlags);
+			segs[5] = creator.createSegment(~teredoPort);
+			IPv4Address embeddedAddress = new MyIPv4Address(~intValue());
+			return embeddedAddress.getIPv6Address(segs);
+		} else if(is6Over4) {
+			segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+			segs[1] = segs[2] = segs[3] = segs[4] = segs[5] = zero;
+			segs[0] = creator.createSegment(0xfe80);
+			return getIPv6Address(segs);
+		} else if(isIsatap) {
+			segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+			segs[1] = segs[2] = segs[3] = segs[4] = zero;
+			segs[0] = creator.createSegment(0xfe80);
+			segs[5] = creator.createSegment(0x5efe);
+			return getIPv6Address(segs);
+		} else if(isIPv4Translatable) {
+			segs = new IPv6AddressSegment[IPv6Address.MIXED_ORIGINAL_SEGMENT_COUNT];
+			segs[0] = segs[1] = segs[2] = segs[3] = segs[5] = zero;
+			segs[4] = creator.createSegment(0xffff);
+			return getIPv6Address(segs);
+		} else if(is6To4) {
+			segs = new IPv6AddressSegment[IPv6Address.SEGMENT_COUNT];
+			segs[0] = creator.createSegment(0x2002);
+			segs[1] = getSegment(0).join(creator, getSegment(1));
+			segs[2] = getSegment(2).join(creator, getSegment(3));
+			segs[3] = segs[4] = segs[5] = segs[6] = segs[7] = zero;
+			return new MyIPv6Address(segs);
+		}
+		return null;
 	}
 		
 	@Override
