@@ -143,6 +143,7 @@ System.out.println(value);
 byte bigIntBytes[] = value.toByteArray();
 int byteCount = loopback.getByteCount();
 if(bigIntBytes.length < byteCount) { // byte count determines version
+	// add leading zeros to match version's expected byte count
 	byte bytes[] = new byte[byteCount];
 	System.arraycopy(bigIntBytes, 0, bytes, 
 		bytes.length - bigIntBytes.length, bigIntBytes.length);
