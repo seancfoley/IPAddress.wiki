@@ -1267,7 +1267,7 @@ IPAddress uses the same ordering for segments, byte arrays and integers, much li
 
 When using a native integer on a little-endian machine, or any other address value in little-endian byte order, you can switch the byte order before writing, or after reading.  Most architectures in widespread use today use little-endian, whether Intel/AMD (MacOs or Windows), ARM (supports both, but most devices using ARM are little-endian), IBM Power (was big-endian but now little), so doing the byte reversal between network and native architecture is common.
 
-The example separates IPv4 from IPv6, writes each set to a byte buffer in native byte order, then reads them back in again from each buffer.
+The example separates IPv4 from IPv6, writes each set to a byte buffer in native byte order, then reads the addresses back in again from each buffer.
 ```java
 IPAddressString ipAddrStrings[] = getAddressStrings(
 	"1.2.3.4", 
