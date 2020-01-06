@@ -25,9 +25,9 @@ Converting to/from Other Formats
 
 * [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
 * [Convert to Binary String](#convert-to-binary-string)  
-* [Convert to/from IPv6 address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
-* [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
-* [Extend Address Classes for Customized IPv4/v6 Address Conversion](#extend-address-classes-for-customized-IPv4v6-address-conversion)
+* [Convert to/from IPv6 Address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
+* [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
+* [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
@@ -833,7 +833,7 @@ Output:
 	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
-## [Convert to/from IPv6 address from/to MAC Address](https://stackoverflow.com/questions/56132467/convert-macaddress-to-ipv6-link-local-in-java)
+## [Convert to/from IPv6 Address from/to MAC Address](https://stackoverflow.com/questions/56132467/convert-macaddress-to-ipv6-link-local-in-java)
 ```java
 // start with a /64 prefix and a mac address
 IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").
@@ -898,11 +898,11 @@ Output:
     base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
-## [Extend Address Classes for Customized IPv4/v6 Address Conversion](https://stackoverflow.com/a/49516679/6801443)
+## [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](https://stackoverflow.com/a/49516679/6801443)
 
 You can customize how IPv4/v6 conversion takes place, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
 
-Here we extend the IPAddress IPv4 and IPv6 address types.  This is not absolutely necessary, you could also simply write routines for conversion using the existing IPv4Address and IPv6Address address types.  But extending the type system allows the conversion to be customized with no calls to external conversion routines required, instead using the built-in toIPv4/v6() methods, with the conversion rules governed by the instances themselves, thus reducing the potential for error.  This also allows the IPv4 addresses converted from IPv6 to remember details about their IPv6 counterparts.
+Here we extend the IPAddress IPv4 and IPv6 address types.  This is not absolutely necessary, you could also simply write routines for conversion using the existing IPv4Address and IPv6Address address types.  But extending the type system allows the conversion to be customized with no calls to external conversion routines required, instead using the built-in toIPv4/v6() methods, with the conversion rules governed by the instances themselves, thus reducing the potential for error.  This also allows the IPv4 addresses converted from IPv6 to remember details about their IPv6 counterparts when converted back to IPv6.
 
 All address creation within the IPAddress library goes through the network address creator instances.
 Providing your own network instances allows you to insert your own address types.  You override the address creation methods to create your own address instances.  In the creator types there are a few methods that create address instances, but for the purposes of this example we need override only one method in each, the one used from most places in the library taking an address section as its only argument.  
