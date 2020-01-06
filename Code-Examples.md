@@ -1134,7 +1134,7 @@ static class MyIPAddressString extends IPAddressString {
 	}
 }
 ```
-Here we show some sample code demonstrating the conversion.  We show both the default standard conversion provided by IPAddress that uses IPv4-mapped addresses, and we show the custom types using their own conversion.
+Here we show some sample code demonstrating the conversion.  We show both the default standard conversion provided by IPAddress that uses IPv4-mapped IPv6 addresses, and we show the custom types using their own conversion.
 ```java
 String addressStrs[] = {
 	"1.2.3.4",
