@@ -937,7 +937,9 @@ static IPv6AddressNetwork myIPv6Network = new IPv6AddressNetwork() {
 	}
 };
 ```
-You can override the getNetwork, getIPv4Network, and getIPv6Network methods to return your own network instances.  For the purpose of using our customized IPv4/v6 address conversion, we also override the isIPv4/v6Convertible() and toIPv4/v6() methods and put the conversion code in the toIPv4/v6() methods.
+When extending the address classes, you can override the getNetwork, getIPv4Network, and getIPv6Network methods to return your own network instances.  For the purpose of using our customized IPv4/v6 address conversion, we also override the isIPv4/v6Convertible() and toIPv4/v6() methods and put the conversion code in the toIPv4/v6() methods.
+
+The extension of IPv6Address:
 ```java
 static class MyIPv6Address extends IPv6Address {
 		
@@ -1020,7 +1022,9 @@ static class MyIPv6Address extends IPv6Address {
 			super.toString();
 	}
 }
-
+```
+The extension of IPv4Address:
+```java	
 static class MyIPv4Address extends IPv4Address {
 	boolean isTeredo, is6To4, is6Over4, isIsatap, isIPv4Translatable,
 		isIPv4Mapped;
@@ -1116,7 +1120,7 @@ static class MyIPv4Address extends IPv4Address {
 	}
 }
 ```
-String parameters allow you to select the network to use for address creation.
+String parameters allow you to select the network to use for address creation:
 ```java	
 static final IPAddressStringParameters params =
 	new IPAddressStringParameters.Builder().
@@ -1126,7 +1130,7 @@ static final IPAddressStringParameters params =
 			setNetwork(myIPv4Network).getParentBuilder().
 	toParams();
 ```
-We extend IPAddressString for our own type that will always use the configured string parameters.
+We extend IPAddressString for our own type that will always use the configured string parameters:
 ```java
 static class MyIPAddressString extends IPAddressString {
 	public MyIPAddressString(String addr) {
