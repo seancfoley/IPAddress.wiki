@@ -109,28 +109,6 @@ try {
 ```
 ## Convert to/from bytes, int, BigInteger or InetAddress
 
-### IP-version polymorphic to BigInteger and back:
-```java
-IPAddress loopback = new IPAddressString("::1").getAddress();
-BigInteger value = loopback.getValue();
-System.out.println(value);
-byte bigIntBytes[] = value.toByteArray();
-int byteCount = loopback.getByteCount();
-if(bigIntBytes.length < byteCount) { // byte count determines version
-	byte bytes[] = new byte[byteCount];
-	System.arraycopy(bigIntBytes, 0, bytes, 
-		bytes.length - bigIntBytes.length, bigIntBytes.length);
-	bigIntBytes = bytes;
-}
-IPAddressGenerator generator = new IPAddressGenerator();
-IPAddress andAgain = generator.from(bigIntBytes);
-System.out.println(andAgain);
-```
-Output:
-
-    1
-    ::1
-
 ### IP-version polymorphic to byte[] and back:
 ```java
 IPAddress loopback = new IPAddressString("::1").getAddress();
@@ -155,6 +133,28 @@ System.out.println(andBackAgain);
 Output:
 
     /0:0:0:0:0:0:0:1
+    ::1
+
+### IP-version polymorphic to BigInteger and back:
+```java
+IPAddress loopback = new IPAddressString("::1").getAddress();
+BigInteger value = loopback.getValue();
+System.out.println(value);
+byte bigIntBytes[] = value.toByteArray();
+int byteCount = loopback.getByteCount();
+if(bigIntBytes.length < byteCount) { // byte count determines version
+	byte bytes[] = new byte[byteCount];
+	System.arraycopy(bigIntBytes, 0, bytes, 
+		bytes.length - bigIntBytes.length, bigIntBytes.length);
+	bigIntBytes = bytes;
+}
+IPAddressGenerator generator = new IPAddressGenerator();
+IPAddress andAgain = generator.from(bigIntBytes);
+System.out.println(andAgain);
+```
+Output:
+
+    1
     ::1
 
 ### IPv6 to BigInteger and back:
