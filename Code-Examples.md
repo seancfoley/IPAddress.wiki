@@ -185,7 +185,7 @@ Output:
     2130706433
     127.0.0.1
 
-## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
+## [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](https://stackoverflow.com/questions/2942299/converting-cidr-address-to-subnet-mask-and-network-address/40080039#40080039)
 The code is entirely polymorphic.
 ```java
 cidr("192.168.10.0/24");
