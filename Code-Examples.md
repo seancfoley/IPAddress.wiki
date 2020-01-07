@@ -253,7 +253,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 1
 
-**To get just the address:**
+### To get just the address
 ```java
 parseAddress("1.2.0.0/16");
 parseAddress("1.2.3.4/16");
@@ -285,7 +285,7 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-**To get just the subnet:**
+### To get just the subnet
 ```java
 parseSubnet("1.2.0.0/16");
 parseSubnet("1.2.3.4/16");
