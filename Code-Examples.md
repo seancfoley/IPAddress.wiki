@@ -10,7 +10,8 @@ Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 
 Subnetting and Other Subnet Operations
 
-* [Check if Subnet contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)  
+* [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
+* [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
@@ -359,6 +360,27 @@ Output:
     1-2::/64 contains 2:: true
     bla contains foo false
 
+## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
+```java
+static void range(String lowerStr, String upperStr, String str) throws AddressStringException  {
+	IPAddress lower = new IPAddressString(lowerStr).toAddress();
+	IPAddress upper = new IPAddressString(upperStr).toAddress();
+	IPAddress addr = new IPAddressString(str).toAddress();
+	IPAddressSeqRange range = lower.toSequentialRange(upper);
+	System.out.println(range + " contains " + addr + " " + range.contains(addr));
+}
+
+range("192.200.0.0", "192.255.0.0", "192.200.3.0");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff", "2001:0db8:85a3::8a03:a:b");
+range("192.200.0.0", "192.255.0.0", "191.200.3.0");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff", "2002:0db8:85a3::8a03:a:b");
+```
+Output:
+
+    192.200.0.0 -> 192.255.0.0 contains 192.200.3.0 true
+    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2001:db8:85a3::8a03:a:b true
+    192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
+    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
