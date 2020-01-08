@@ -776,9 +776,9 @@ Output:
 ## Derive New Subnet from Existing CIDR Subnet
 The examples above iterate through prefixes, but if you want to derive a specific one:
 ```java
-static void adjustSubnet(String original, int bitShift, String additionalPrefixStr) {
+static void adjustSubnet(String original, int bitShift, String additionalPrefStr) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
-	IPAddress additionalPrefix = new IPAddressString(additionalPrefixStr).
+	IPAddress additionalPrefix = new IPAddressString(additionalPrefStr).
 		getAddress();
 	IPAddress newSubnet = subnet.adjustPrefixLength(bitShift);
 	IPAddress specifiedSubnet = newSubnet.bitwiseOr(additionalPrefix, true);
