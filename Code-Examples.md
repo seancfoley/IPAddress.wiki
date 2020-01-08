@@ -778,14 +778,19 @@ The examples above iterate through prefixes, but if you want to derive a specifi
 ```java
 static void adjustSubnet(String original, int bitShift, String additionalPrefixStr) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
-	IPAddress additionalPrefix = new IPAddressString(additionalPrefixStr).getAddress();
+	IPAddress additionalPrefix = new IPAddressString(additionalPrefixStr).
+		getAddress();
 	IPAddress newSubnet = subnet.adjustPrefixLength(bitShift);
 	IPAddress specifiedSubnet = newSubnet.bitwiseOr(additionalPrefix, true);
-	System.out.println("original block: " + subnet + " with count " + subnet.getCount());
-	System.out.println("prefix length increased by " + bitShift + ": " + newSubnet + " with count " + newSubnet.getCount());
-	System.out.println("inserted additional prefix " + specifiedSubnet + " with count " + specifiedSubnet.getCount());
+	System.out.println("original block: " + subnet + " with count " +
+		subnet.getCount());
+	System.out.println("prefix length increased by " + bitShift + ": " +
+		newSubnet + " with count " + newSubnet.getCount());
+	System.out.println("inserted additional prefix " + specifiedSubnet +
+		" with count " + specifiedSubnet.getCount());
 	IPAddress originalSubnet = specifiedSubnet.adjustPrefixLength(-bitShift);
-	System.out.println("back to original " + originalSubnet + " with count " + originalSubnet.getCount() + "\n");
+	System.out.println("back to original " + originalSubnet + " with count " +
+		originalSubnet.getCount() + "\n");
 }
 
 adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
