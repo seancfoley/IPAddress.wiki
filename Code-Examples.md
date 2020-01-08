@@ -362,18 +362,22 @@ Output:
 
 ## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
 ```java
-static void range(String lowerStr, String upperStr, String str) throws AddressStringException  {
+static void range(String lowerStr, String upperStr, String str)
+		throws AddressStringException  {
 	IPAddress lower = new IPAddressString(lowerStr).toAddress();
 	IPAddress upper = new IPAddressString(upperStr).toAddress();
 	IPAddress addr = new IPAddressString(str).toAddress();
 	IPAddressSeqRange range = lower.toSequentialRange(upper);
-	System.out.println(range + " contains " + addr + " " + range.contains(addr));
+	System.out.println(range + " contains " + addr + " " + 
+		range.contains(addr));
 }
 
 range("192.200.0.0", "192.255.0.0", "192.200.3.0");
-range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff", "2001:0db8:85a3::8a03:a:b");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
+	"2001:0db8:85a3::8a03:a:b");
 range("192.200.0.0", "192.255.0.0", "191.200.3.0");
-range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff", "2002:0db8:85a3::8a03:a:b");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
+	"2002:0db8:85a3::8a03:a:b");
 ```
 Output:
 
