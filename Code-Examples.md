@@ -599,8 +599,8 @@ static void toPrefixBlock(String str1, String str2) {
 		string2 = new IPAddressString(str2);
 	IPAddress addr1 = string1.getAddress(),
 		addr2 = string2.getAddress();
-	System.out.println("Starting with range " + addr1.toSequentialRange(addr2) + 
-	    		",\nCIDR prefix block is " + addr1.coverWithPrefixBlock(addr2) + "\n");
+	System.out.println("Starting with range " + addr1.toSequentialRange(addr2) +
+		",\nCIDR prefix block is " + addr1.coverWithPrefixBlock(addr2) + "\n");
 }
 ```
 Output:
