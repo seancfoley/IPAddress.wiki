@@ -21,6 +21,7 @@ Subnetting and Other Subnet Operations
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+* [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 
 Converting to/from Other Formats
 
@@ -771,6 +772,36 @@ Output:
       |-192.168.0.6/31 size 2
         |-192.168.0.6/32 size 1
         |-192.168.0.7/32 size 1
+
+## Derive New Subnet from Existing CIDR Subnet
+The examples above iterate through prefixes, but if you want to derive a specific one:
+```java
+static void adjustSubnet(String original, int bitShift, String additionalPrefixStr) {
+	IPAddress subnet = new IPAddressString(original).getAddress();
+	IPAddress additionalPrefix = new IPAddressString(additionalPrefixStr).getAddress();
+	IPAddress newSubnet = subnet.adjustPrefixLength(bitShift);
+	IPAddress specifiedSubnet = newSubnet.bitwiseOr(additionalPrefix, true);
+	System.out.println("original block: " + subnet + " with count " + subnet.getCount());
+	System.out.println("prefix length increased by " + bitShift + ": " + newSubnet + " with count " + newSubnet.getCount());
+	System.out.println("inserted additional prefix " + specifiedSubnet + " with count " + specifiedSubnet.getCount());
+	IPAddress originalSubnet = specifiedSubnet.adjustPrefixLength(-bitShift);
+	System.out.println("back to original " + originalSubnet + " with count " + originalSubnet.getCount() + "\n");
+}
+
+adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
+adjustSubnet("2001:0db8:85a3::/64", 3, "0:0:0:0:e000::");
+```
+Output:
+
+    original block: 192.168.0.0/28 with count 16
+    prefix length increased by 2: 192.168.0.0/30 with count 4
+    inserted additional prefix 192.168.0.12/30 with count 4
+    back to original 192.168.0.0/28 with count 16
+
+    original block: 2001:db8:85a3::/64 with count 18446744073709551616
+    prefix length increased by 3: 2001:db8:85a3::/67 with count 2305843009213693952
+    inserted additional prefix 2001:db8:85a3:0:e000::/67 with count 2305843009213693952
+    back to original 2001:db8:85a3::/64 with count 18446744073709551616
 
 ## Produce a Variety of Strings of an Address for Text Search
 ```java
