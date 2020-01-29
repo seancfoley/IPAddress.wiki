@@ -36,6 +36,7 @@ Converting to/from Other Formats
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
 
+### Java
 You can either validate using exceptions:
 
 ```java
@@ -55,6 +56,25 @@ if(addr != null) {
 	// use address
 }
 ```
+### Kotlin
+starting with address or subnet strings, using exceptions for invalid formats:
+```kotlin
+try {
+	val ipv6AddressStr = IPAddressString("a:b:c:d::a:b/64")
+	val ipv6Addr = ipv6AddressStr.toAddress()
+	// use address
+} catch(e: AddressStringException) {
+	// e.message has validation error
+}
+```
+starting with address or subnet strings, using nullable types and safe calls to handle invalid or unexpected formats:
+```kotlin
+val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
+val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
+val ipAddr: IPAddress? = ipv6v4AddressStr.address
+```
+
+
 ## [Parse and Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
