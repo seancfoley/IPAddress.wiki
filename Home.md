@@ -13,4 +13,5 @@
 * [Yandex](https://yandex.com/company/)
 * [Qi An Xin](https://www.qianxin.com/en)
 * [Simplexi](https://www.simplexi.co/)
+* [Huawei](https://www.huawei.com/)
 * maven usages: [ResCarta SDK, JCasbin Authorization Library, Lisp2vpp2, Embrace Android SDK, Apache Unomi](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)
