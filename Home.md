@@ -3,6 +3,7 @@
 [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
+This is a list of some of the many users of this library:
 * [REWE digital](https://www.rewe-digital.com/)
 * [Screenovate](https://www.screenovate.com/)
 * [Ericsson](https://www.ericsson.com)
