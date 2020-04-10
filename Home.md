@@ -17,4 +17,10 @@ This is a list of some of the many users of this library:
 * [Teradata](https://www.teradata.com/)
 * [VMware](https://www.vmware.com/)
 * [Yandex](https://yandex.com/company/)
-* maven usages: [ResCarta SDK, JCasbin Authorization Library, Lisp2vpp2, Embrace Android SDK, Apache Unomi, Adscore Client Libraries](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)
+* [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
+  * Adscore Client Libraries
+  * Apache Unomi
+  * Embrace Android SDK
+  * JCasbin Authorization Library
+  * Lisp2vpp2
+  * ResCarta SDK
