@@ -7,6 +7,7 @@ This is a list of some of the many users of this library:
 * [Dell EMC](https://www.dellemc.com/)
 * [Ericsson](https://www.ericsson.com)
 * [Evernote](https://yinxiang.com/)
+* [F-Secure](https://f-secure.com/)
 * [Huawei](https://www.huawei.com/)
 * [Oracle](https://www.oracle.com/)
 * [Qi An Xin](https://www.qianxin.com/en)
