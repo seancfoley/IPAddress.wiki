@@ -445,7 +445,7 @@ Output:
     256: 192.168.5.255/24
 
 ## Iterate through Subnet Boundaries
-List addresses at the beginning and end of a subnet's address range.
+List addresses at the beginning and end of a subnet's address range.  Unlike the previous example, no caution is required with large subnets.
 ```java
 show("2001:db8:abcd:0012::/64");
 
