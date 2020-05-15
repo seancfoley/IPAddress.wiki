@@ -15,7 +15,6 @@ Subnetting and Other Subnet Operations
 * [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#sequential-or-parallel-operations-on-subnets-using-streams)
-* [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
 * [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
 * [From Start and End Address, Get a Single CIDR Block Covering Both](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-single-cidr-block-covering-both)
 * [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
@@ -29,6 +28,7 @@ Converting to/from Other Formats
 * [Convert to Binary String](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#convert-to-binary-string)  
 * [Convert to/from IPv6 Address from/to MAC Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
+* [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Converting-to-and-from-Other-Formats#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
