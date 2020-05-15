@@ -97,7 +97,7 @@ for(IPv4Address addr : addresses) {
 }
 System.out.println("From the list of " + addrStrs.length +
 	" addresses, there are " + blocksTrie.size() +  
-	" unique address blocks prefix length " +
+	" unique address blocks of prefix length " +
 	prefixBlockLen + ":\n" + blocksTrie);
 ```
 With a single operation we find the block containing address 188.18.253.203:
@@ -110,7 +110,7 @@ System.out.println("For address " + toFindBlockFor + " containing block is " +
 ```
 Output:
 ```
-From the list of 29 addresses, there are 22 unique address blocks prefix length 24:
+From the list of 29 addresses, there are 22 unique address blocks of prefix length 24:
 
 ○ 0.0.0.0/0 (22)
 ├─○ 0.0.0.0/1 (12)
