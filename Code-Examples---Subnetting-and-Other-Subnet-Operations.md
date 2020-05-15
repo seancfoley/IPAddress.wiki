@@ -1,0 +1,493 @@
+* [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
+* [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
+* [Iterate through Subnet](#iterate-through-subnet)  
+* [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
+* [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
+* [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
+* [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
+* [From Start and End Address, Get a Single CIDR Block Covering Both](#from-start-and-end-address-get-a-single-cidr-block-covering-both)
+* [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
+* [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
+* [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+* [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
+
+
+## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+Containment and equality checks work the same regardless of whether something is a subnet or address.  In the example IPAddressString is used.  The same operations are available from IPAddress, but IPAddress object creation is not always necessary when using IPAddressString to check. 
+```java
+contains("10.10.20.0/30", "10.10.20.3");
+contains("10.10.20.0/30", "10.10.20.5");
+contains("10.10.20.0/30", "10.10.20.0/31");
+contains("1::/64", "1::1");
+contains("1::/64", "2::1");
+contains("1::/64", "1::/32");
+contains("1::/64", "1::/112");
+contains("1::3-4:5-6", "1::4:5");   	
+contains("1-2::/64", "2::");
+contains("bla", "foo");
+
+static void contains(String network, String address) {
+	IPAddressString one = new IPAddressString(network);
+	IPAddressString two = new IPAddressString(address);
+	System.out.println(one +  " contains " + two + " " + one.contains(two));
+}
+```
+Output:
+
+    10.10.20.0/30 contains 10.10.20.3 true
+    10.10.20.0/30 contains 10.10.20.5 false
+    10.10.20.0/30 contains 10.10.20.0/31 true
+    1::/64 contains 1::1 true
+    1::/64 contains 2::1 false
+    1::/64 contains 1::/32 false
+    1::/64 contains 1::/112 true
+    1::3-4:5-6 contains 1::4:5 true
+    1-2::/64 contains 2:: true
+    bla contains foo false
+
+## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
+```java
+static void range(String lowerStr, String upperStr, String str)
+		throws AddressStringException  {
+	IPAddress lower = new IPAddressString(lowerStr).toAddress();
+	IPAddress upper = new IPAddressString(upperStr).toAddress();
+	IPAddress addr = new IPAddressString(str).toAddress();
+	IPAddressSeqRange range = lower.toSequentialRange(upper);
+	System.out.println(range + " contains " + addr + " " + 
+		range.contains(addr));
+}
+
+range("192.200.0.0", "192.255.0.0", "192.200.3.0");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
+	"2001:0db8:85a3::8a03:a:b");
+range("192.200.0.0", "192.255.0.0", "191.200.3.0");
+range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
+	"2002:0db8:85a3::8a03:a:b");
+```
+Output:
+
+    192.200.0.0 -> 192.255.0.0 contains 192.200.3.0 true
+    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2001:db8:85a3::8a03:a:b true
+    192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
+    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
+
+## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
+Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
+```java
+show("192.168.5.0/24");
+
+static void show(String subnetStr) throws AddressStringException {
+	iterateAll(new IPAddressString(subnetStr).toAddress(), 3);
+}
+	
+static void iterateAll(IPAddress subnet, int edgeCount) {
+	BigInteger count = subnet.getCount();
+	BigInteger bigEdge = BigInteger.valueOf(edgeCount), currCount = count;
+	int i = 0;
+	for(IPAddress addr: subnet.getIterable()) {
+		currCount = currCount.subtract(BigInteger.ONE);
+		if(i < edgeCount) { // initial values
+			System.out.println(++i + ": " + addr);
+		} else if(currCount.compareTo(bigEdge) < 0) { // end values
+			System.out.println(count.subtract(currCount) + ": " +
+				addr);
+		} else if(i == edgeCount) {
+			System.out.println("skipping...");
+			i++;
+		}
+	}
+}
+```
+Output:
+
+    1: 192.168.5.0/24
+    2: 192.168.5.1/24
+    3: 192.168.5.2/24
+    skipping...
+    254: 192.168.5.253/24
+    255: 192.168.5.254/24
+    256: 192.168.5.255/24
+
+## Iterate through Subnet Boundaries
+List addresses at the beginning and end of a subnet's address range.  Unlike the previous example, no caution is required with large subnets.
+```java
+show("2001:db8:abcd:0012::/64");
+
+static void show(String subnetStr) throws AddressStringException {
+	iterateEdges(new IPAddressString(subnetStr).toAddress(), 3);
+}
+	
+static void iterateEdges(IPAddress subnet, int edgeCount) {
+	if(subnet.getCount().
+			compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
+		int i = 0;
+		for(IPAddress addr: subnet.getIterable()) {
+			System.out.println(++i + ": " + addr);
+		}
+	} else {
+		IPAddress lower = subnet.getLower();
+		IPAddress upper = subnet.getUpper();
+		for(int increment = 0; increment < edgeCount; increment++) {
+			System.out.println((increment + 1) + ": " +
+				lower.increment(increment));
+		}
+		System.out.println("skipping...");
+		BigInteger count = subnet.getCount();
+		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
+	    		System.out.println(
+				count.add(BigInteger.valueOf(decrement))
+	    			+ ": " + upper.increment(decrement));
+	    	}
+	}
+}
+```
+Output:
+
+    1: 2001:db8:abcd:12::/64
+    2: 2001:db8:abcd:12::1/64
+    3: 2001:db8:abcd:12::2/64
+    skipping...
+    18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
+    18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
+    18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
+
+## Sequential or Parallel Operations on Subnets using Streams
+The output for the example shows the worker threads in use for parallel processing.
+```java
+boolean inParallel = true;
+operate("1.2.3.8/29", inParallel);
+operate("::/124", inParallel);
+
+static void operate(String str, boolean inParallel) {
+	forEach(str, inParallel, (addr) -> {
+		System.out.println("Handling " + addr + " in thread " +
+			Thread.currentThread());
+	});
+}
+	
+static void forEach(String str, boolean inParallel,
+		Consumer<? super IPAddress> action) {
+	IPAddress addr = new IPAddressString(str).getAddress();
+	Stream<? extends IPAddress> stream = addr.stream();
+	if(inParallel) {
+		stream = stream.parallel();
+	}
+	stream.forEach(action);
+}
+```
+Output:
+
+    Handling 1.2.3.12/29 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling 1.2.3.8/29 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling 1.2.3.14/29 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+    Handling 1.2.3.15/29 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling 1.2.3.11/29 in thread Thread[ForkJoinPool.commonPool-worker-13,5,main]
+    Handling 1.2.3.10/29 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling 1.2.3.9/29 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling 1.2.3.13/29 in thread Thread[main,5,main]
+    Handling ::e/124 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling ::d/124 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling ::7/124 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling ::b/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::5/124 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling ::4/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::2/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+    Handling ::a/124 in thread Thread[main,5,main]
+    Handling ::3/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::9/124 in thread Thread[ForkJoinPool.commonPool-worker-13,5,main]
+    Handling ::1/124 in thread Thread[ForkJoinPool.commonPool-worker-11,5,main]
+    Handling ::6/124 in thread Thread[ForkJoinPool.commonPool-worker-7,5,main]
+    Handling ::f/124 in thread Thread[ForkJoinPool.commonPool-worker-5,5,main]
+    Handling ::c/124 in thread Thread[ForkJoinPool.commonPool-worker-15,5,main]
+    Handling ::/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
+    Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
+
+## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
+In this example, subnets are first filtered as IPv4 or IPv6, then IPv4 operations use longs while IPv6 operations use BigInteger to provide the integer values.
+```java
+boolean inParallel = true;
+collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"},
+	inParallel);
+	
+static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList,
+		boolean inParallel) {
+	Stream<? extends IPAddress> joinedStream =
+		AddressComponentRange.stream(IPAddress::stream, subnetList);
+	if(inParallel) {
+		joinedStream = joinedStream.parallel();
+	}
+	return joinedStream;
+}
+	
+static void collectInts(String strs[], boolean inParallel) {
+	System.out.println("Converting to integers the following " + strs.length +
+		" subnets: " + Arrays.asList(strs));
+	List<? extends IPAddress> subnets = 
+			Arrays.stream(strs).
+			map(IPAddressString::new).
+			map(IPAddressString::getAddress).
+			collect(Collectors.toList());
+	List<Long> ipv4s = toStream(subnets, inParallel).
+			filter(IPAddress::isIPv4).
+			map(IPAddress::toIPv4).
+			mapToLong(IPv4Address::longValue).boxed().
+			collect(Collectors.toList());
+	List<BigInteger> ipv6s = toStream(subnets, inParallel).
+			filter(IPAddress::isIPv6).
+			map(IPAddress::getValue).
+			collect(Collectors.toList());
+	System.out.println("IPv4 addresses as unsigned ints: " + ipv4s);
+	System.out.println("IPv6 addresses as unsigned ints: " + ipv6s);
+}
+```
+Output:
+
+    Converting to integers the following 4 subnets: [1.2.3.8/29, 2.2.3.8/29, ::/124, 1::/124]
+    IPv4 addresses as unsigned ints: [16909064, 16909065, 16909066, 16909067, 16909068, 16909069, 16909070, 16909071, 33686280, 33686281, 33686282, 33686283, 33686284, 33686285, 33686286, 33686287]
+    IPv6 addresses as unsigned ints: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 5192296858534827628530496329220096, 5192296858534827628530496329220097, 5192296858534827628530496329220098, 5192296858534827628530496329220099, 5192296858534827628530496329220100, 5192296858534827628530496329220101, 5192296858534827628530496329220102, 5192296858534827628530496329220103, 5192296858534827628530496329220104, 5192296858534827628530496329220105, 5192296858534827628530496329220106, 5192296858534827628530496329220107, 5192296858534827628530496329220108, 5192296858534827628530496329220109, 5192296858534827628530496329220110, 5192296858534827628530496329220111]
+
+
+
+## [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
+```java
+toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
+toPrefixBlocks("1.1.1.111", "1.1.1.120");
+	
+static void toPrefixBlocks(String str1, String str2) {
+	IPAddressString string1 = new IPAddressString(str1),
+		string2 = new IPAddressString(str2);
+	IPAddress addr1 = string1.getAddress(),
+		addr2 = string2.getAddress();
+	IPAddressSeqRange range = addr1.toSequentialRange(addr2);
+	IPAddress blocks[] = range.spanWithPrefixBlocks();
+	System.out.println("Starting with range " + range + ",\n" + 
+		"CIDR prefix blocks are " + Arrays.asList(blocks) + "\n");
+}
+```
+Output:
+
+    Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
+    CIDR prefix blocks are [2001:db8:abcd:12:1::/80, 2001:db8:abcd:12:2::/80, 2001:db8:abcd:12:3::/128]
+
+    Starting with range 1.1.1.111 -> 1.1.1.120,
+    CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
+
+## From Start and End Address, Get a Single CIDR Block Covering Both
+In the example above, the prefix blocks span the range exactly.  If you are looking for just a single prefix block including both addresses:
+```java
+toPrefixBlock("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
+toPrefixBlock("1.1.1.111", "1.1.1.120");
+
+static void toPrefixBlock(String str1, String str2) {
+	IPAddressString string1 = new IPAddressString(str1),
+		string2 = new IPAddressString(str2);
+	IPAddress addr1 = string1.getAddress(),
+		addr2 = string2.getAddress();
+	System.out.println("Starting with range " + addr1.toSequentialRange(addr2) +
+		",\nCIDR prefix block is " + addr1.coverWithPrefixBlock(addr2) +
+		"\n");
+}
+```
+Output:
+
+    Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
+    CIDR prefix block is 2001:db8:abcd:12::/78
+
+    Starting with range 1.1.1.111 -> 1.1.1.120,
+    CIDR prefix block is 1.1.1.96/27
+
+## [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://stackoverflow.com/questions/46584725/java-code-library-to-merge-continous-cidr-blocks/57828684#57828684)
+```java
+print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
+print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
+print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66", 
+	"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
+	
+static void print(IPAddress addresses[]) {
+	System.out.println("blocks are " + Arrays.asList(addresses));
+}
+	
+static IPAddress[] merge(String ...strs) {
+	IPAddress first = new IPAddressString(strs[0]).getAddress();
+	IPAddress remaining[] = Arrays.stream(strs, 1, strs.length).
+			map(str -> new IPAddressString(str).getAddress()).
+			toArray(IPAddress[]::new);
+	return first.mergeToPrefixBlocks(remaining);
+}
+```
+Output:
+
+    blocks are [209.152.214.112/29]
+    blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
+    blocks are [1:2:3:4::/63]
+
+## [Break a CIDR Prefix Block into Direct Component Blocks](https://stackoverflow.com/questions/558038/ipv4-ipv6-network-calculations-and-validation-for-java/40079805#40079805)
+
+Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefix blocks.
+
+```java
+sortedSet("192.168.0.0/28", 2);
+	
+static void sortedSet(String original, int bitShift) {
+	IPAddress subnet = new IPAddressString(original).getAddress();
+	IPAddress newSubnets = subnet.setPrefixLength(subnet.getPrefixLength() + 
+		bitShift, false);
+	TreeSet<IPAddress> subnetSet = new TreeSet<IPAddress>();
+	Iterator<? extends IPAddress> iterator = newSubnets.prefixBlockIterator();
+	while (iterator.hasNext()) {
+		subnetSet.add(iterator.next());
+	}
+	System.out.println("original block: " + subnet);
+	System.out.println("prefix length increased by " + bitShift + ": " + 
+		newSubnets);
+	System.out.println("subnets: " + subnetSet + "\n");
+}
+```
+Output:
+
+    original block: 192.168.0.0/28
+    prefix length increased by 2: 192.168.0.0-12/30
+    subnets: [192.168.0.0/30, 192.168.0.4/30, 192.168.0.8/30, 192.168.0.12/30]
+
+## [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/issues/17)
+
+You can iterate through prefixes repeatedly, in different orders.
+
+Iterate, ordered by block size (breadth-first traversal):
+```java
+IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+listByDecreasingSize(subnet, 1);
+
+static void listByDecreasingSize(IPAddress subnet, int bitShift) {
+	int subnetPrefixLength = subnet.getPrefixLength();
+	System.out.println(subnet + " size " + subnet.getCount());
+	String indent = "|-", secondIndent = "  ";
+	while(subnetPrefixLength + bitShift <= subnet.getBitCount()) {
+		// adjust original subnet prefix length
+		subnetPrefixLength += bitShift;
+		IPAddress blocks = 
+			subnet.setPrefixLength(subnetPrefixLength, false);
+		// iterate through all prefixes
+		Iterator<? extends IPAddress> blocksIterator = 
+			blocks.prefixBlockIterator();
+		while(blocksIterator.hasNext()) {
+			IPAddress next = blocksIterator.next();
+			System.out.println(indent + next + " size " + 
+				next.getCount());
+		}
+		indent = secondIndent + "|-";
+		secondIndent += "  ";
+	}
+}
+```
+Output:
+
+    192.168.0.0/29 size 8
+    |-192.168.0.0/30 size 4
+    |-192.168.0.4/30 size 4
+      |-192.168.0.0/31 size 2
+      |-192.168.0.2/31 size 2
+      |-192.168.0.4/31 size 2
+      |-192.168.0.6/31 size 2
+        |-192.168.0.0/32 size 1
+        |-192.168.0.1/32 size 1
+        |-192.168.0.2/32 size 1
+        |-192.168.0.3/32 size 1
+        |-192.168.0.4/32 size 1
+        |-192.168.0.5/32 size 1
+        |-192.168.0.6/32 size 1
+        |-192.168.0.7/32 size 1
+
+Iterate, ordered by block containment (depth-first traversal):
+```java
+IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
+listByContainment(subnet, 1);
+
+static void listByContainment(IPAddress subnet, int bitShift) {
+	recurseBlocks(subnet, "", "", bitShift);
+}
+	
+static void recurseBlocks(IPAddress subnet, String indent, String secondIndent, 
+		int bitShift) {
+	System.out.println(indent + subnet + " size " + subnet.getCount());
+	int prefLength = subnet.getPrefixLength();
+	if(prefLength >= subnet.getBitCount()) {
+		return;
+	}
+	prefLength += bitShift;
+	// adjust the current block prefix length by the increment
+	IPAddress blocks = subnet.setPrefixLength(prefLength, false);
+	// iterate through those blocks
+	Iterator<? extends IPAddress> blocksIterator = 
+		blocks.prefixBlockIterator();
+	indent = secondIndent + "|-";
+	String secIndent = secondIndent + "| ";
+	while(true) {
+		IPAddress next = blocksIterator.next();
+		if(blocksIterator.hasNext()) {
+			recurseBlocks(next, indent, secIndent, bitShift);
+		} else {
+			recurseBlocks(next, indent, secondIndent + "  ",
+				bitShift);
+			if(prefLength >= subnet.getBitCount()) {
+				System.out.println(secondIndent);
+			}
+			break;
+		}
+	}
+}
+```
+Output:
+
+    192.168.0.0/29 size 8
+    |-192.168.0.0/30 size 4
+    | |-192.168.0.0/31 size 2
+    | | |-192.168.0.0/32 size 1
+    | | |-192.168.0.1/32 size 1
+    | | 
+    | |-192.168.0.2/31 size 2
+    |   |-192.168.0.2/32 size 1
+    |   |-192.168.0.3/32 size 1
+    |   
+    |-192.168.0.4/30 size 4
+      |-192.168.0.4/31 size 2
+      | |-192.168.0.4/32 size 1
+      | |-192.168.0.5/32 size 1
+      | 
+      |-192.168.0.6/31 size 2
+        |-192.168.0.6/32 size 1
+        |-192.168.0.7/32 size 1
+
+## Derive New Subnet from Existing CIDR Subnet
+The examples above iterate through prefixes, but if you want to derive a specific one:
+```java
+static void adjustSubnet(String original, int bitShift, String additionalPrefStr) {
+	IPAddress subnet = new IPAddressString(original).getAddress();
+	IPAddress additionalPrefix = new IPAddressString(additionalPrefStr).
+		getAddress();
+	IPAddress newSubnet = subnet.adjustPrefixLength(bitShift);
+	IPAddress specifiedSubnet = newSubnet.bitwiseOr(additionalPrefix, true);
+	System.out.println("original block: " + subnet + " with count " +
+		subnet.getCount());
+	System.out.println("prefix length increased by " + bitShift + ": " +
+		newSubnet + " with count " + newSubnet.getCount());
+	System.out.println("inserted additional prefix " + specifiedSubnet +
+		" with count " + specifiedSubnet.getCount());
+	IPAddress originalSubnet = specifiedSubnet.adjustPrefixLength(-bitShift);
+	System.out.println("back to original " + originalSubnet + " with count " +
+		originalSubnet.getCount() + "\n");
+}
+adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
+adjustSubnet("2001:0db8:85a3::/64", 3, "0:0:0:0:e000::");
+```
+Output:
+
+    original block: 192.168.0.0/28 with count 16
+    prefix length increased by 2: 192.168.0.0/30 with count 4
+    inserted additional prefix 192.168.0.12/30 with count 4
+    back to original 192.168.0.0/28 with count 16
+
+    original block: 2001:db8:85a3::/64 with count 18446744073709551616
+    prefix length increased by 3: 2001:db8:85a3::/67 with count 2305843009213693952
+    inserted additional prefix 2001:db8:85a3:0:e000::/67 with count 2305843009213693952
+    back to original 2001:db8:85a3::/64 with count 18446744073709551616
