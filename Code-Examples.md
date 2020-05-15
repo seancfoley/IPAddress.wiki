@@ -14,6 +14,7 @@ Subnetting and Other Subnet Operations
 * [Check if Address or Subnet Falls within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#check-if-address-or-subnet-falls-within-arbitrary-address-range)
 * [Get CIDR Prefix Block Subnets Containing an Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#get-cidr-prefix-block-subnets-containing-an-address)
 * [Get Addresses Contained by a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#get-addresses-contained-by-a-cidr-prefix-block-subnet)
+* [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#get-prefix-blocks-common-to-list-of-addresses)
 * [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Subnetting-and-Other-Subnet-Operations#sequential-or-parallel-operations-on-subnets-using-streams)
