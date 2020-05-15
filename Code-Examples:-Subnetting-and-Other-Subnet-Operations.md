@@ -108,7 +108,7 @@ IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
 IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
 if(containingNode != null) {
 	System.out.println("For address " + toFindBlockFor + 
-	" containing block is " + containingNode.getKey() + "\n");
+		" containing block is " + containingNode.getKey() + "\n");
 }
 ```
 Output:
@@ -236,8 +236,11 @@ With a single operation we determine what addresses are contained in 62.109.0.0/
 IPAddressString toFindAddrsInStr = new IPAddressString("62.109.0.0/16");
 IPv4Address toFindAddrsIn = toFindAddrsInStr.getAddress().toIPv4();
 IPv4TrieNode containedNode = addressTrie.elementsContainedBy(toFindAddrsIn);
-System.out.println("For block " + toFindAddrsIn + " contained addresses are:\n" + 
-	containedNode.toTreeString(true, true));	
+if(containedNode != null) {
+	System.out.println("For block " + toFindAddrsIn + 
+		" contained addresses are:\n" + 
+		containedNode.toTreeString(true, true));
+}	
 ```
 Output:
 ```
@@ -251,11 +254,14 @@ Trying the larger /8 block and printing the results in sorted order:
 ```java
 IPv4Address largerBlock = toFindAddrsIn.adjustPrefixBySegment(false);
 containedNode = addressTrie.elementsContainedBy(largerBlock);
-System.out.println("For block " + largerBlock + " contained addresses are:\n" + 
-	containedNode.toTreeString(true, true));
-System.out.print("In order they are:");
-for(IPv4Address addr : containedNode) {
-	System.out.print("\n" + addr);
+if(containedNode != null) {
+	System.out.println("For block " + largerBlock + " 
+		contained addresses are:\n" + 
+		containedNode.toTreeString(true, true));
+	System.out.print("In order they are:");
+	for(IPv4Address addr : containedNode) {
+		System.out.print("\n" + addr);
+	}
 }
 ```
 Output:
