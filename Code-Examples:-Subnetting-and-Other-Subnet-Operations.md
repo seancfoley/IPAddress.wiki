@@ -1,5 +1,6 @@
 * [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
 * [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
+* [Get CIDR Prefix Block Subnets Containing an Address](#get-cidr-prefix-block-subnets-containing-an-address)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
@@ -69,6 +70,88 @@ Output:
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2001:db8:85a3::8a03:a:b true
     192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
+
+## Get CIDR Prefix Block Subnets Containing an Address
+Starting with a list of address strings, we convert to address objects.
+```java
+String addrStrs [] = {
+	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132", "212.253.90.111", "192.250.200.250",
+	"26.154.36.255", "82.200.127.52", "103.192.63.244", "212.253.90.11", "109.197.13.33", "141.101.231.203",
+	"212.74.202.30", "88.250.248.235", "188.18.253.203", "122.114.118.63", "186.169.171.32", "46.56.236.163",
+	"195.231.4.217", "109.197.13.33", "109.197.13.149", "212.253.90.11", "194.59.250.237", "37.99.32.144",
+	"185.148.82.122", "141.101.231.182", "37.99.32.76", "62.192.232.40", "62.109.11.226"};
+List<IPv4Address> addresses = new ArrayList<>();
+for(String str : addrStrs) {
+	addresses.add(new IPAddressString(str).getAddress().toIPv4());
+}
+```
+The CIDR prefix blocks will be /24 block of every address.  We construct a trie, adding those blocks to it:
+```java
+int prefixBlockLen = 24;
+IPv4AddressTrie blocksTrie = new IPv4AddressTrie();
+for(IPv4Address addr : addresses) {
+	blocksTrie.add(addr.toPrefixBlock(prefixBlockLen));
+}
+System.out.println("From the list of " + addrStrs.length + " addresses, there are " + 
+	blocksTrie.size() +  " unique address blocks prefix length " + prefixBlockLen + ":\n" + blocksTrie);
+```
+We search for the address 188.18.253.203:
+```java
+IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
+IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
+IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
+System.out.println("For address " + toFindBlockFor + " containing block is " + containingNode.getKey() + "\n");
+```
+Output:
+```
+From the list of 29 addresses, there are 22 unique address blocks prefix length 24:
+
+○ 0.0.0.0/0 (22)
+├─○ 0.0.0.0/1 (12)
+│ ├─○ 0.0.0.0/2 (6)
+│ │ ├─● 26.154.36.0/24 (1)
+│ │ └─○ 32.0.0.0/3 (5)
+│ │   ├─○ 32.0.0.0/4 (2)
+│ │   │ ├─● 37.99.32.0/24 (1)
+│ │   │ └─● 46.56.236.0/24 (1)
+│ │   └─○ 62.0.0.0/8 (3)
+│ │     ├─○ 62.109.0.0/20 (2)
+│ │     │ ├─● 62.109.3.0/24 (1)
+│ │     │ └─● 62.109.11.0/24 (1)
+│ │     └─● 62.192.232.0/24 (1)
+│ └─○ 64.0.0.0/2 (6)
+│   ├─○ 80.0.0.0/4 (3)
+│   │ ├─● 82.200.127.0/24 (1)
+│   │ └─○ 88.0.0.0/6 (2)
+│   │   ├─● 88.250.248.0/24 (1)
+│   │   └─● 91.87.64.0/24 (1)
+│   └─○ 96.0.0.0/3 (3)
+│     ├─○ 96.0.0.0/4 (2)
+│     │ ├─● 103.192.63.0/24 (1)
+│     │ └─● 109.197.13.0/24 (1)
+│     └─● 122.114.118.0/24 (1)
+└─○ 128.0.0.0/1 (10)
+  ├─○ 128.0.0.0/2 (4)
+  │ ├─● 141.101.231.0/24 (1)
+  │ └─○ 184.0.0.0/5 (3)
+  │   ├─○ 184.0.0.0/6 (2)
+  │   │ ├─● 185.148.82.0/24 (1)
+  │   │ └─● 186.169.171.0/24 (1)
+  │   └─● 188.18.253.0/24 (1)
+  └─○ 192.0.0.0/3 (6)
+    ├─○ 192.0.0.0/6 (3)
+    │ ├─● 192.250.200.0/24 (1)
+    │ └─○ 194.0.0.0/7 (2)
+    │   ├─● 194.59.250.0/24 (1)
+    │   └─● 195.231.4.0/24 (1)
+    └─○ 208.0.0.0/5 (3)
+      ├─● 209.97.191.0/24 (1)
+      └─○ 212.0.0.0/8 (2)
+        ├─● 212.74.202.0/24 (1)
+        └─● 212.253.90.0/24 (1)
+
+For address 188.18.253.203 containing block is 188.18.253.0/24
+```
 
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
