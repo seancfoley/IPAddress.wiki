@@ -72,7 +72,7 @@ Output:
     192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
-## Get CIDR Prefix Block Subnets Containing an Address
+## [Get CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
 Starting with a list of address strings, we convert to address objects.
 ```java
 String addrStrs [] = {
