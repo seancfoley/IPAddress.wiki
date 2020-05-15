@@ -1,6 +1,7 @@
 * [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
 * [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
 * [Get CIDR Prefix Block Subnets Containing an Address](#get-cidr-prefix-block-subnets-containing-an-address)
+* [Get Addresses Contained by a CIDR Prefix Block Subnet](#get-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
@@ -96,7 +97,7 @@ for(IPv4Address addr : addresses) {
 	blocksTrie.add(addr.toPrefixBlock(prefixBlockLen));
 }
 System.out.println("From the list of " + addrStrs.length +
-	" addresses, there are " + blocksTrie.size() +  
+	" addresses,\nthere are " + blocksTrie.size() +  
 	" unique address blocks of prefix length " +
 	prefixBlockLen + ":\n" + blocksTrie);
 ```
@@ -110,7 +111,8 @@ System.out.println("For address " + toFindBlockFor + " containing block is " +
 ```
 Output:
 ```
-From the list of 29 addresses, there are 22 unique address blocks of prefix length 24:
+From the list of 29 addresses,
+there are 22 unique address blocks of prefix length 24:
 
 ○ 0.0.0.0/0 (22)
 ├─○ 0.0.0.0/1 (12)
@@ -158,7 +160,59 @@ From the list of 29 addresses, there are 22 unique address blocks of prefix leng
 
 For address 188.18.253.203 containing block is 188.18.253.0/24
 ```
+## Get Addresses Contained by a CIDR Prefix Block Subnet
+Using the addresses from the previous example, we construct a trie from those addresses:
+```java
+IPv4AddressTrie addressTrie = new IPv4AddressTrie();
+for(IPv4Address addr : addresses) {
+	addressTrie.add(addr);
+}
+System.out.println("There are " + addressTrie.size() + 
+	" unique addresses from the list of " + addrStrs.length + ":\n" + 
+	addressTrie);
+```
+With a single operation we determine what addresses are contained in 62.109.0.0/16:
+```java
+IPAddressString toFindAddrsInStr = new IPAddressString("62.109.0.0/16");
+IPv4Address toFindAddrsIn = toFindAddrsInStr.getAddress().toIPv4();
+IPv4TrieNode containedNode = addressTrie.elementsContainedBy(toFindAddrsIn);
+System.out.println("For block " + toFindAddrsIn + " contained addresses are:\n" + 
+	containedNode.toTreeString(true, true));	
+```
+Output:
+```
+For block 62.109.0.0/16 contained addresses are:
 
+○ 62.109.0.0/20 (2)
+├─● 62.109.3.240 (1)
+└─● 62.109.11.226 (1)
+```
+Trying the larger /16 block and printing the results in sorted order:
+```java
+IPv4Address largerBlock = toFindAddrsIn.adjustPrefixBySegment(false);
+containedNode = addressTrie.elementsContainedBy(largerBlock);
+System.out.println("For block " + toFindAddrsIn + " contained addresses are:\n" + 
+	containedNode.toTreeString(true, true));
+System.out.print("In order they are:");
+for(IPv4Address addr : containedNode) {
+	System.out.print("\n" + addr);
+}
+```
+Output:
+```
+For block 62.109.0.0/16 contained addresses are:
+
+○ 62.0.0.0/8 (3)
+├─○ 62.109.0.0/20 (2)
+│ ├─● 62.109.3.240 (1)
+│ └─● 62.109.11.226 (1)
+└─● 62.192.232.40 (1)
+
+In order they are:
+62.109.3.240
+62.109.11.226
+62.192.232.40
+```
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
 ```java
