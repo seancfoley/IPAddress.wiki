@@ -106,8 +106,10 @@ With a single operation we determine whether a block contains address 188.18.253
 IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
 IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
 IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
-System.out.println("For address " + toFindBlockFor + " containing block is " + 
-	containingNode.getKey() + "\n");
+if(containingNode != null) {
+	System.out.println("For address " + toFindBlockFor + 
+	" containing block is " + containingNode.getKey() + "\n");
+}
 ```
 Output:
 ```
