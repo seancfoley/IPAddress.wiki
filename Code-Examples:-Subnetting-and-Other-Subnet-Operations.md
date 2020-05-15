@@ -95,8 +95,9 @@ IPv4AddressTrie blocksTrie = new IPv4AddressTrie();
 for(IPv4Address addr : addresses) {
 	blocksTrie.add(addr.toPrefixBlock(prefixBlockLen));
 }
-System.out.println("From the list of " + addrStrs.length + " addresses, there are " + 
-	blocksTrie.size() +  " unique address blocks prefix length " +
+System.out.println("From the list of " + addrStrs.length +
+	" addresses, there are " + blocksTrie.size() +  
+	" unique address blocks prefix length " +
 	prefixBlockLen + ":\n" + blocksTrie);
 ```
 We search for the address 188.18.253.203:
