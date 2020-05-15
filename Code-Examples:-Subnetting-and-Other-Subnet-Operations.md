@@ -100,7 +100,7 @@ System.out.println("From the list of " + addrStrs.length +
 	" unique address blocks prefix length " +
 	prefixBlockLen + ":\n" + blocksTrie);
 ```
-We search for the address 188.18.253.203:
+With a single operation we find the block containing address 188.18.253.203:
 ```java
 IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
 IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
