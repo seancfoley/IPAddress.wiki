@@ -187,11 +187,11 @@ For block 62.109.0.0/16 contained addresses are:
 ├─● 62.109.3.240 (1)
 └─● 62.109.11.226 (1)
 ```
-Trying the larger /16 block and printing the results in sorted order:
+Trying the larger /8 block and printing the results in sorted order:
 ```java
 IPv4Address largerBlock = toFindAddrsIn.adjustPrefixBySegment(false);
 containedNode = addressTrie.elementsContainedBy(largerBlock);
-System.out.println("For block " + toFindAddrsIn + " contained addresses are:\n" + 
+System.out.println("For block " + largerBlock + " contained addresses are:\n" + 
 	containedNode.toTreeString(true, true));
 System.out.print("In order they are:");
 for(IPv4Address addr : containedNode) {
@@ -200,7 +200,7 @@ for(IPv4Address addr : containedNode) {
 ```
 Output:
 ```
-For block 62.109.0.0/16 contained addresses are:
+For block 62.0.0.0/8 contained addresses are:
 
 ○ 62.0.0.0/8 (3)
 ├─○ 62.109.0.0/20 (2)
