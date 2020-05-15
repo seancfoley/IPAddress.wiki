@@ -284,7 +284,8 @@ In order they are:
 This is precisely how the address trie works, it organizes by common prefix.
 Using the address trie from the previous example, we iterate by block size to go from largest blocks (smallest prefix) to smallest blocks, and then skip the addresses.
 ```java
-System.out.print("\nThe common prefixes, in order from largest block size to smallest:\n");
+System.out.println(
+	"\nThe common prefixes, in order from largest block size to smallest:");
 Iterator<IPv4TrieNode> nodeIterator = addressTrie.blockSizeAllNodeIterator(true);
 while(nodeIterator.hasNext()) {
 	IPv4TrieNode next = nodeIterator.next();
