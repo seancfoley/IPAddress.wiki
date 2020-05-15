@@ -75,11 +75,14 @@ Output:
 Starting with a list of address strings, we convert to address objects.
 ```java
 String addrStrs [] = {
-	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132", "212.253.90.111", "192.250.200.250",
-	"26.154.36.255", "82.200.127.52", "103.192.63.244", "212.253.90.11", "109.197.13.33", "141.101.231.203",
-	"212.74.202.30", "88.250.248.235", "188.18.253.203", "122.114.118.63", "186.169.171.32", "46.56.236.163",
-	"195.231.4.217", "109.197.13.33", "109.197.13.149", "212.253.90.11", "194.59.250.237", "37.99.32.144",
-	"185.148.82.122", "141.101.231.182", "37.99.32.76", "62.192.232.40", "62.109.11.226"};
+	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132",
+	"212.253.90.111", "192.250.200.250", "26.154.36.255", "82.200.127.52",
+	"103.192.63.244", "212.253.90.11", "109.197.13.33", "141.101.231.203",
+	"212.74.202.30", "88.250.248.235", "188.18.253.203", "122.114.118.63",
+	"186.169.171.32", "46.56.236.163", "195.231.4.217", "109.197.13.33",
+	"109.197.13.149", "212.253.90.11", "194.59.250.237", "37.99.32.144",
+	"185.148.82.122", "141.101.231.182", "37.99.32.76", "62.192.232.40",
+	"62.109.11.226"};
 List<IPv4Address> addresses = new ArrayList<>();
 for(String str : addrStrs) {
 	addresses.add(new IPAddressString(str).getAddress().toIPv4());
@@ -93,14 +96,16 @@ for(IPv4Address addr : addresses) {
 	blocksTrie.add(addr.toPrefixBlock(prefixBlockLen));
 }
 System.out.println("From the list of " + addrStrs.length + " addresses, there are " + 
-	blocksTrie.size() +  " unique address blocks prefix length " + prefixBlockLen + ":\n" + blocksTrie);
+	blocksTrie.size() +  " unique address blocks prefix length " +
+	prefixBlockLen + ":\n" + blocksTrie);
 ```
 We search for the address 188.18.253.203:
 ```java
 IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
 IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
 IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
-System.out.println("For address " + toFindBlockFor + " containing block is " + containingNode.getKey() + "\n");
+System.out.println("For address " + toFindBlockFor + " containing block is " + 
+	containingNode.getKey() + "\n");
 ```
 Output:
 ```
