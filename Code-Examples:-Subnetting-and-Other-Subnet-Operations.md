@@ -2,6 +2,7 @@
 * [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
 * [Get CIDR Prefix Block Subnets Containing an Address](#get-cidr-prefix-block-subnets-containing-an-address)
 * [Get Addresses Contained by a CIDR Prefix Block Subnet](#get-addresses-contained-by-a-cidr-prefix-block-subnet)
+* [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
@@ -278,6 +279,52 @@ In order they are:
 62.109.3.240
 62.109.11.226
 62.192.232.40
+```
+## Get Prefix Blocks Common to List of Addresses
+This is precisely how the address trie works, it organizes by common prefix.
+Using the address trie from the previous example, we iterate by block size to go from largest blocks (smallest prefix) to smallest blocks, and then skip the addresses.
+```java
+System.out.print("\nThe common prefixes, in order from largest block size to smallest:\n");
+Iterator<IPv4TrieNode> nodeIterator = addressTrie.blockSizeAllNodeIterator(true);
+while(nodeIterator.hasNext()) {
+	IPv4TrieNode next = nodeIterator.next();
+	IPv4Address nextAddr = next.getKey();
+	if(nextAddr.isPrefixed()) {
+		System.out.println(nextAddr);
+	} else {
+		break;
+	}
+}
+```
+Output:
+```
+The common prefixes, in order from largest block size to smallest:
+0.0.0.0/0
+0.0.0.0/1
+128.0.0.0/1
+0.0.0.0/2
+64.0.0.0/2
+128.0.0.0/2
+32.0.0.0/3
+96.0.0.0/3
+192.0.0.0/3
+32.0.0.0/4
+80.0.0.0/4
+96.0.0.0/4
+184.0.0.0/5
+208.0.0.0/5
+88.0.0.0/6
+184.0.0.0/6
+192.0.0.0/6
+194.0.0.0/7
+62.0.0.0/8
+212.0.0.0/8
+62.109.0.0/20
+37.99.32.0/24
+109.197.13.0/24
+141.101.231.128/25
+195.231.4.128/25
+212.253.90.0/25
 ```
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
