@@ -74,7 +74,7 @@ Output:
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
 ## [Get CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
-Starting with a list of address strings, we convert to address objects.
+Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  Starting with a list of address strings, we convert to address objects.
 ```java
 String addrStrs [] = {
 	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132",
@@ -90,7 +90,7 @@ for(String str : addrStrs) {
 	addresses.add(new IPAddressString(str).getAddress().toIPv4());
 }
 ```
-The CIDR prefix blocks will be /24 block of every address.  We construct a trie, adding those blocks to it:
+For this example, the CIDR prefix blocks will be /24 block of every address.  We construct a trie, adding those blocks to it:
 ```java
 int prefixBlockLen = 24;
 IPv4AddressTrie blocksTrie = new IPv4AddressTrie();
