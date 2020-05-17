@@ -431,14 +431,15 @@ System.out.println("The reduced sorted set of size " + reducedSet.size() +
 	" has elements\n" + reducedSet);
 		
 IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
-System.out.println("\nThe trimmed trie is " + reducedTrie);
+System.out.println("\nThe trimmed trie is:" + reducedTrie);
+System.out.println("The compact trie view is:" + reducedTrie.toAddedNodesTreeString());
 ```
 Output:
 ```
 The reduced sorted set of size 8 has elements
 [2620:74:1b::1:1, 2620:74:1c::2:2, 2620:fe::9, 2620:fe::fe, 2620:119:35::35, 2620:119:53::53, 2a00:5a60::ad1:ff, 2a00:5a60::ad2:ff]
 
-The trimmed trie is 
+The trimmed trie is:
 ○ ::/0 (8)
 └─○ 2000::/4 (8)
   ├─○ 2620::/23 (6)
@@ -455,6 +456,17 @@ The trimmed trie is
   └─○ 2a00:5a60::ad0:0/110 (2)
     ├─● 2a00:5a60::ad1:ff (1)
     └─● 2a00:5a60::ad2:ff (1)
+
+The compact trie view is 
+○ ::/0
+├─● 2620:74:1b::1:1
+├─● 2620:74:1c::2:2
+├─● 2620:fe::9
+├─● 2620:fe::fe
+├─● 2620:119:35::35
+├─● 2620:119:53::53
+├─● 2a00:5a60::ad1:ff
+└─● 2a00:5a60::ad2:ff
 ```
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
