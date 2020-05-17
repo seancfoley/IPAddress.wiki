@@ -3,6 +3,7 @@
 * [Select CIDR Prefix Block Subnets Containing an Address](#select-cidr-prefix-block-subnets-containing-an-address)
 * [Select Addresses Contained by a CIDR Prefix Block Subnet](#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
+* [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
@@ -98,7 +99,9 @@ Output:
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
 ## [Select CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
-Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  Starting with a list of address strings, we convert to address objects.
+Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  
+
+Starting with a list of address strings, we convert to address objects.
 ```java
 String addrStrs [] = {
 	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132",
@@ -350,6 +353,105 @@ The common prefixes, in order from largest block size to smallest:
 141.101.231.128/25
 195.231.4.128/25
 212.253.90.0/25
+```
+## Select Addresses and Subnets within Arbitrary Address Range
+Starting with a list of address strings, we convert to addresses.
+```java
+String ipv6AddrStrs [] = {
+	"2001:4860:4860::8888", "2001:4860:4860::8844",
+	"2620:fe::fe", "2620:fe::9",
+	"2620:119:35::35", "2620:119:53::53",
+	"2606:4700:4700::1111", "2606:4700:4700::1001",
+	"2a0d:2a00:1::2", "2a0d:2a00:2::2",
+	"2620:74:1b::1:1", "2620:74:1c::2:2",
+	"2001:4800:780e:510:a8cf:392e:ff04:8982", "2001:4801:7825:103:be76:4eff:fe10:2e49",
+	"2a00:5a60::ad1:0ff", "2a00:5a60::ad2:0ff",
+};
+List<IPv6Address> addresses = new ArrayList<>();
+for(String str : ipv6AddrStrs) {
+	addresses.add(new IPAddressString(str).getAddress().toIPv6());
+}
+```
+Create an address trie and add the addresses to it.
+```java
+IPv6AddressTrie addressTrie = new IPv6AddressTrie();
+for(IPv6Address addr : addresses) {
+	addressTrie.add(addr);
+}
+System.out.println("There are " + addressTrie.size() + " unique addresses in the trie:\n" + addressTrie);
+		
+```
+Output:
+```
+There are 16 unique addresses in the trie:
+
+○ ::/0 (16)
+└─○ 2000::/4 (16)
+  ├─○ 2000::/5 (12)
+  │ ├─○ 2001:4800::/25 (4)
+  │ │ ├─○ 2001:4800::/31 (2)
+  │ │ │ ├─● 2001:4800:780e:510:a8cf:392e:ff04:8982 (1)
+  │ │ │ └─● 2001:4801:7825:103:be76:4eff:fe10:2e49 (1)
+  │ │ └─○ 2001:4860:4860::8800/120 (2)
+  │ │   ├─● 2001:4860:4860::8844 (1)
+  │ │   └─● 2001:4860:4860::8888 (1)
+  │ └─○ 2600::/10 (8)
+  │   ├─○ 2606:4700:4700::1000/119 (2)
+  │   │ ├─● 2606:4700:4700::1001 (1)
+  │   │ └─● 2606:4700:4700::1111 (1)
+  │   └─○ 2620::/23 (6)
+  │     ├─○ 2620::/24 (4)
+  │     │ ├─○ 2620:74:18::/45 (2)
+  │     │ │ ├─● 2620:74:1b::1:1 (1)
+  │     │ │ └─● 2620:74:1c::2:2 (1)
+  │     │ └─○ 2620:fe::/120 (2)
+  │     │   ├─● 2620:fe::9 (1)
+  │     │   └─● 2620:fe::fe (1)
+  │     └─○ 2620:119::/41 (2)
+  │       ├─● 2620:119:35::35 (1)
+  │       └─● 2620:119:53::53 (1)
+  └─○ 2a00::/12 (4)
+    ├─○ 2a00:5a60::ad0:0/110 (2)
+    │ ├─● 2a00:5a60::ad1:ff (1)
+    │ └─● 2a00:5a60::ad2:ff (1)
+    └─○ 2a0d:2a00::/46 (2)
+      ├─● 2a0d:2a00:1::2 (1)
+      └─● 2a0d:2a00:2::2 (1)
+```
+We convert to a sorted set so that we can obtain a subset:
+```java
+AddressTrieSet<IPv6Address> set = addressTrie.asSet();
+IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
+IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
+AddressTrieSet<IPv6Address> reducedSet = set.subSet(lowerBound, upperBound);
+```
+The reduced set has the addresses we are looking for.  It is backed by the original trie.  We can create a new trie so that we can alter the set without affecting the original trie.
+```java		
+System.out.println("The reduced sorted set of size " + reducedSet.size() + " has elements " + reducedSet);
+		
+IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
+System.out.println("The trimmed trie is " + reducedTrie);
+```
+Output:
+```
+The reduced sorted set of size 8 has elements [2620:74:1b::1:1, 2620:74:1c::2:2, 2620:fe::9, 2620:fe::fe, 2620:119:35::35, 2620:119:53::53, 2a00:5a60::ad1:ff, 2a00:5a60::ad2:ff]
+The trimmed trie is 
+○ ::/0 (8)
+└─○ 2000::/4 (8)
+  ├─○ 2620::/23 (6)
+  │ ├─○ 2620::/24 (4)
+  │ │ ├─○ 2620:74:18::/45 (2)
+  │ │ │ ├─● 2620:74:1b::1:1 (1)
+  │ │ │ └─● 2620:74:1c::2:2 (1)
+  │ │ └─○ 2620:fe::/120 (2)
+  │ │   ├─● 2620:fe::9 (1)
+  │ │   └─● 2620:fe::fe (1)
+  │ └─○ 2620:119::/41 (2)
+  │   ├─● 2620:119:35::35 (1)
+  │   └─● 2620:119:53::53 (1)
+  └─○ 2a00:5a60::ad0:0/110 (2)
+    ├─● 2a00:5a60::ad1:ff (1)
+    └─● 2a00:5a60::ad2:ff (1)
 ```
 ## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
