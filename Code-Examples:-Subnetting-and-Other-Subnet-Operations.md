@@ -47,7 +47,7 @@ Output:
     1-2::/64 contains 2:: true
     bla contains foo false
 
-In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet), allowing you to use IPAddressString.  Use IPAddress and toPrefixBlock() when you may need to convert to the prefix block subnet:
+In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-as-subnet-or-ip-address), allowing you to use IPAddressString.  Use IPAddress and [toPrefixBlock() when you may need to convert to the prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet):
 ```java
 contains("10.10.20.1/30", "10.10.20.3");
 enclosingBlockContains("10.10.20.1/30", "10.10.20.3");
@@ -55,17 +55,18 @@ contains("1::f/64", "1::1");
 enclosingBlockContains("1::f/64", "1::1");
 
 static void enclosingBlockContains(String network, String address) {
-	IPAddress one = new IPAddressString(network).getAddress().toPrefixBlock();
-	IPAddress two = new IPAddressString(address).getAddress();
-	System.out.println(one +  " contains " + two + " " + one.contains(two));
-}
+		IPAddressString one = new IPAddressString(network);
+		IPAddress oneAddr = new IPAddressString(network).getAddress().toPrefixBlock();
+		IPAddress twoAddr = new IPAddressString(address).getAddress();
+		System.out.println(one + " block " + oneAddr +  " contains " + twoAddr + " " + oneAddr.contains(twoAddr));
+	}
 ```
 Output:
 ```
 10.10.20.1/30 contains 10.10.20.3 false
-10.10.20.0/30 contains 10.10.20.3 true
+10.10.20.1/30 block 10.10.20.0/30 contains 10.10.20.3 true
 1::f/64 contains 1::1 false
-1::/64 contains 1::1 true
+1::f/64 block 1::/64 contains 1::1 true
 ```
 
 ## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
