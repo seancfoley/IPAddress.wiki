@@ -425,18 +425,19 @@ IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
 AddressTrieSet<IPv6Address> reducedSet = set.subSet(lowerBound, upperBound);
 ```
-The reduced set has the addresses we are looking for.  It is backed by the original trie.  We can create a new trie so that we can alter the set without affecting the original trie.
+The reduced set has the addresses we are looking for.  It is backed by the original trie.  We can create a new trie so that we can alter it without affecting the original trie.
 ```java		
 System.out.println("The reduced sorted set of size " + reducedSet.size() + 
 	" has elements\n" + reducedSet);
 		
 IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
-System.out.println("The trimmed trie is " + reducedTrie);
+System.out.println("\nThe trimmed trie is " + reducedTrie);
 ```
 Output:
 ```
 The reduced sorted set of size 8 has elements
 [2620:74:1b::1:1, 2620:74:1c::2:2, 2620:fe::9, 2620:fe::fe, 2620:119:35::35, 2620:119:53::53, 2a00:5a60::ad1:ff, 2a00:5a60::ad2:ff]
+
 The trimmed trie is 
 ○ ::/0 (8)
 └─○ 2000::/4 (8)
