@@ -55,11 +55,13 @@ contains("1::f/64", "1::1");
 enclosingBlockContains("1::f/64", "1::1");
 
 static void enclosingBlockContains(String network, String address) {
-		IPAddressString one = new IPAddressString(network);
-		IPAddress oneAddr = new IPAddressString(network).getAddress().toPrefixBlock();
-		IPAddress twoAddr = new IPAddressString(address).getAddress();
-		System.out.println(one + " block " + oneAddr +  " contains " + twoAddr + " " + oneAddr.contains(twoAddr));
-	}
+	IPAddressString one = new IPAddressString(network);
+	IPAddress oneAddr = new IPAddressString(network).getAddress().
+		toPrefixBlock();
+	IPAddress twoAddr = new IPAddressString(address).getAddress();
+	System.out.println(one + " block " + oneAddr + " contains " + 
+		twoAddr + " " + oneAddr.contains(twoAddr));
+}
 ```
 Output:
 ```
