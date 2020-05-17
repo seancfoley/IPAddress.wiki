@@ -1,16 +1,16 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
+* [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
-* [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-as-subnet-or-ip-address)  
 * [Check if Multicast](#check-if-multicast)
 
 ## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
 
-### Java
+### *Java*
 You can either validate using exceptions:
 
 ```java
@@ -30,7 +30,7 @@ if(addr != null) {
 	// use address
 }
 ```
-### Kotlin
+### *Kotlin*
 starting with address or subnet strings, using exceptions for invalid formats:
 ```kotlin
 try {
@@ -47,7 +47,70 @@ val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
 val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
 val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
+## [Parse Prefixed as Subnet or IP Address](https://github.com/seancfoley/IPAddress/issues/26)
+By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
+```java
+parse("1.2.0.0/16"); // this is a subnet of 65536 addresses
+parse("1.2.3.4/16"); // this is a single address
 
+static void parse(String addressStr) {
+	IPAddress addr = new IPAddressString(addressStr).getAddress();
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
+Output:
+
+    count of 1.2.0.0/16 is 65536
+    count of 1.2.3.4/16 is 1
+
+### *To get just the address*
+```java
+parseAddress("1.2.0.0/16");
+parseAddress("1.2.3.4/16");
+		
+static void parseAddress(String addressStr) {
+	IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
+Output:
+
+    count of 1.2.0.0/16 is 1
+    count of 1.2.3.4/16 is 1
+
+Alternatively, you can parse the address separately from the prefix:
+```java
+parseHostAddress("1.2.0.0/16");
+parseHostAddress("1.2.3.4/16");
+		
+static void parseHostAddress(String addressStr) {
+	IPAddressString addrStr = new IPAddressString(addressStr);
+	IPAddress addr = addrStr.getHostAddress();
+	addr.setPrefixLength(addrStr.getNetworkPrefixLength());
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
+Output:
+
+    count of 1.2.0.0/16 is 1
+    count of 1.2.3.4/16 is 1
+
+### *To get just the subnet*
+```java
+parseSubnet("1.2.0.0/16");
+parseSubnet("1.2.3.4/16");
+
+static void parseSubnet(String str) {
+	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
+	System.out.println("count of "+  str + " is " + addr.getCount());
+}
+```
+Output:
+
+    count of 1.2.0.0/16 is 65536
+    count of 1.2.3.4/16 is 65536
+
+Note that the above works the same way with IPv6 prefixed address strings.
 
 ## [Parse and Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
 
@@ -232,71 +295,6 @@ Output:
     mask with prefix: ffff:ffff:ffff:ffff::/64
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
-
-## [Parse Prefixed as Subnet or IP Address](https://github.com/seancfoley/IPAddress/issues/26)
-By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
-```java
-parse("1.2.0.0/16"); // this is a subnet of 65536 addresses
-parse("1.2.3.4/16"); // this is a single address
-
-static void parse(String addressStr) {
-	IPAddress addr = new IPAddressString(addressStr).getAddress();
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
-}
-```
-Output:
-
-    count of 1.2.0.0/16 is 65536
-    count of 1.2.3.4/16 is 1
-
-### To get just the address
-```java
-parseAddress("1.2.0.0/16");
-parseAddress("1.2.3.4/16");
-		
-static void parseAddress(String addressStr) {
-	IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
-}
-```
-Output:
-
-    count of 1.2.0.0/16 is 1
-    count of 1.2.3.4/16 is 1
-
-Alternatively, you can parse the address separately from the prefix:
-```java
-parseHostAddress("1.2.0.0/16");
-parseHostAddress("1.2.3.4/16");
-		
-static void parseHostAddress(String addressStr) {
-	IPAddressString addrStr = new IPAddressString(addressStr);
-	IPAddress addr = addrStr.getHostAddress();
-	addr.setPrefixLength(addrStr.getNetworkPrefixLength());
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
-}
-```
-Output:
-
-    count of 1.2.0.0/16 is 1
-    count of 1.2.3.4/16 is 1
-
-### To get just the subnet
-```java
-parseSubnet("1.2.0.0/16");
-parseSubnet("1.2.3.4/16");
-
-static void parseSubnet(String str) {
-	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
-	System.out.println("count of "+  str + " is " + addr.getCount());
-}
-```
-Output:
-
-    count of 1.2.0.0/16 is 65536
-    count of 1.2.3.4/16 is 65536
-
-Note that the above works the same way with IPv6 prefixed address strings.
 
 ## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
 ```java
