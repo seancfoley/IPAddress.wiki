@@ -358,13 +358,12 @@ The common prefixes, in order from largest block size to smallest:
 Starting with a list of address strings, we convert to addresses.
 ```java
 String ipv6AddrStrs [] = {
-	"2001:4860:4860::8888", "2001:4860:4860::8844",
-	"2620:fe::fe", "2620:fe::9",
-	"2620:119:35::35", "2620:119:53::53",
-	"2606:4700:4700::1111", "2606:4700:4700::1001",
-	"2a0d:2a00:1::2", "2a0d:2a00:2::2",
-	"2620:74:1b::1:1", "2620:74:1c::2:2",
-	"2001:4800:780e:510:a8cf:392e:ff04:8982", "2001:4801:7825:103:be76:4eff:fe10:2e49",
+	"2001:4860:4860::8888", "2001:4860:4860::8844", "2620:fe::fe", 
+	"2620:fe::9", "2620:119:35::35", "2620:119:53::53",
+	"2606:4700:4700::1111", "2606:4700:4700::1001", "2a0d:2a00:1::2",
+	"2a0d:2a00:2::2", "2620:74:1b::1:1", "2620:74:1c::2:2",
+	"2001:4800:780e:510:a8cf:392e:ff04:8982",
+	"2001:4801:7825:103:be76:4eff:fe10:2e49",
 	"2a00:5a60::ad1:0ff", "2a00:5a60::ad2:0ff",
 };
 List<IPv6Address> addresses = new ArrayList<>();
@@ -378,7 +377,8 @@ IPv6AddressTrie addressTrie = new IPv6AddressTrie();
 for(IPv6Address addr : addresses) {
 	addressTrie.add(addr);
 }
-System.out.println("There are " + addressTrie.size() + " unique addresses in the trie:\n" + addressTrie);
+System.out.println("There are " + addressTrie.size() +
+	" unique addresses in the trie:\n" + addressTrie);
 		
 ```
 Output:
@@ -427,14 +427,16 @@ AddressTrieSet<IPv6Address> reducedSet = set.subSet(lowerBound, upperBound);
 ```
 The reduced set has the addresses we are looking for.  It is backed by the original trie.  We can create a new trie so that we can alter the set without affecting the original trie.
 ```java		
-System.out.println("The reduced sorted set of size " + reducedSet.size() + " has elements " + reducedSet);
+System.out.println("The reduced sorted set of size " + reducedSet.size() + 
+	" has elements\n" + reducedSet);
 		
 IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
 System.out.println("The trimmed trie is " + reducedTrie);
 ```
 Output:
 ```
-The reduced sorted set of size 8 has elements [2620:74:1b::1:1, 2620:74:1c::2:2, 2620:fe::9, 2620:fe::fe, 2620:119:35::35, 2620:119:53::53, 2a00:5a60::ad1:ff, 2a00:5a60::ad2:ff]
+The reduced sorted set of size 8 has elements
+[2620:74:1b::1:1, 2620:74:1c::2:2, 2620:fe::9, 2620:fe::fe, 2620:119:35::35, 2620:119:53::53, 2a00:5a60::ad1:ff, 2a00:5a60::ad2:ff]
 The trimmed trie is 
 ○ ::/0 (8)
 └─○ 2000::/4 (8)
