@@ -1,7 +1,7 @@
 * [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
 * [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
-* [Get CIDR Prefix Block Subnets Containing an Address](#get-cidr-prefix-block-subnets-containing-an-address)
-* [Get Addresses Contained by a CIDR Prefix Block Subnet](#get-addresses-contained-by-a-cidr-prefix-block-subnet)
+* [Select CIDR Prefix Block Subnets Containing an Address](#select-cidr-prefix-block-subnets-containing-an-address)
+* [Select Addresses Contained by a CIDR Prefix Block Subnet](#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
@@ -97,7 +97,7 @@ Output:
     192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
-## [Get CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
+## [Select CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
 Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  Starting with a list of address strings, we convert to address objects.
 ```java
 String addrStrs [] = {
@@ -187,7 +187,7 @@ there are 22 unique address blocks of prefix length 24:
 
 For address 188.18.253.203 containing block is 188.18.253.0/24
 ```
-## Get Addresses Contained by a CIDR Prefix Block Subnet
+## Select Addresses Contained by a CIDR Prefix Block Subnet
 Using the addresses from the previous example, we construct a trie from those addresses:
 ```java
 IPv4AddressTrie addressTrie = new IPv4AddressTrie();
