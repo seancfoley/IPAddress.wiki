@@ -15,7 +15,7 @@
 
 
 ## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
-Containment and equality checks work the same regardless of whether something is a subnet or address.  In the example IPAddressString is used.  The same operations are available from IPAddress, but IPAddress object creation is not always necessary when using IPAddressString to check. 
+Containment and equality checks work the same regardless of whether something is a subnet or address.  In this example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet) so IPAddressString can be used to check for containment, avoiding IPAddress object creation.
 ```java
 contains("10.10.20.0/30", "10.10.20.3");
 contains("10.10.20.0/30", "10.10.20.5");
@@ -46,6 +46,27 @@ Output:
     1::3-4:5-6 contains 1::4:5 true
     1-2::/64 contains 2:: true
     bla contains foo false
+
+In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet), allowing you to use IPAddressString.  Use IPAddress and toPrefixBlock() when you may need to convert to the prefix block subnet:
+```java
+contains("10.10.20.1/30", "10.10.20.3");
+enclosingBlockContains("10.10.20.1/30", "10.10.20.3");
+contains("1::f/64", "1::1");
+enclosingBlockContains("1::f/64", "1::1");
+
+static void enclosingBlockContains(String network, String address) {
+	IPAddress one = new IPAddressString(network).getAddress().toPrefixBlock();
+	IPAddress two = new IPAddressString(address).getAddress();
+	System.out.println(one +  " contains " + two + " " + one.contains(two));
+}
+```
+Output:
+```
+10.10.20.1/30 contains 10.10.20.3 false
+10.10.20.0/30 contains 10.10.20.3 true
+1::f/64 contains 1::1 false
+1::/64 contains 1::1 true
+```
 
 ## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
 ```java
