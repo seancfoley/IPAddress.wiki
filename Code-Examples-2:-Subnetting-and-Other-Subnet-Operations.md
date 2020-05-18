@@ -433,7 +433,8 @@ System.out.println("The reduced sorted set of size " + reducedSet.size() +
 		
 IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
 System.out.println("\nThe trimmed trie is:" + reducedTrie);
-System.out.println("The compact trie view is:" + reducedTrie.toAddedNodesTreeString());
+System.out.println("The compact trie view is:" + 
+	reducedTrie.toAddedNodesTreeString());
 ```
 Output:
 ```
