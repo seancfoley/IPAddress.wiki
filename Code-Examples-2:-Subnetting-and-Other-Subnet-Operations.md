@@ -431,7 +431,7 @@ The subset has the addresses we are looking for.  It is backed by the original t
 System.out.println("The reduced sorted set of size " + reducedSet.size() + 
 	" has elements\n" + reducedSet);
 		
-IPv6AddressTrie reducedTrie = (IPv6AddressTrie) reducedSet.asTrie();
+AddressTrie<IPv6Address> reducedTrie = reducedSet.asTrie();
 System.out.println("\nThe trimmed trie is:" + reducedTrie);
 System.out.println("The compact trie view is:" + 
 	reducedTrie.toAddedNodesTreeString());
