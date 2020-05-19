@@ -418,7 +418,7 @@ There are 16 unique addresses in the trie:
       ├─● 2a0d:2a00:1::2 (1)
       └─● 2a0d:2a00:2::2 (1)
 ```
-The arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range using the trie.
+The arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range, using the trie.
 We convert the trie to a sorted set so that we can obtain a subset using the range:
 ```java
 AddressTrieSet<IPv6Address> set = addressTrie.asSet();
