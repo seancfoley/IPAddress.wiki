@@ -355,7 +355,7 @@ The common prefixes, in order from largest block size to smallest:
 212.253.90.0/25
 ```
 ## Select Addresses and Subnets within Arbitrary Address Range
-Starting with a list of address strings, we convert to addresses.
+Starting with a list of address strings, we convert to addresses.  They will be the addresses used for the example.
 ```java
 String ipv6AddrStrs [] = {
 	"2001:4860:4860::8888", "2001:4860:4860::8844", "2620:fe::fe", 
@@ -418,8 +418,8 @@ There are 16 unique addresses in the trie:
       ├─● 2a0d:2a00:1::2 (1)
       └─● 2a0d:2a00:2::2 (1)
 ```
-We now have the addresses for the example, the arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range.
-We convert to a sorted set so that we can obtain a subset using the range:
+The arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range using the trie.
+We convert the trie to a sorted set so that we can obtain a subset using the range:
 ```java
 AddressTrieSet<IPv6Address> set = addressTrie.asSet();
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
