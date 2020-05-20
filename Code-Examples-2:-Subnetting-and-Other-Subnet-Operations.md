@@ -679,9 +679,9 @@ Output:
 Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefix blocks.
 
 ```java
-sortedSet("192.168.0.0/28", 2);
+adjustBlock("192.168.0.0/28", 2);
 	
-static void sortedSet(String original, int bitShift) {
+static void adjustBlock(String original, int bitShift) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
 	IPAddress newSubnets = subnet.setPrefixLength(subnet.getPrefixLength() + 
 		bitShift, false);
