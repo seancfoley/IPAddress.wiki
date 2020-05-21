@@ -532,23 +532,26 @@ static void show(String subnetStr) throws AddressStringException {
 static void iterateEdges(IPAddress subnet, int edgeCount) {
 	if(subnet.getCount().
 			compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
+		// the subnet is small, just print it
 		int i = 0;
 		for(IPAddress addr: subnet.getIterable()) {
 			System.out.println(++i + ": " + addr);
 		}
 	} else {
+		// print low boundary addresses
 		IPAddress lower = subnet.getLower();
-		IPAddress upper = subnet.getUpper();
 		for(int increment = 0; increment < edgeCount; increment++) {
 			System.out.println((increment + 1) + ": " +
 				lower.increment(increment));
 		}
 		System.out.println("skipping...");
+		// print high boundary addresses
+		IPAddress upper = subnet.getUpper();
 		BigInteger count = subnet.getCount();
 		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
 	    		System.out.println(
 				count.add(BigInteger.valueOf(decrement))
-	    			+ ": " + upper.increment(decrement));
+	    				+ ": " + upper.increment(decrement));
 	    	}
 	}
 }
