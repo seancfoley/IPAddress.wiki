@@ -6,6 +6,7 @@
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
 * [Check if Multicast](#check-if-multicast)
 
+&#8203;
 ## Parse IP Address or Subnet String
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
@@ -47,6 +48,8 @@ val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
 val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
 val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
+
+&#8203;
 ## Parse Prefixed as Subnet or IP Address
 By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
 ```java
@@ -112,6 +115,8 @@ Output:
 
 Note that the above works the same way with IPv6 prefixed address strings.
 
+
+&#8203;
 ## Parse and Check if String is an IP Address or Host Name
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
@@ -137,13 +142,15 @@ static void check(String hostStr) {
 }
 ```
 Output:
+```
+address: 1.2.3.4
+host name: 1.2.a.4
+address: ::1
+address: ::1
+1.2.?.4 Host error: invalid character at index 4
+```
 
-    address: 1.2.3.4
-    host name: 1.2.a.4
-    address: ::1
-    address: ::1
-    1.2.?.4 Host error: invalid character at index 4
-
+&#8203;
 ## Parse Socket Address
 A socket address, or TCP address, consists of address and port, or possibly a host name and port.  Use HostName to parse.
 ```java
@@ -166,6 +173,8 @@ try {
 	// handle improperly formatted host name or address string
 }
 ```
+
+&#8203;
 ## Convert to/from bytes, int, BigInteger or InetAddress
 
 ### IP-version polymorphic to byte[] and back:
@@ -240,10 +249,12 @@ IPv4Address backAgainv4 = new IPv4Address(val);
 System.out.println(backAgainv4);
 ```
 Output:
+```
+2130706433
+127.0.0.1
+```
 
-    2130706433
-    127.0.0.1
-
+&#8203;
 ## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
 The code is entirely polymorphic.
 ```java
@@ -296,6 +307,8 @@ Output:
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
 
+
+&#8203;
 ## Check if Multicast
 ```java
 static void isMulticast(String addressStr) {
