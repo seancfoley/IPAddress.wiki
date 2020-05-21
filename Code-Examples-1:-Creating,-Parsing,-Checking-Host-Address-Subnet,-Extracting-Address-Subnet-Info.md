@@ -6,7 +6,7 @@
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
 * [Check if Multicast](#check-if-multicast)
 
-## [Parse IP Address or Subnet String](https://stackoverflow.com/a/39355410/6801443)
+## Parse IP Address or Subnet String
 
 Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/#_Toc525135533) and [docs examples](https://seancfoley.github.io/IPAddress/#_Toc525135535)
 
@@ -47,7 +47,7 @@ val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
 val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
 val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
-## [Parse Prefixed as Subnet or IP Address](https://github.com/seancfoley/IPAddress/issues/26)
+## Parse Prefixed as Subnet or IP Address
 By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  For example:
 ```java
 parse("1.2.0.0/16"); // this is a subnet of 65536 addresses
@@ -112,7 +112,7 @@ Output:
 
 Note that the above works the same way with IPv6 prefixed address strings.
 
-## [Parse and Check if String is an IP Address or Host Name](https://stackoverflow.com/questions/9954140/check-if-a-string-is-a-hostname-or-an-ip-address-in-java/40121770#40121770)
+## Parse and Check if String is an IP Address or Host Name
 
 Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
 ```java
@@ -144,7 +144,7 @@ Output:
     address: ::1
     1.2.?.4 Host error: invalid character at index 4
 
-## [Parse Socket Address](https://stackoverflow.com/questions/2345063/java-common-way-to-validate-and-convert-hostport-to-inetsocketaddress/54059023#54059023)
+## Parse Socket Address
 A socket address, or TCP address, consists of address and port, or possibly a host name and port.  Use HostName to parse.
 ```java
 String hostName = "[a:b:c:d:e:f:a:b]:8080";
@@ -244,7 +244,7 @@ Output:
     2130706433
     127.0.0.1
 
-## [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](https://stackoverflow.com/questions/2942299/converting-cidr-address-to-subnet-mask-and-network-address/40080039#40080039)
+## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
 The code is entirely polymorphic.
 ```java
 cidr("192.168.10.0/24");
@@ -296,7 +296,7 @@ Output:
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
 
-## [Check if Multicast](https://stackoverflow.com/questions/47336006/is-there-a-java-library-that-validates-a-multicast-address/54085573#54085573)
+## Check if Multicast
 ```java
 static void isMulticast(String addressStr) {
 	IPAddressString addrString = new IPAddressString(addressStr);
