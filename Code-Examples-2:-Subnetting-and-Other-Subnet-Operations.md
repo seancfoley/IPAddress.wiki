@@ -15,7 +15,7 @@
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 
 
-## [Check if Subnet contains Address or Subnet](https://stackoverflow.com/questions/577363/does-anyone-know-a-java-component-to-check-if-ip-address-is-from-particular-netw/54085333#54085333)
+## Check if Subnet contains Address or Subnet
 Containment and equality checks work the same regardless of whether something is a subnet or address.  In this example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet) so IPAddressString can be used to check for containment, avoiding IPAddress object creation.
 ```java
 contains("10.10.20.0/30", "10.10.20.3");
@@ -72,7 +72,7 @@ Output:
 1::f/64 block 1::/64 contains 1::1 true
 ```
 
-## [Check if Address or Subnet Falls within Arbitrary Address Range](https://stackoverflow.com/questions/4256438/calculate-whether-an-ip-address-is-in-a-specified-range-in-java/59622497#59622497)
+## Check if Address or Subnet Falls within Arbitrary Address Range
 ```java
 static void range(String lowerStr, String upperStr, String str)
 		throws AddressStringException  {
@@ -98,7 +98,7 @@ Output:
     192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
-## [Select CIDR Prefix Block Subnets Containing an Address](https://stackoverflow.com/a/61811535/6801443)
+## Select CIDR Prefix Block Subnets Containing an Address
 Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  
 
 Starting with a list of address strings, we convert to address objects.
@@ -470,7 +470,7 @@ The compact trie view is
 ├─● 2a00:5a60::ad1:ff
 └─● 2a00:5a60::ad2:ff
 ```
-## [Iterate through Subnet](https://stackoverflow.com/a/55263916/6801443)
+## Iterate through Subnet
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
 ```java
 show("192.168.5.0/24");
@@ -601,7 +601,7 @@ Output:
     Handling ::/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
     Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
 
-## [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://stackoverflow.com/questions/33443914/how-to-convert-ip-address-range-to-cidr-in-java/54602781#54602781)
+## From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range
 ```java
 toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 toPrefixBlocks("1.1.1.111", "1.1.1.120");
@@ -649,7 +649,7 @@ Output:
     Starting with range 1.1.1.111 -> 1.1.1.120,
     CIDR prefix block is 1.1.1.96/27
 
-## [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://stackoverflow.com/questions/46584725/java-code-library-to-merge-continous-cidr-blocks/57828684#57828684)
+## Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks
 ```java
 print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
 print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
@@ -674,7 +674,7 @@ Output:
     blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
     blocks are [1:2:3:4::/63]
 
-## [Break a CIDR Prefix Block into Direct Component Blocks](https://stackoverflow.com/questions/558038/ipv4-ipv6-network-calculations-and-validation-for-java/40079805#40079805)
+## Break a CIDR Prefix Block into Direct Component Blocks
 
 Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefix blocks.
 
@@ -702,7 +702,7 @@ Output:
     prefix length increased by 2: 192.168.0.0-12/30
     subnets: [192.168.0.0/30, 192.168.0.4/30, 192.168.0.8/30, 192.168.0.12/30]
 
-## [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/issues/17)
+## Iteratively Break a CIDR Prefix Block into Component Blocks
 
 You can iterate through prefixes repeatedly, in different orders.
 
