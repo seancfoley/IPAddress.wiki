@@ -82,7 +82,7 @@ Output:
     FFFF::8FFF:FFFF:0.0.255.255
 
 
-## [Convert to Binary String](https://stackoverflow.com/questions/47351267/how-to-convert-an-ipv6-address-to-a-binary-string/55326337#55326337)
+## Convert to Binary String
 ```java
 String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
 IPAddressString addrStr = new IPAddressString(str);
@@ -94,7 +94,7 @@ Output:
 	
 	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
 
-## [Convert to/from IPv6 Address from/to MAC Address](https://stackoverflow.com/questions/56132467/convert-macaddress-to-ipv6-link-local-in-java)
+## Convert to/from IPv6 Address from/to MAC Address
 ```java
 // start with a /64 prefix and a mac address
 IPv6Address subnet = new IPAddressString("1111:2222:3333:4444::/64").
@@ -208,7 +208,7 @@ Output:
 
 
 
-## [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](https://stackoverflow.com/a/49516679/6801443)
+## Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address
 
 You can customize how IPv4/v6 conversion takes place, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
 
