@@ -6,6 +6,8 @@
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
+&#8203;
+
 ## Produce a Variety of Strings of an Address for Text Search
 ```java
 strings("ffff::a000:0/108");
@@ -81,7 +83,7 @@ Output:
     ffff::8fff:ffff:000.000.255.255,
     FFFF::8FFF:FFFF:0.0.255.255
 
-
+&#8203;
 ## Convert to Binary String
 ```java
 String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
@@ -91,8 +93,10 @@ String binaryStr = addr.toBinaryString();
 System.out.println(binaryStr);
 ```
 Output:
-	
-	00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
+```	
+00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
+```
+&#8203;
 
 ## Convert to/from IPv6 Address from/to MAC Address
 ```java
@@ -128,6 +132,7 @@ Output:
     extracted aa:bb:cc:dd:ee:ff
     converted aa:bb:cc:dd:ee:ff to link local fe80::a8bb:ccff:fedd:eeff
 
+&#8203;
 ## [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](https://tools.ietf.org/html/rfc1924)
 
 Storing an IPv6 address, with no scope or zone, takes 16 bytes.  When using ascii chars with conventional notation, it takes anywhere from two bytes ("::") to 45 bytes ("aaaa:bbbb:cccc:dddd:eeee:ffff:255.255.255.255"), typically extending to 39 bytes ("aaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb").  Using a base 85 ascii string takes 20 bytes, not much more than using bytes directly.
@@ -159,6 +164,7 @@ Output:
     base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
     got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
 
+&#8203;
 ## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
 In this example, subnets are first filtered as IPv4 or IPv6, then IPv4 operations use longs while IPv6 operations use BigInteger to provide the integer values.
 ```java
@@ -207,7 +213,7 @@ Output:
 
 
 
-
+&#8203;
 ## Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address
 
 You can customize how IPv4/v6 conversion takes place, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
@@ -569,6 +575,7 @@ Output:
 
 In the output, you can see the standard conversion co-existing with the customized conversion, since it is governed by the address types, starting with either IPAddressString or MyIPAddressString.  With the customized conversion, the IPv4 addresses "remember" the conversion to use to go back to their IPv6 counterparts.
 
+&#8203;
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
 
 Addresses transmitted across a network as multi-byte integers, such as in the header of an IPv4 or IPv6 packet, are in network byte order (big endian), the IP protocol standard ordering of bytes for multi-byte integers.
