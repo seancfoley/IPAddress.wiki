@@ -14,7 +14,7 @@
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 
-
+&#8203;
 ## Check if Subnet contains Address or Subnet
 Containment and equality checks work the same regardless of whether something is a subnet or address.  In this example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet) so IPAddressString can be used to check for containment, avoiding IPAddress object creation.
 ```java
@@ -72,6 +72,7 @@ Output:
 1::f/64 block 1::/64 contains 1::1 true
 ```
 
+&#8203;
 ## Check if Address or Subnet Falls within Arbitrary Address Range
 ```java
 static void range(String lowerStr, String upperStr, String str)
@@ -98,6 +99,7 @@ Output:
     192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
     2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
+&#8203;
 ## Select CIDR Prefix Block Subnets Containing an Address
 Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  
 
@@ -190,6 +192,8 @@ there are 22 unique address blocks of prefix length 24:
 
 For address 188.18.253.203 containing block is 188.18.253.0/24
 ```
+
+&#8203;
 ## Select Addresses Contained by a CIDR Prefix Block Subnet
 Using the addresses from the previous example, we construct a trie from those addresses:
 ```java
@@ -307,6 +311,9 @@ In order they are:
 62.109.11.226
 62.192.232.40
 ```
+
+&#8203;
+&#8203;
 ## Get Prefix Blocks Common to List of Addresses
 This is precisely how the address trie works, it organizes by common prefix.
 Using the address trie from the previous example, we iterate by block size to go from largest blocks (smallest prefix) to smallest blocks, and then skip the addresses.
@@ -354,6 +361,8 @@ The common prefixes, in order from largest block size to smallest:
 195.231.4.128/25
 212.253.90.0/25
 ```
+
+&#8203;
 ## Select Addresses and Subnets within Arbitrary Address Range
 Starting with a list of address strings, we convert to addresses.  They will be the addresses used for the example.
 ```java
@@ -470,6 +479,8 @@ The compact trie view is
 ├─● 2a00:5a60::ad1:ff
 └─● 2a00:5a60::ad2:ff
 ```
+
+&#8203;
 ## Iterate through Subnet
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
 ```java
@@ -498,15 +509,17 @@ static void iterateAll(IPAddress subnet, int edgeCount) {
 }
 ```
 Output:
+```
+1: 192.168.5.0/24
+2: 192.168.5.1/24
+3: 192.168.5.2/24
+skipping...
+254: 192.168.5.253/24
+255: 192.168.5.254/24
+256: 192.168.5.255/24
+```
 
-    1: 192.168.5.0/24
-    2: 192.168.5.1/24
-    3: 192.168.5.2/24
-    skipping...
-    254: 192.168.5.253/24
-    255: 192.168.5.254/24
-    256: 192.168.5.255/24
-
+&#8203;
 ## Iterate through Subnet Boundaries
 List addresses at the beginning and end of a subnet's address range.  Unlike the previous example, no caution is required with large subnets.
 ```java
@@ -541,15 +554,17 @@ static void iterateEdges(IPAddress subnet, int edgeCount) {
 }
 ```
 Output:
+```
+1: 2001:db8:abcd:12::/64
+2: 2001:db8:abcd:12::1/64
+3: 2001:db8:abcd:12::2/64
+skipping...
+18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
+18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
+18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
+```
 
-    1: 2001:db8:abcd:12::/64
-    2: 2001:db8:abcd:12::1/64
-    3: 2001:db8:abcd:12::2/64
-    skipping...
-    18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
-    18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
-    18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
-
+&#8203;
 ## Sequential or Parallel Operations on Subnets using Streams
 The output for the example shows the worker threads in use for parallel processing.
 ```java
@@ -601,6 +616,8 @@ Output:
     Handling ::/124 in thread Thread[ForkJoinPool.commonPool-worker-3,5,main]
     Handling ::8/124 in thread Thread[ForkJoinPool.commonPool-worker-9,5,main]
 
+
+&#8203;
 ## From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range
 ```java
 toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
@@ -625,6 +642,8 @@ Output:
     Starting with range 1.1.1.111 -> 1.1.1.120,
     CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
 
+
+&#8203;
 ## From Start and End Address, Get a Single CIDR Block Covering Both
 In the example above, the prefix blocks span the range exactly.  If you are looking for just a single prefix block including both addresses:
 ```java
@@ -649,6 +668,8 @@ Output:
     Starting with range 1.1.1.111 -> 1.1.1.120,
     CIDR prefix block is 1.1.1.96/27
 
+
+&#8203;
 ## Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks
 ```java
 print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
@@ -674,6 +695,7 @@ Output:
     blocks are [209.152.214.116/32, 209.152.214.118/31, 209.152.214.112/30]
     blocks are [1:2:3:4::/63]
 
+&#8203;
 ## Break a CIDR Prefix Block into Direct Component Blocks
 
 Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefix blocks.
@@ -702,6 +724,7 @@ Output:
     prefix length increased by 2: 192.168.0.0-12/30
     subnets: [192.168.0.0/30, 192.168.0.4/30, 192.168.0.8/30, 192.168.0.12/30]
 
+&#8203;
 ## Iteratively Break a CIDR Prefix Block into Component Blocks
 
 You can iterate through prefixes repeatedly, in different orders.
@@ -811,6 +834,7 @@ Output:
         |-192.168.0.6/32 size 1
         |-192.168.0.7/32 size 1
 
+&#8203;
 ## Derive New Subnet from Existing CIDR Subnet
 The examples above iterate through prefixes, but if you want to derive a specific one:
 ```java
