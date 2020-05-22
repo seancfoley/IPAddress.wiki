@@ -204,29 +204,6 @@ Output:
     /0:0:0:0:0:0:0:1
     ::1
 
-### IP-version polymorphic to BigInteger and back:
-```java
-IPAddress loopback = new IPAddressString("::1").getAddress();
-BigInteger value = loopback.getValue();
-System.out.println(value);
-byte bigIntBytes[] = value.toByteArray();
-int byteCount = loopback.getByteCount();
-if(bigIntBytes.length < byteCount) { // byte count determines version
-	// add leading zeros to match version's expected byte count
-	byte bytes[] = new byte[byteCount];
-	System.arraycopy(bigIntBytes, 0, bytes, 
-		bytes.length - bigIntBytes.length, bigIntBytes.length);
-	bigIntBytes = bytes;
-}
-IPAddressGenerator generator = new IPAddressGenerator();
-IPAddress andAgain = generator.from(bigIntBytes);
-System.out.println(andAgain);
-```
-Output:
-
-    1
-    ::1
-
 ### IPv6 to BigInteger and back:
 ```java
 IPAddress loopbackv6 = new IPAddressString("::1").getAddress();
@@ -254,6 +231,44 @@ Output:
 2130706433
 127.0.0.1
 ```
+### IPv4/v6 to BigInteger and back:
+```java
+IPAddress loopback = new IPAddressString("::1").getAddress();
+BigInteger value = loopback.getValue();
+System.out.println(value);
+IPAddress andAgain = loopback.isIPv4() ?
+	new IPv4Address(value.intValue()) : new IPv6Address(value);
+System.out.println(andAgain);
+```
+Output:
+
+    1
+    ::1
+
+### IP-version polymorphic to BigInteger and back:
+```java
+static byte[] extend(byte bytes[], int len) {
+	if(bytes.length < len) { 
+		byte newBytes[] = new byte[len];
+		System.arraycopy(bytes, 0, newBytes, 
+		newBytes.length - bytes.length, bytes.length);
+		return newBytes;
+	}
+	return bytes;
+}
+
+IPAddress loopback = new IPAddressString("::1").getAddress();
+BigInteger value = loopback.getValue();
+System.out.println(value);
+byte bigIntBytes[] = extend(value.toByteArray(), loopback.getByteCount());
+IPAddressGenerator generator = new IPAddressGenerator();
+IPAddress andAgain = generator.from(bigIntBytes);
+System.out.println(andAgain);
+```
+Output:
+
+    1
+    ::1
 
 &#8203;
 ## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
