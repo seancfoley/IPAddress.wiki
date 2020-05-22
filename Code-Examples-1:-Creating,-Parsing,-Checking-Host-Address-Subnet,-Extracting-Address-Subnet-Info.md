@@ -9,7 +9,7 @@
 &#8203;
 ## Parse IP Address or Subnet String
 
-Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/ipaddress.html#supported-ip-address-parsing-formats)
+Parses representations of IPv6 and IPv4 addresses and subnets.  For a list of supported formats, see [javadoc for IPAddressString](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressString.html) or the [docs](https://seancfoley.github.io/IPAddress/ipaddress.html#supported-ip-address-parsing-formats) and [docs examples](https://seancfoley.github.io/IPAddress/ipaddress.html#parse-string-representation-of-ip-address-or-host-name)
 
 ### *Java*
 You can either validate using exceptions:
