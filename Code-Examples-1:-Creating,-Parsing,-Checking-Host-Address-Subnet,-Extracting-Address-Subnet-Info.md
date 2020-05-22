@@ -248,11 +248,11 @@ Output:
 
 ### IP-version polymorphic to BigInteger and back:
 ```java
-static byte[] extend(byte bytes[], int len) {
+static byte[] extendArray(byte bytes[], int len) {
 	if(bytes.length < len) { 
 		byte newBytes[] = new byte[len];
 		System.arraycopy(bytes, 0, newBytes, 
-		newBytes.length - bytes.length, bytes.length);
+			newBytes.length - bytes.length, bytes.length);
 		return newBytes;
 	}
 	return bytes;
@@ -261,7 +261,7 @@ static byte[] extend(byte bytes[], int len) {
 IPAddress loopback = new IPAddressString("::1").getAddress();
 BigInteger value = loopback.getValue();
 System.out.println(value);
-byte bigIntBytes[] = extend(value.toByteArray(), loopback.getByteCount());
+byte bigIntBytes[] = extendArray(value.toByteArray(), loopback.getByteCount());
 IPAddressGenerator generator = new IPAddressGenerator();
 IPAddress andAgain = generator.from(bigIntBytes); // keys on byte length for version
 System.out.println(andAgain);
