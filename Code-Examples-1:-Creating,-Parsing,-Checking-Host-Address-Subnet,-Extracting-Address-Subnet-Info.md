@@ -182,7 +182,8 @@ try {
 IPAddress loopback = new IPAddressString("::1").getAddress();
 byte bytes[] = loopback.getBytes(); 
 System.out.println(Arrays.toString(bytes));
-IPAddress backAgain = new IPAddressGenerator().from(bytes);
+IPAddressGenerator generator = new IPAddressGenerator();
+IPAddress backAgain = generator.from(bytes);
 System.out.println(backAgain);
 ```
 Output:
@@ -262,7 +263,7 @@ BigInteger value = loopback.getValue();
 System.out.println(value);
 byte bigIntBytes[] = extend(value.toByteArray(), loopback.getByteCount());
 IPAddressGenerator generator = new IPAddressGenerator();
-IPAddress andAgain = generator.from(bigIntBytes);
+IPAddress andAgain = generator.from(bigIntBytes); // keys on byte length for version
 System.out.println(andAgain);
 ```
 Output:
