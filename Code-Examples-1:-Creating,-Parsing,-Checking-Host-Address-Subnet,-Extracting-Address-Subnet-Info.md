@@ -66,7 +66,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 1
 
-### *To get just the address*
+### *To get just the single address*
 ```java
 parseAddress("1.2.0.0/16");
 parseAddress("1.2.3.4/16");
@@ -81,7 +81,7 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-Alternatively, you can parse the address separately from the prefix:
+Alternatively, you can parse separately from the prefix length:
 ```java
 parseHostAddress("1.2.0.0/16");
 parseHostAddress("1.2.3.4/16");
@@ -98,7 +98,7 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-### *To get just the subnet*
+### *To get just the prefix-block subnet*
 ```java
 parseSubnet("1.2.0.0/16");
 parseSubnet("1.2.3.4/16");
