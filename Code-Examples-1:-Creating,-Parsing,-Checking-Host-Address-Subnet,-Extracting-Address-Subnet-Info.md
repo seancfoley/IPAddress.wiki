@@ -67,6 +67,7 @@ Output:
     count of 1.2.3.4/16 is 1
 
 ### *To get just the single address*
+Use getLower()
 ```java
 parseAddress("1.2.0.0/16");
 parseAddress("1.2.3.4/16");
@@ -81,7 +82,25 @@ Output:
     count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-Alternatively, you can parse separately from the prefix length:
+Or use toZeroHost()
+```java
+parseAddressHost("1.2.0.0/16");
+parseAddressHost("1.2.3.4/16");
+		
+static void parseAddressHost(String addressStr) {
+	IPAddress addr = new IPAddressString(addressStr).getAddress();
+	if(addr.isMultiple()) {
+		addr = addr.toZeroHost();
+	}
+	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+}
+```
+Output:
+
+    count of 1.2.0.0/16 is 1
+    count of 1.2.3.4/16 is 1
+
+Or parse separately from the prefix length:
 ```java
 parseHostAddress("1.2.0.0/16");
 parseHostAddress("1.2.3.4/16");
@@ -113,7 +132,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
 
-Note that the above works the same way with IPv6 prefixed address strings.
+All of the above works the same way with IPv6 prefixed address strings.
 
 
 &#8203;
