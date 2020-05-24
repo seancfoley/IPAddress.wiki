@@ -294,14 +294,15 @@ static void cidr(String str) {
 	IPAddress networkAddrAnotherWay = addr.getLower().withoutPrefixLength();
 	IPAddress networkAddrOneMoreWay = addr.toZeroHost().withoutPrefixLength();
 		
-	System.out.println(version + " address: " + addr);
-	System.out.println("prefix length: " + prefixLen);
-	System.out.println("bit length: " + bitLength);
-	System.out.println("segments: " + Arrays.asList(segments));
-	System.out.println("size: " + size);
-	System.out.println("mask with prefix: " + mask);
-	System.out.println("mask: " + maskNoPrefix);
-	System.out.println("network address: " + networkAddr + "\n");
+	PrintStream out = System.out;
+	out.println(version + " address: " + addr);
+	out.println("prefix length: " + prefixLen);
+	out.println("bit length: " + bitLength);
+	out.println("segments: " + Arrays.asList(segments));
+	out.println("size: " + size);
+	out.println("mask with prefix: " + mask);
+	out.println("mask: " + maskNoPrefix);
+	out.println("network address: " + networkAddr + "\n");
 }
 ```
 Output:
