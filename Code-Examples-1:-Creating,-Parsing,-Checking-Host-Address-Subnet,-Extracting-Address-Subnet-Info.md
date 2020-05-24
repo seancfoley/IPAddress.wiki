@@ -273,7 +273,7 @@ Output:
 
 &#8203;
 ## Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet
-The code is entirely polymorphic.
+The code is entirely polymorphic.  Note the [addresses are subnets since hosts are zero](#parse-prefixed-as-subnet-or-ip-address).
 ```java
 cidr("192.168.10.0/24");
 cidr("2001:db8:abcd:0012::/64");
