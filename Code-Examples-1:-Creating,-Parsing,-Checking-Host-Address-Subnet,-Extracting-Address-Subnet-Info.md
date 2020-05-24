@@ -89,7 +89,7 @@ parseAddressHost("1.2.3.4/16");
 		
 static void parseAddressHost(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress();
-	if(addr.isPrefixBlock()) {
+	if(addr.isSinglePrefixBlock()) {
 		addr = addr.toZeroHost();
 	}
 	System.out.println("count of "+  addressStr + " is " + addr.getCount());
