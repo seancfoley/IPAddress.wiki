@@ -74,7 +74,7 @@ parseAddress("1.2.3.4/16");
 		
 static void parseAddress(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	System.out.println("count of "+  addr + " is " + addr.getCount());
 }
 ```
 Output:
@@ -92,7 +92,7 @@ static void parseAddressHost(String addressStr) {
 	if(addr.isSinglePrefixBlock()) {
 		addr = addr.toZeroHost();
 	}
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	System.out.println("count of "+  addr + " is " + addr.getCount());
 }
 ```
 Output:
@@ -107,9 +107,9 @@ parseHostAddress("1.2.3.4/16");
 		
 static void parseHostAddress(String addressStr) {
 	IPAddressString addrStr = new IPAddressString(addressStr);
-	IPAddress addr = addrStr.getHostAddress();
-	addr.setPrefixLength(addrStr.getNetworkPrefixLength());
-	System.out.println("count of "+  addressStr + " is " + addr.getCount());
+	IPAddress addr = addrStr.getHostAddress(); // ignores prefix length
+	addr = addr.setPrefixLength(addrStr.getNetworkPrefixLength(), false, false);
+	System.out.println("count of "+  addr + " is " + addr.getCount());
 }
 ```
 Output:
@@ -124,7 +124,7 @@ parseSubnet("1.2.3.4/16");
 
 static void parseSubnet(String str) {
 	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
-	System.out.println("count of "+  str + " is " + addr.getCount());
+	System.out.println("count of " +  addr + " is " + addr.getCount());
 }
 ```
 Output:
@@ -132,7 +132,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 65536
 
-All of the above works the same way with IPv6 prefixed address strings.
+The code above works the same way with IPv6 prefixed address strings.
 
 
 &#8203;
