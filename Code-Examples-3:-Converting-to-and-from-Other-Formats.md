@@ -16,23 +16,8 @@ strings("ffff::8fff:ffff:0:ffff");
 static void strings(String str) {
 	IPAddress addr = new IPAddressString(str).getAddress();
 	String strings[] = addr.toStandardStrings();
-	HashSet<String> stringSet = new HashSet<String>();
-	Collections.addAll(stringSet, strings);
-	System.out.println(stringSet.size() + " strings:\n" + 
-		toString(stringSet) + '\n');
-}
-	
-static String toString(Set<String> s) {
-	Iterator<String> it = s.iterator();
-	StringBuilder sb = new StringBuilder();
-	if (it.hasNext()) {
-		sb.append(it.next());
-		while(it.hasNext()) {
-			sb.append(",\n");
-			sb.append(it.next());
-		}
-	}
-	return sb.toString();
+	System.out.println(strings.length + " strings:\n" + 
+		String.join(",\n", strings) + '\n');
 }
 ```
 Output:
