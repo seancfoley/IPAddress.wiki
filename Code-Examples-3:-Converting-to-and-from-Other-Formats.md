@@ -587,20 +587,20 @@ System.out.println("IPv6: " + Arrays.asList(ipv6Addresses));
 
 static IPAddressString[] getAddressStrings(String ...addrStr) {
 	return Arrays.stream(addrStr).
-		map(str -> new IPAddressString(str)).
+		map(IPAddressString::new).
 		toArray(IPAddressString[]::new);
 }
 	
 static IPv4Address[] filterIPv4(IPAddressString ipAddrStrs[]) {
 	return Arrays.stream(ipAddrStrs).
-		filter(ipAddrStr -> ipAddrStr.isIPv4()).
+		filter(IPAddressString::isIPv4).
 		map(ipAddrStr -> ipAddrStr.getAddress().toIPv4()).
 		toArray(IPv4Address[]::new);
 }
 	
 static IPv6Address[] filterIPv6(IPAddressString ipAddrStrs[]) {
 	return Arrays.stream(ipAddrStrs).
-		filter(ipAddrStr -> ipAddrStr.isIPv6()).
+		filter(IPAddressString::isIPv6).
 		map(ipAddrStr -> ipAddrStr.getAddress().toIPv6()).
 		toArray(IPv6Address[]::new);
 }
