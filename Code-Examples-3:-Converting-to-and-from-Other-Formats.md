@@ -659,6 +659,8 @@ static byte[] getBufferBytes(ByteBuffer buffer) {
 	return bytes;
 }
 ```
+The output shows the addresses read back from the two buffers, which matches the original four addresses.
+
 Output:
 
     IPv4: [1.2.3.4, 127.0.0.1]
