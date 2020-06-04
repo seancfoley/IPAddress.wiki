@@ -14,7 +14,7 @@
 
 ### Add to Android Studio 3.5 Project
 
-JCentral is one of Android Studio's default java repositories, which includes all Maven Central artifacts including ipaddress.
+Android Studio is derived from Intellij, so the process is similar.  You can get IPAddress from JCentral, one of Android Studio's default java repositories.
 
 1. Click File from the toolbar
 1. Project Structure (CTRL + SHIFT + ALT + S on Windows/Linux, ⌘ + ; on Mac OS X)
