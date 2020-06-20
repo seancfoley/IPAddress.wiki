@@ -15,6 +15,7 @@ Subnetting and Other Subnet Operations
 * [Select CIDR Prefix Block Subnets Containing an Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-cidr-prefix-block-subnets-containing-an-address)
 * [Select Addresses Contained by a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#get-prefix-blocks-common-to-list-of-addresses)
+* [Longest Prefix Match](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
