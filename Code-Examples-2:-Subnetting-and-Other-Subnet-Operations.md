@@ -3,6 +3,7 @@
 * [Select CIDR Prefix Block Subnets Containing an Address](#select-cidr-prefix-block-subnets-containing-an-address)
 * [Select Addresses Contained by a CIDR Prefix Block Subnet](#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
+* [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
@@ -360,6 +361,126 @@ The common prefixes, in order from largest block size to smallest:
 141.101.231.128/25
 195.231.4.128/25
 212.253.90.0/25
+```
+
+&#8203;
+## Longest Prefix Match
+We find the subnet with the longest matching prefix, which is the the smallest subnet containing an address.  First we construct a trie from the list of subnets:
+```java
+static void add(IPv4AddressTrie trie, String addrStr) {
+	trie.add(new IPAddressString(addrStr).getAddress().toIPv4());
+}
+
+IPv4AddressTrie trie = new IPv4AddressTrie();
+trie.getRoot().setAdded(); // makes 0.0.0.0/0 an added node
+add(trie, "127.0.0.1");
+add(trie, "10.0.2.15");
+add(trie, "8.9.8.12/31");
+add(trie, "8.9.8.12/30");
+add(trie, "8.9.8.9");
+add(trie, "8.9.8.10");
+add(trie, "8.9.8.8/29");
+add(trie, "8.9.8.0/29");
+add(trie, "8.9.8.0/24");
+		
+System.out.println(trie);
+```
+Here is the trie:
+```
+● 0.0.0.0/0 (10)
+└─○ 0.0.0.0/1 (9)
+  ├─○ 8.0.0.0/6 (8)
+  │ ├─● 8.9.8.0/24 (7)
+  │ │ └─○ 8.9.8.0/28 (6)
+  │ │   ├─● 8.9.8.0/29 (1)
+  │ │   └─● 8.9.8.8/29 (5)
+  │ │     ├─○ 8.9.8.8/30 (2)
+  │ │     │ ├─● 8.9.8.9 (1)
+  │ │     │ └─● 8.9.8.10 (1)
+  │ │     └─● 8.9.8.12/30 (2)
+  │ │       └─● 8.9.8.12/31 (1)
+  │ └─● 10.0.2.15 (1)
+  └─● 127.0.0.1 (1)
+```
+We can use the elementsContaining method to get a list of all containing subnets (matching prefixes), and then we grab the last one in the list for the longest prefix match.
+```java
+longPrefMatch(trie, "8.9.8.10");
+longPrefMatch(trie, "8.9.8.11");
+longPrefMatch(trie, "8.9.8.12");
+longPrefMatch(trie, "8.9.8.13");
+longPrefMatch(trie, "8.9.8.14");
+longPrefMatch(trie, "8.9.8.15");
+
+static void longPrefMatch(IPv4AddressTrie trie, String addrStr) {
+	IPv4Address addr = new IPAddressString(addrStr).getAddress().toIPv4();
+	IPv4TrieNode node = trie.elementsContaining(addr);
+	IPv4Address result = lastInList(node);
+	System.out.println("Longest prefix match for " + addr + " is " + result);
+	IPv4AddressTrie listTrie = new IPv4AddressTrie();
+	listTrie.addTrie(node);
+	System.out.print("All matching prefixes: " + listTrie + "\n");
+}
+	
+static IPv4Address lastInList(TrieNode<IPv4Address> node) {
+	if (node == null) {
+		return null;
+	}
+	TrieNode<IPv4Address> next;
+	do {
+		if((next = node.getLowerSubNode()) != null) {
+			node = next;
+		} else if((next = node.getUpperSubNode()) != null) {
+			node = next;
+		}
+	} while(next != null);
+	return node.getKey();
+}
+
+```
+Output:
+```
+Longest prefix match for 8.9.8.10 is 8.9.8.10
+All matching prefixes: 
+● 0.0.0.0/0 (4)
+└─● 8.9.8.0/24 (3)
+  └─● 8.9.8.8/29 (2)
+    └─● 8.9.8.10 (1)
+
+Longest prefix match for 8.9.8.11 is 8.9.8.8/29
+All matching prefixes: 
+● 0.0.0.0/0 (3)
+└─● 8.9.8.0/24 (2)
+  └─● 8.9.8.8/29 (1)
+
+Longest prefix match for 8.9.8.12 is 8.9.8.12/31
+All matching prefixes: 
+● 0.0.0.0/0 (5)
+└─● 8.9.8.0/24 (4)
+  └─● 8.9.8.8/29 (3)
+    └─● 8.9.8.12/30 (2)
+      └─● 8.9.8.12/31 (1)
+
+Longest prefix match for 8.9.8.13 is 8.9.8.12/31
+All matching prefixes: 
+● 0.0.0.0/0 (5)
+└─● 8.9.8.0/24 (4)
+  └─● 8.9.8.8/29 (3)
+    └─● 8.9.8.12/30 (2)
+      └─● 8.9.8.12/31 (1)
+
+Longest prefix match for 8.9.8.14 is 8.9.8.12/30
+All matching prefixes: 
+● 0.0.0.0/0 (4)
+└─● 8.9.8.0/24 (3)
+  └─● 8.9.8.8/29 (2)
+    └─● 8.9.8.12/30 (1)
+
+Longest prefix match for 8.9.8.15 is 8.9.8.12/30
+All matching prefixes: 
+● 0.0.0.0/0 (4)
+└─● 8.9.8.0/24 (3)
+  └─● 8.9.8.8/29 (2)
+    └─● 8.9.8.12/30 (1)
 ```
 
 &#8203;
