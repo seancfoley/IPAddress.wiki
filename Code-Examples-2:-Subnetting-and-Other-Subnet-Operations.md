@@ -409,7 +409,6 @@ longPrefMatch(trie, "8.9.8.11");
 longPrefMatch(trie, "8.9.8.12");
 longPrefMatch(trie, "8.9.8.13");
 longPrefMatch(trie, "8.9.8.14");
-longPrefMatch(trie, "8.9.8.15");
 
 static void longPrefMatch(IPv4AddressTrie trie, String addrStr) {
 	IPv4Address addr = new IPAddressString(addrStr).getAddress().toIPv4();
@@ -469,13 +468,6 @@ All matching prefixes:
       └─● 8.9.8.12/31 (1)
 
 Longest prefix match for 8.9.8.14 is 8.9.8.12/30
-All matching prefixes: 
-● 0.0.0.0/0 (4)
-└─● 8.9.8.0/24 (3)
-  └─● 8.9.8.8/29 (2)
-    └─● 8.9.8.12/30 (1)
-
-Longest prefix match for 8.9.8.15 is 8.9.8.12/30
 All matching prefixes: 
 ● 0.0.0.0/0 (4)
 └─● 8.9.8.0/24 (3)
