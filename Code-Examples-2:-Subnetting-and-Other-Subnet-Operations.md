@@ -102,7 +102,7 @@ Output:
 
 &#8203;
 ## Select CIDR Prefix Block Subnets Containing an Address
-Suppose we had some CIDR prefix blocks, and we wanted to know which of those blocks contained a specific address.  
+Suppose we had some CIDR prefix blocks, and we wanted to know which ones contained a specific address.  
 
 Starting with a list of address strings, we convert to address objects.
 ```java
