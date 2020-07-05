@@ -17,7 +17,7 @@
 
 &#8203;
 ## Check if Subnet contains Address or Subnet
-Containment and equality checks work the same regardless of whether something is a subnet or address.  In this example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-subnet) so IPAddressString can be used to check for containment, avoiding IPAddress object creation.
+Containment and equality checks work the same regardless of whether something is a subnet or address.  In this example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-ip-address-string-as-subnet-or-ip-address) so IPAddressString can be used to check for containment, avoiding IPAddress object creation.
 ```java
 contains("10.10.20.0/30", "10.10.20.3");
 contains("10.10.20.0/30", "10.10.20.5");
@@ -49,7 +49,7 @@ Output:
     1-2::/64 contains 2:: true
     bla contains foo false
 
-In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-as-subnet-or-ip-address), allowing you to use IPAddressString.  Use IPAddress and [toPrefixBlock() when you may need to convert to the prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet):
+In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-ip-address-string-as-subnet-or-ip-address), allowing you to use IPAddressString.  Use IPAddress and [toPrefixBlock() when you may need to convert to the prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet):
 ```java
 contains("10.10.20.1/30", "10.10.20.3");
 enclosingBlockContains("10.10.20.1/30", "10.10.20.3");
