@@ -365,7 +365,7 @@ The common prefixes, in order from largest block size to smallest:
 
 &#8203;
 ## Longest Prefix Match
-We find the subnet with the longest matching prefix, which is the the smallest subnet containing an address.  First we construct a trie from the list of subnets:
+We find the subnet with the longest matching prefix, which is the the smallest subnet containing an address (note that a new longest prefix match operation is coming in the next release which avoids the use of a linked list).  First we construct a trie from the list of subnets:
 ```java
 static void add(IPv4AddressTrie trie, String addrStr) {
 	trie.add(new IPAddressString(addrStr).getAddress().toIPv4());
