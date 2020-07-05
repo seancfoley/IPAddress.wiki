@@ -104,7 +104,7 @@ Output:
 ## Select CIDR Prefix Block Subnets Containing an Address
 Suppose we had some CIDR prefix blocks, and we wanted to know which ones contained a specific address.  
 
-Starting with a list of address strings, we convert to address objects.
+Starting with an array of address strings, we convert to a list of address objects.
 ```java
 String addrStrs [] = {
 	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132",
