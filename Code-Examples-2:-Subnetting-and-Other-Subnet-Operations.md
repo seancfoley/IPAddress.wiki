@@ -132,16 +132,6 @@ System.out.println("From the list of " + addrStrs.length +
 	" unique address blocks of prefix length " +
 	prefixBlockLen + ":\n" + blocksTrie);
 ```
-With a single operation we determine whether a block contains address 188.18.253.203:
-```java
-IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
-IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
-IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
-if(containingNode != null) {
-	System.out.println("For address " + toFindBlockFor + 
-		" containing block is " + containingNode.getKey() + "\n");
-}
-```
 Output:
 ```
 From the list of 29 addresses,
@@ -190,7 +180,19 @@ there are 22 unique address blocks of prefix length 24:
       └─○ 212.0.0.0/8 (2)
         ├─● 212.74.202.0/24 (1)
         └─● 212.253.90.0/24 (1)
-
+```
+With a single operation we determine whether a block contains address 188.18.253.203:
+```java
+IPAddressString toFindAddrStr = new IPAddressString("188.18.253.203");
+IPv4Address toFindBlockFor = toFindAddrStr.getAddress().toIPv4();
+IPv4TrieNode containingNode = blocksTrie.elementsContaining(toFindBlockFor);
+if(containingNode != null) {
+	System.out.println("For address " + toFindBlockFor + 
+		" containing block is " + containingNode.getKey() + "\n");
+}
+```
+Output:
+```
 For address 188.18.253.203 containing block is 188.18.253.0/24
 ```
 
