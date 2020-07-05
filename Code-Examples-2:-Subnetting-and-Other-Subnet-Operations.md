@@ -689,7 +689,7 @@ operate("1.2.3.8/29", inParallel);
 operate("::/124", inParallel);
 
 static void operate(String str, boolean inParallel) {
-	forEach(str, inParallel, (addr) -> {
+	forEach(str, inParallel, addr -> {
 		System.out.println("Handling " + addr + " in thread " +
 			Thread.currentThread());
 	});
