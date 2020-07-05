@@ -106,7 +106,7 @@ Suppose we had some CIDR prefix blocks, and we wanted to know which ones contain
 
 Starting with an array of address strings, we convert to a list of address objects.
 ```java
-String addrStrs [] = {
+String addrStrs[] = {
 	"62.109.3.240", "91.87.64.89", "209.97.191.87", "195.231.4.132",
 	"212.253.90.111", "192.250.200.250", "26.154.36.255", "82.200.127.52",
 	"103.192.63.244", "212.253.90.11", "109.197.13.33", "141.101.231.203",
