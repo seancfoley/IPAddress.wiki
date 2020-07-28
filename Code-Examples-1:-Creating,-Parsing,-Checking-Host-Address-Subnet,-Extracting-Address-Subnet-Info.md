@@ -118,6 +118,7 @@ Output:
     count of 1.2.3.4/16 is 1
 
 ### *To get just the prefix-block subnet*
+Use toPrefixBlock()
 ```java
 parseSubnet("1.2.0.0/16");
 parseSubnet("1.2.3.4/16");
