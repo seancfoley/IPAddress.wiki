@@ -23,7 +23,12 @@ This is a list of some of the many users of this library:
 * [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
   * Adscore Client Libraries
   * Apache Unomi
+  * Cerndb SW Zkpolicy
+  * EDAL MetaDataAPI
   * Embrace Android SDK
+  * IAB Spiders And Robots Client
   * JCasbin Authorization Library
   * Lisp2vpp2
   * ResCarta SDK
+  
+
