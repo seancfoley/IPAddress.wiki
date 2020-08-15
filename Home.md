@@ -4,6 +4,7 @@
 
 ## Users
 This is a list of some of the many users of this library:
+* [Comcast](https://corporate.comcast.com/)
 * [Dell EMC](https://www.dellemc.com/)
 * [Ericsson](https://www.ericsson.com)
 * [Evernote](https://yinxiang.com/)
