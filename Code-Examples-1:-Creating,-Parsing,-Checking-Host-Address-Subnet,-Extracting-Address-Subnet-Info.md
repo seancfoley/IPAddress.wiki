@@ -5,6 +5,7 @@
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
 * [Check if Multicast](#check-if-multicast)
+* [Control Parsing of IP Addresses with Fewer Segments than Standard](#control-parsing-of-ip-addresses-with-fewer-segments-than-standard)
 
 &#8203;
 ## Parse IP Address or Subnet String
@@ -371,4 +372,75 @@ Output:
     1.0.0.0/4 is multicast false
     fe::/64 is multicast false
 
+&#8203;
+## Control Parsing of IP Addresses with Fewer Segments than Standard
+
+If you type 23.23.43 into the address bar of some browsers, you will see it is interpreted as 23.23.0.43.  If you do the same with 2222, you will see it interpreted as the IPv4 address 0.0.8.174.  Those strings are IPv4 string formats originally introduced by the [inet_aton](https://linux.die.net/man/3/inet_aton) utility in BSD Unix.  Those formats have persisted with inet_aton in the various Unix and Linux flavours, while spreading elsewhere into browsers and other software.
+
+You can treat such addresses as invalid, using [validation parameters](https://seancfoley.github.io/IPAddress/ipaddress.html#address-or-host-name-validation-options). You can either do it on a case-by-case basis or make it the default behaviour.
+
+For IPAddressString:
+```java
+IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().allow_inet_aton(false).toParams();
+			
+// do not allow it this time
+IPAddressString addrStr = new IPAddressString("23.23.43", strParams);
+check(addrStr);
+			
+// otherwise allowed, since the default validation options are permissive
+addrStr = new IPAddressString("23.23.43");
+check(addrStr);
+			
+// or make it default behaviour using fixed params with your own class
+class MyStringClass extends IPAddressString {
+	MyStringClass(String name) {
+		super(name, strParams);
+	}
+}
+addrStr = new MyStringClass("23.23.43");
+check(addrStr);
+	
+static void check(HostIdentifierString addrStr) {
+	try {
+		System.out.println("address: " + addrStr.toAddress());
+	} catch (HostIdentifierException | IOException e) {
+		System.out.println(e.getMessage());
+	}
+}
+```
+Output:
+```
+23.23.43 IP Address error: options do not allow IPv4 address with less than four segments
+address: 23.23.0.43
+23.23.43 IP Address error: options do not allow IPv4 address with less than four segments
+```
+For HostName:
+```java
+HostNameParameters hostParams = new HostNameParameters.Builder().
+	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();
+				
+// do not allow it this time
+HostName hostName = new HostName("23.23.43", hostParams);
+check(hostName);
+				
+// otherwise allowed, since the default validation options are permissive
+hostName = new HostName("23.23.43");
+check(hostName);
+				
+// or make it default behaviour using fixed params with your own class
+class MyHostNameClass extends HostName {
+	MyHostNameClass(String name) {
+		super(name, hostParams);
+	}
+}
+hostName = new MyHostNameClass("23.23.43");
+check(hostName);
+```
+Output:
+```
+23.23.43 Host error: invalid host
+address: 23.23.0.43
+23.23.43 Host error: invalid host
+```
+You can also be more specific, using [allow_inet_aton_joined_segments](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_joined_segments-boolean-), [allow_inet_aton_hex](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_hex-boolean-), [allow_inet_aton_octal](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_octal-boolean-), or [allowSingleSegment](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressStringParameters.Builder.html#allowSingleSegment-boolean-)
 
