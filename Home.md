@@ -8,6 +8,7 @@ This is a list of some of the many users of this library:
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ericsson](https://www.ericsson.com)
+* [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
 * [F-Secure](https://f-secure.com/)
 * [Huawei](https://www.huawei.com/)
