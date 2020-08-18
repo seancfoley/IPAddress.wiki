@@ -375,13 +375,14 @@ Output:
 &#8203;
 ## Control Parsing of IP Addresses with Fewer Segments than Standard
 
-If you type 23.23.43 into the address bar of some browsers, you will see it is interpreted as 23.23.0.43.  If you do the same with 2222, you will see it interpreted as the IPv4 address 0.0.8.174.  Those strings are IPv4 string formats originally introduced by the [inet_aton](https://linux.die.net/man/3/inet_aton) utility in BSD Unix.  Those formats have persisted with inet_aton in the various Unix and Linux flavours, while spreading elsewhere into browsers and other software.
+If you type 23.23.43 into the address bar of some browsers, you will see it is interpreted as 23.23.0.43.  If you do the same with http://2222, you will see it interpreted as the IPv4 address 0.0.8.174.  Those strings are IPv4 string formats originally introduced by the [inet_aton](https://linux.die.net/man/3/inet_aton) utility in BSD Unix.  Those formats have persisted with inet_aton in the various Unix and Linux flavours, while spreading elsewhere into browsers and other software.
 
 You can treat such addresses as invalid, using [validation parameters](https://seancfoley.github.io/IPAddress/ipaddress.html#address-or-host-name-validation-options). You can either do it on a case-by-case basis or make it the default behaviour.
 
-For IPAddressString:
+IP address strings:
 ```java
-IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().allow_inet_aton(false).toParams();
+IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().
+	allow_inet_aton(false).toParams();
 			
 // do not allow it this time
 IPAddressString addrStr = new IPAddressString("23.23.43", strParams);
@@ -414,7 +415,7 @@ Output:
 address: 23.23.0.43
 23.23.43 IP Address error: options do not allow IPv4 address with less than four segments
 ```
-For HostName:
+Host names:
 ```java
 HostNameParameters hostParams = new HostNameParameters.Builder().
 	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();
