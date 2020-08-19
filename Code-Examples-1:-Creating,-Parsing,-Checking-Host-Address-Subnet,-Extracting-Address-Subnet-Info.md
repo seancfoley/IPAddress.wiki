@@ -419,7 +419,7 @@ address: 23.23.0.43
 Host names:
 ```java
 HostNameParameters hostParams = new HostNameParameters.Builder().
-	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();	
+	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();
 String str = "23.23.43";
 
 // do not allow it this time
