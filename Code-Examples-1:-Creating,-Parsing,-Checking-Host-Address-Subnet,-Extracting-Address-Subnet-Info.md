@@ -383,13 +383,14 @@ IP address strings:
 ```java
 IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().
 	allow_inet_aton(false).toParams();
-			
+String str = "23.23.43";
+	
 // do not allow it this time
-IPAddressString addrStr = new IPAddressString("23.23.43", strParams);
+IPAddressString addrStr = new IPAddressString(str, strParams);
 check(addrStr);
 			
 // otherwise allowed, since the default validation options are permissive
-addrStr = new IPAddressString("23.23.43");
+addrStr = new IPAddressString(str);
 check(addrStr);
 			
 // or make it default behaviour using fixed params with your own class
@@ -398,7 +399,7 @@ class MyStringClass extends IPAddressString {
 		super(name, strParams);
 	}
 }
-addrStr = new MyStringClass("23.23.43");
+addrStr = new MyStringClass(str);
 check(addrStr);
 	
 static void check(HostIdentifierString addrStr) {
@@ -418,14 +419,15 @@ address: 23.23.0.43
 Host names:
 ```java
 HostNameParameters hostParams = new HostNameParameters.Builder().
-	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();
-				
+	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();	
+String str = "23.23.43";
+
 // do not allow it this time
-HostName hostName = new HostName("23.23.43", hostParams);
+HostName hostName = new HostName(str, hostParams);
 check(hostName);
 				
-// otherwise allowed, since the default validation options are permissive
-hostName = new HostName("23.23.43");
+// otherwise allowed
+hostName = new HostName(str);
 check(hostName);
 				
 // or make it default behaviour using fixed params with your own class
@@ -434,7 +436,7 @@ class MyHostNameClass extends HostName {
 		super(name, hostParams);
 	}
 }
-hostName = new MyHostNameClass("23.23.43");
+hostName = new MyHostNameClass(str);
 check(hostName);
 ```
 Output:
@@ -443,5 +445,25 @@ Output:
 address: 23.23.0.43
 23.23.43 Host error: invalid host
 ```
-You can also be more specific, using [allow_inet_aton_joined_segments](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_joined_segments-boolean-), [allow_inet_aton_hex](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_hex-boolean-), [allow_inet_aton_octal](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_octal-boolean-), or [allowSingleSegment](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressStringParameters.Builder.html#allowSingleSegment-boolean-)
+You can also be more specific, using [allow_inet_aton_joined_segments](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_joined_segments-boolean-), [allow_inet_aton_hex](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_hex-boolean-), [allow_inet_aton_octal](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_octal-boolean-), or [allowSingleSegment](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressStringParameters.Builder.html#allowSingleSegment-boolean-).  
 
+The allowSingleSegment parameter also applies to IPv6, for which 32 hex characters or [20 base 85 chars](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) can be parsed an an IPv6 address.
+```java
+IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().
+	allowSingleSegment(false).toParams();
+String str = "aaaabbbbccccddddeeeeffffaaaabbbb";
+				
+// do not allow it this time
+IPAddressString addrStr = new IPAddressString(str, strParams);
+check(addrStr);
+			
+// otherwise allowed
+addrStr = new IPAddressString(str);
+check(addrStr);
+````
+
+Output:
+```
+aaaabbbbccccddddeeeeffffaaaabbbb IP Address error: validation options do not allow you to specify a non-segmented single value
+address: aaaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb
+```
