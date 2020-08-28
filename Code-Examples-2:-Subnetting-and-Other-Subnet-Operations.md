@@ -894,7 +894,7 @@ static void listByDecreasingSize(IPAddress subnet, int bitShift) {
 }
 ```
 Output:
-
+```
 192.168.0.0/29 size 8
 |-192.168.0.0/30 size 4
 |-192.168.0.4/30 size 4
@@ -910,7 +910,7 @@ Output:
     |-192.168.0.5/32 size 1
     |-192.168.0.6/32 size 1
     |-192.168.0.7/32 size 1
-
+```
 Iterate, ordered by block containment (depth-first traversal):
 ```java
 IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
@@ -951,26 +951,26 @@ static void recurseBlocks(IPAddress subnet, String indent, String secondIndent,
 }
 ```
 Output:
-
-    192.168.0.0/29 size 8
-    |-192.168.0.0/30 size 4
-    | |-192.168.0.0/31 size 2
-    | | |-192.168.0.0/32 size 1
-    | | |-192.168.0.1/32 size 1
-    | | 
-    | |-192.168.0.2/31 size 2
-    |   |-192.168.0.2/32 size 1
-    |   |-192.168.0.3/32 size 1
-    |   
-    |-192.168.0.4/30 size 4
-      |-192.168.0.4/31 size 2
-      | |-192.168.0.4/32 size 1
-      | |-192.168.0.5/32 size 1
-      | 
-      |-192.168.0.6/31 size 2
-        |-192.168.0.6/32 size 1
-        |-192.168.0.7/32 size 1
-
+```
+192.168.0.0/29 size 8
+|-192.168.0.0/30 size 4
+| |-192.168.0.0/31 size 2
+| | |-192.168.0.0/32 size 1
+| | |-192.168.0.1/32 size 1
+| | 
+| |-192.168.0.2/31 size 2
+|   |-192.168.0.2/32 size 1
+|   |-192.168.0.3/32 size 1
+|   
+|-192.168.0.4/30 size 4
+  |-192.168.0.4/31 size 2
+  | |-192.168.0.4/32 size 1
+  | |-192.168.0.5/32 size 1
+  | 
+  |-192.168.0.6/31 size 2
+    |-192.168.0.6/32 size 1
+    |-192.168.0.7/32 size 1
+```
 &#8203;
 ## Derive New Subnet from Existing CIDR Subnet
 The examples above iterate through prefixes, but if you want to derive a specific one:
