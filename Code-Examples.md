@@ -27,6 +27,7 @@ Subnetting and Other Subnet Operations
 * [Break a CIDR Prefix Block into Direct Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#derive-new-subnet-from-existing-cidr-subnet)
+* [Remove Address or Subnet from Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#remove-address-or-subnet-from-subnet)
 
 Converting to/from Other Formats
 
