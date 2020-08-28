@@ -895,21 +895,21 @@ static void listByDecreasingSize(IPAddress subnet, int bitShift) {
 ```
 Output:
 
-    192.168.0.0/29 size 8
-    |-192.168.0.0/30 size 4
-    |-192.168.0.4/30 size 4
-      |-192.168.0.0/31 size 2
-      |-192.168.0.2/31 size 2
-      |-192.168.0.4/31 size 2
-      |-192.168.0.6/31 size 2
-        |-192.168.0.0/32 size 1
-        |-192.168.0.1/32 size 1
-        |-192.168.0.2/32 size 1
-        |-192.168.0.3/32 size 1
-        |-192.168.0.4/32 size 1
-        |-192.168.0.5/32 size 1
-        |-192.168.0.6/32 size 1
-        |-192.168.0.7/32 size 1
+192.168.0.0/29 size 8
+|-192.168.0.0/30 size 4
+|-192.168.0.4/30 size 4
+  |-192.168.0.0/31 size 2
+  |-192.168.0.2/31 size 2
+  |-192.168.0.4/31 size 2
+  |-192.168.0.6/31 size 2
+    |-192.168.0.0/32 size 1
+    |-192.168.0.1/32 size 1
+    |-192.168.0.2/32 size 1
+    |-192.168.0.3/32 size 1
+    |-192.168.0.4/32 size 1
+    |-192.168.0.5/32 size 1
+    |-192.168.0.6/32 size 1
+    |-192.168.0.7/32 size 1
 
 Iterate, ordered by block containment (depth-first traversal):
 ```java
@@ -991,7 +991,7 @@ static void adjustSubnet(String original, int bitShift, String additionalPrefStr
 
 	System.out.println("prefix length increased by " + bitShift + ": " +
 		newSubnet + " with count " + newSubnet.getCount());
-	System.out.println("inserted additional prefix " + specifiedSubnet +
+	System.out.println("after inserting additional prefix: " + specifiedSubnet +
 		" with count " + specifiedSubnet.getCount());
 
 	IPAddress originalSubnet = specifiedSubnet.adjustPrefixLength(-bitShift);
@@ -1001,17 +1001,17 @@ static void adjustSubnet(String original, int bitShift, String additionalPrefStr
 }
 ```
 Output:
+```
+original block: 192.168.0.0/28 with count 16
+prefix length increased by 2: 192.168.0.0/30 with count 4
+after inserting additional prefix: 192.168.0.12/30 with count 4
+back to original 192.168.0.0/28 with count 16
 
-    original block: 192.168.0.0/28 with count 16
-    prefix length increased by 2: 192.168.0.0/30 with count 4
-    inserted additional prefix 192.168.0.12/30 with count 4
-    back to original 192.168.0.0/28 with count 16
-
-    original block: 2001:db8:85a3::/64 with count 18446744073709551616
-    prefix length increased by 3: 2001:db8:85a3::/67 with count 2305843009213693952
-    inserted additional prefix 2001:db8:85a3:0:e000::/67 with count 2305843009213693952
-    back to original 2001:db8:85a3::/64 with count 18446744073709551616
-
+original block: 2001:db8:85a3::/64 with count 18446744073709551616
+prefix length increased by 3: 2001:db8:85a3::/67 with count 2305843009213693952
+after inserting additional prefix: 2001:db8:85a3:0:e000::/67 with count 2305843009213693952
+back to original 2001:db8:85a3::/64 with count 18446744073709551616
+```
 &#8203;
 ## Remove Address or Subnet from Subnet
 ```java
