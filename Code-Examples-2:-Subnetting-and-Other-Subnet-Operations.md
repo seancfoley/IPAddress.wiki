@@ -1022,7 +1022,7 @@ static void exclude(String addrStr, String sub) {
 	for(IPAddress addr : result) {
 		blockList.addAll(Arrays.asList(addr.spanWithPrefixBlocks()));
 	}
-	System.out.println("converted back to prefix blocks: " + blockList + "\n");
+	System.out.println("converted to prefix blocks: " + blockList + "\n");
 }
 ```
 Output:
