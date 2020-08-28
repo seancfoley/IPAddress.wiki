@@ -14,6 +14,8 @@
 * [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
+* [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
+
 
 &#8203;
 ## Check if Subnet contains Address or Subnet
@@ -1003,3 +1005,31 @@ Output:
     prefix length increased by 3: 2001:db8:85a3::/67 with count 2305843009213693952
     inserted additional prefix 2001:db8:85a3:0:e000::/67 with count 2305843009213693952
     back to original 2001:db8:85a3::/64 with count 18446744073709551616
+
+&#8203;
+## Remove Address or Subnet from Subnet
+```java
+String subnet = "192.0.10.0/28";
+exclude(subnet, "192.0.10.1");
+exclude(subnet, "192.0.10.2/31");
+
+static void exclude(String addrStr, String sub) {
+	IPAddress one = new IPAddressString(addrStr).getAddress();
+	IPAddress two = new IPAddressString(sub).getAddress();
+	IPAddress result[] = one.subtract(two);
+	System.out.println("Removing " + two + " from " + one + " results in: " + Arrays.asList(result));
+	ArrayList<IPAddress> blockList = new ArrayList<>();
+	for(IPAddress addr : result) {
+		blockList.addAll(Arrays.asList(addr.spanWithPrefixBlocks()));
+	}
+	System.out.println("converted back to prefix blocks: " + blockList + "\n");
+}
+```
+Output:
+```
+Removing 192.0.10.1 from 192.0.10.0/28 results in: [192.0.10.0, 192.0.10.2-14/31]
+converted to prefix blocks: [192.0.10.0/32, 192.0.10.2/31, 192.0.10.4/30, 192.0.10.8/29]
+
+Removing 192.0.10.2/31 from 192.0.10.0/28 results in: [192.0.10.0/31, 192.0.10.4-12/30]
+converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
+```
