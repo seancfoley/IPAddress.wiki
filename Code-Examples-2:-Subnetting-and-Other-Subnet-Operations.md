@@ -975,24 +975,30 @@ Output:
 ## Derive New Subnet from Existing CIDR Subnet
 The examples above iterate through prefixes, but if you want to derive a specific one:
 ```java
+adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
+adjustSubnet("2001:0db8:85a3::/64", 3, "0:0:0:0:e000::");
+
 static void adjustSubnet(String original, int bitShift, String additionalPrefStr) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
+
+	System.out.println("original block: " + subnet + " with count " +
+		subnet.getCount());
+	
 	IPAddress additionalPrefix = new IPAddressString(additionalPrefStr).
 		getAddress();
 	IPAddress newSubnet = subnet.adjustPrefixLength(bitShift);
 	IPAddress specifiedSubnet = newSubnet.bitwiseOr(additionalPrefix, true);
-	System.out.println("original block: " + subnet + " with count " +
-		subnet.getCount());
+
 	System.out.println("prefix length increased by " + bitShift + ": " +
 		newSubnet + " with count " + newSubnet.getCount());
 	System.out.println("inserted additional prefix " + specifiedSubnet +
 		" with count " + specifiedSubnet.getCount());
+
 	IPAddress originalSubnet = specifiedSubnet.adjustPrefixLength(-bitShift);
+
 	System.out.println("back to original " + originalSubnet + " with count " +
 		originalSubnet.getCount() + "\n");
 }
-adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
-adjustSubnet("2001:0db8:85a3::/64", 3, "0:0:0:0:e000::");
 ```
 Output:
 
@@ -1017,7 +1023,8 @@ static void exclude(String addrStr, String sub) {
 	IPAddress one = new IPAddressString(addrStr).getAddress();
 	IPAddress two = new IPAddressString(sub).getAddress();
 	IPAddress result[] = one.subtract(two);
-	System.out.println("Removing " + two + " from " + one + " results in: " + Arrays.asList(result));
+	System.out.println("Removing " + two + " from " + one + " results in: " + 
+		Arrays.asList(result));
 	ArrayList<IPAddress> blockList = new ArrayList<>();
 	for(IPAddress addr : result) {
 		blockList.addAll(Arrays.asList(addr.spanWithPrefixBlocks()));
