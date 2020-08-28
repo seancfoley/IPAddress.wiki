@@ -831,9 +831,8 @@ static void adjustBlock(String original, int bitShift) {
 		bitShift, false);
 	TreeSet<IPAddress> subnetSet = new TreeSet<IPAddress>();
 	Iterator<? extends IPAddress> iterator = newSubnets.prefixBlockIterator();
-	while (iterator.hasNext()) {
-		subnetSet.add(iterator.next());
-	}
+	iterator.forEachRemaining(subnetSet::add);
+
 	System.out.println("original block: " + subnet);
 	System.out.println("prefix length increased by " + bitShift + ": " + 
 		newSubnets);
