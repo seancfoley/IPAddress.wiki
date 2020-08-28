@@ -386,7 +386,7 @@ The common prefixes, in order from largest block size to smallest:
 
 &#8203;
 ## Longest Prefix Match
-We find the subnet with the longest matching prefix, which is the the smallest subnet containing an address (note that a new longest prefix match operation is coming in the next release which avoids the use of a linked list).  First we construct a trie from the list of subnets:
+We find the subnet with the longest matching prefix, which is the the smallest subnet containing an address.  First we construct a trie from the list of subnets to be matched against:
 ```java
 static void add(IPv4AddressTrie trie, String addrStr) {
 	trie.add(new IPAddressString(addrStr).getAddress().toIPv4());
@@ -423,7 +423,8 @@ Here is the trie:
   │ └─● 10.0.2.15 (1)
   └─● 127.0.0.1 (1)
 ```
-We can use the elementsContaining method to get a list of all containing subnets (matching prefixes), and then we grab the last one in the list for the longest prefix match.
+We can use the longestPrefixMatch method to get the desired matching element.
+We can also use the elementsContaining method to get a list of all containing subnets (matching prefixes).
 ```java
 longPrefMatch(trie, "8.9.8.10");
 longPrefMatch(trie, "8.9.8.11");
@@ -433,29 +434,13 @@ longPrefMatch(trie, "8.9.8.14");
 
 static void longPrefMatch(IPv4AddressTrie trie, String addrStr) {
 	IPv4Address addr = new IPAddressString(addrStr).getAddress().toIPv4();
-	IPv4TrieNode node = trie.elementsContaining(addr);
-	IPv4Address result = lastInList(node);
+	IPv4Address result = trie.longestPrefixMatch(addr);
 	System.out.println("Longest prefix match for " + addr + " is " + result);
-	IPv4AddressTrie listTrie = new IPv4AddressTrie();
-	listTrie.addTrie(node);
+		
+	IPv4TrieNode node = trie.elementsContaining(addr);
+	IPv4AddressTrie listTrie = node.asNewTrie();
 	System.out.print("All matching prefixes: " + listTrie + "\n");
 }
-	
-static IPv4Address lastInList(TrieNode<IPv4Address> node) {
-	if (node == null) {
-		return null;
-	}
-	TrieNode<IPv4Address> next;
-	do {
-		if((next = node.getLowerSubNode()) != null) {
-			node = next;
-		} else if((next = node.getUpperSubNode()) != null) {
-			node = next;
-		}
-	} while(next != null);
-	return node.getKey();
-}
-
 ```
 Output:
 ```
