@@ -84,8 +84,10 @@ Output:
 ```
 10.10.20.1/30 contains 10.10.20.3 false
 10.10.20.1/30 block 10.10.20.0/30 contains 10.10.20.3 true
+10.10.20.1/30 prefix contains 10.10.20.3 true
 1::f/64 contains 1::1 false
 1::f/64 block 1::/64 contains 1::1 true
+1::f/64 prefix contains 1::1 true
 ```
 
 &#8203;
