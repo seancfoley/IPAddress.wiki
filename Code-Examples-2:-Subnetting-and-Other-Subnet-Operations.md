@@ -53,7 +53,7 @@ Output:
 
 In the above example, the [network strings are parsed as networks because they have zero hosts](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-ip-address-string-as-subnet-or-ip-address), allowing you to use IPAddressString.  
 
-In some cases you may have an address with non-zero host and you wish to check the associated network (the prefix block subnet of all addresses sharing the same prefix) for containment of another address.  You can get the address for the prefix block and check that for containment.  Get the IPAddress and use [toPrefixBlock() to convert to the prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet).  Or you can compare the prefixes themselves using prefixContains or prefixEquals of IPAddressString.
+In some cases you may have an address with non-zero host and you wish to check the associated network (the block of addresses sharing the same prefix) for containment of another address.  You can get the address for the prefix block and check that for containment.  Get the IPAddress and use [toPrefixBlock() to convert to the prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet).  Or you can compare the prefixes themselves using prefixContains or prefixEquals of IPAddressString.
 ```java
 String prefixedAddrStr = "10.10.20.1/30", addrStr = "10.10.20.3";
 contains(prefixedAddrStr, addrStr);
