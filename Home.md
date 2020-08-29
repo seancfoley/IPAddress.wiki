@@ -1,6 +1,6 @@
-[Code examples](Code-Examples)
+* [Code examples](Code-Examples)
 
-[Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
+* [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
 This is a list of some of the many users of this library:
