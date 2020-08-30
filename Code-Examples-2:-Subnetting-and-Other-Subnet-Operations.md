@@ -863,10 +863,12 @@ static void listByDecreasingSize(IPAddress subnet, int bitShift) {
 	while(subnetPrefixLength + bitShift <= subnet.getBitCount()) {
 		// adjust original subnet prefix length
 		subnetPrefixLength += bitShift;
-		IPAddress blocks = subnet.setPrefixLength(subnetPrefixLength, false);
+		IPAddress blocks = subnet.setPrefixLength(
+			subnetPrefixLength, false);
 			
 		// iterate through all prefixes
-		Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+		Iterator<? extends IPAddress> blocksIterator =
+			blocks.prefixBlockIterator();
 		while(true) {
 			IPAddress next = blocksIterator.next();
 			String node = next + " size " + next.getCount();
@@ -928,7 +930,8 @@ static void recurseBlocks(IPAddress subnet, String indent, String secondIndent,
 	IPAddress blocks = subnet.setPrefixLength(prefLength, false);
 		
 	// iterate through those blocks
-	Iterator<? extends IPAddress> blocksIterator = blocks.prefixBlockIterator();
+	Iterator<? extends IPAddress> blocksIterator =
+		blocks.prefixBlockIterator();
 	while(true) {
 		IPAddress next = blocksIterator.next();
 		if(blocksIterator.hasNext()) {
