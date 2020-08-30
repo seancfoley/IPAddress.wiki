@@ -610,18 +610,18 @@ static void show(String subnetStr) throws AddressStringException {
 }
 	
 static void iterateAll(IPAddress subnet, int edgeCount) {
+	PrintStream out = System.out;
 	BigInteger count = subnet.getCount();
 	BigInteger bigEdge = BigInteger.valueOf(edgeCount), currCount = count;
 	int i = 0;
 	for(IPAddress addr: subnet.getIterable()) {
 		currCount = currCount.subtract(BigInteger.ONE);
 		if(i < edgeCount) { // initial values
-			System.out.println(++i + ": " + addr);
+			out.println(++i + ": " + addr);
 		} else if(currCount.compareTo(bigEdge) < 0) { // end values
-			System.out.println(count.subtract(currCount) + ": " +
-				addr);
+			out.println(count.subtract(currCount) + ": " + addr);
 		} else if(i == edgeCount) {
-			System.out.println("skipping...");
+			out.println("skipping...");
 			i++;
 		}
 	}
@@ -649,18 +649,19 @@ static void show(String subnetStr) throws AddressStringException {
 }
 	
 static void iterateEdges(IPAddress subnet, int edgeCount) {
+	PrintStream out = System.out;
 	if(subnet.getCount().
 			compareTo(BigInteger.valueOf(2 * (edgeCount + 1))) < 0) {
 		// the subnet is small, just print it
 		int i = 0;
 		for(IPAddress addr: subnet.getIterable()) {
-			System.out.println(++i + ": " + addr);
+			out.println(++i + ": " + addr);
 		}
 	} else {
 		// print low boundary addresses
 		IPAddress lower = subnet.getLower();
 		for(int increment = 0; increment < edgeCount; increment++) {
-			System.out.println((increment + 1) + ": " +
+			out.println((increment + 1) + ": " + 
 				lower.increment(increment));
 		}
 		System.out.println("skipping...");
@@ -668,9 +669,8 @@ static void iterateEdges(IPAddress subnet, int edgeCount) {
 		IPAddress upper = subnet.getUpper();
 		BigInteger count = subnet.getCount();
 		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
-	    		System.out.println(
-				count.add(BigInteger.valueOf(decrement))
-	    				+ ": " + upper.increment(decrement));
+	    		out.println(count.add(BigInteger.valueOf(decrement)) +
+	    			": " + upper.increment(decrement));
 	    	}
 	}
 }
