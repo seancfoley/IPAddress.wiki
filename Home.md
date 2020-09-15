@@ -28,15 +28,15 @@ This is a list of some of the many users of this library:
 * [VMware](https://www.vmware.com/)
 * [Yandex](https://yandex.com/company/)
 * [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
-  * Adapter Cashreg Spring Boot Starter
-  * Adscore Client Libraries
-  * Apache Unomi
-  * Cerndb SW Zkpolicy
-  * EDAL MetaDataAPI
-  * Embrace Android SDK
-  * IAB Spiders And Robots Client
-  * JCasbin Authorization Library
-  * Lisp2vpp2
-  * ResCarta SDK
+  * [Adscore](https://www.adscore.com/) Client Libraries
+  * [Apache Unomi](http://unomi.apache.org/)
+  * [Casbin](https://casbin.org/) JCasbin Authorization Library
+  * [Cern](https://home.cern/) Cerndb SW Zkpolicy
+  * [Embrace](https://embrace.io/) Android SDK
+  * [FD.io](https://fd.io/) Lisp2vpp2
+  * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
+  * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
+  * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
+  * [ResCarta](https://rescarta.org/) SDK
   
 
