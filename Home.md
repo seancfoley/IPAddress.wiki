@@ -4,6 +4,7 @@
 
 ## Users
 This is a list of some of the many users of this library:
+* [Broadcom](https://www.broadcom.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
@@ -27,6 +28,7 @@ This is a list of some of the many users of this library:
 * [VMware](https://www.vmware.com/)
 * [Yandex](https://yandex.com/company/)
 * [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
+  * Adapter Cashreg Spring Boot Starter
   * Adscore Client Libraries
   * Apache Unomi
   * Cerndb SW Zkpolicy
