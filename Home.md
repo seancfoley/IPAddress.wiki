@@ -36,7 +36,6 @@ This is a list of some of the many users of this library:
   * [FD.io](https://fd.io/) Lisp2vpp2
   * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
   * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
-  * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
   * [ResCarta](https://rescarta.org/) SDK
-  
+  * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 
