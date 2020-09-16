@@ -14,7 +14,7 @@ This is a list of some of the many users of this library:
 * [F-Secure](https://f-secure.com/)
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/)
-* [HM Courts & Tribunals Service](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
+* [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
 * [IBM](https://www.ibm.com/)
 * [Imperva](https://www.imperva.com/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
