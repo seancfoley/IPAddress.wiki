@@ -19,6 +19,7 @@ This is a list of some of the many users of this library:
 * [Imperva](https://www.imperva.com/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [Oracle](https://www.oracle.com/)
+* [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://www.qianxin.com/en)
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
