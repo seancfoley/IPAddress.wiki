@@ -17,6 +17,7 @@ This is a list of some of the many users of this library:
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
 * [IBM](https://www.ibm.com/)
 * [Imperva](https://www.imperva.com/)
+* [Insentry](https://insentry.io/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [Oracle](https://www.oracle.com/)
 * [Proofpoint](https://www.proofpoint.com/)
