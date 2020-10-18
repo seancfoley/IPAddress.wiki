@@ -377,7 +377,7 @@ Output:
 
 If you type 23.23.43 into the address bar of some browsers, you will see it is interpreted as 23.23.0.43.  If you do the same with http://2222, you will see it interpreted as the IPv4 address 0.0.8.174.  Those strings are IPv4 string formats originally introduced by the [inet_aton](https://linux.die.net/man/3/inet_aton) utility in BSD Unix.  Those formats have persisted with inet_aton in the various Unix and Linux flavours, while spreading elsewhere into browsers and other software.
 
-You can treat such addresses as invalid, using [validation parameters](https://seancfoley.github.io/IPAddress/ipaddress.html#address-or-host-name-validation-options). You can either do it on a case-by-case basis or make it the default behaviour.
+If you wish, you can treat such addresses as invalid, using [validation parameters](https://seancfoley.github.io/IPAddress/ipaddress.html#address-or-host-name-validation-options). You can either do it on a case-by-case basis or make it the default behaviour.
 
 IP address strings:
 ```java
