@@ -28,6 +28,7 @@ This is a list of some of the many users of this library:
 * [Screenovate](https://www.screenovate.com/)
 * [Teradata](https://www.teradata.com/)
 * [VMware](https://www.vmware.com/)
+* [Wiley](https://www.wiley.com/)
 * [Yandex](https://yandex.com/company/)
 * [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
   * [Adscore](https://www.adscore.com/) Client Libraries
