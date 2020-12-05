@@ -4,6 +4,7 @@
 
 ## Users
 This is a list of some of the many users of this library:
+* [Aternity](https://www.aternity.com/)
 * [Broadcom](https://www.broadcom.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [Dell EMC](https://www.dellemc.com/)
@@ -18,10 +19,12 @@ This is a list of some of the many users of this library:
 * [IBM](https://www.ibm.com/)
 * [Imperva](https://www.imperva.com/)
 * [Insentry](https://insentry.io/)
+* [LG](https://www.lg.com/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [Oracle](https://www.oracle.com/)
 * [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://www.qianxin.com/en)
+* [ReDBox](https://www.redboxresearchdata.com.au/)
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
 * [Simplexi](https://www.simplexi.co/)
