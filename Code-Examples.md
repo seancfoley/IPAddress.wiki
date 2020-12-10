@@ -11,13 +11,13 @@ Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 
 Subnet Containment and Matching Checks
 
-* [Check if Subnet Contains Address or Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#check-if-subnet-contains-address-or-subnet)
-* [Check if Address or Subnet Falls within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#check-if-address-or-subnet-falls-within-arbitrary-address-range)
-* [Select CIDR Prefix Block Subnets Containing an Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-cidr-prefix-block-subnets-containing-an-address)
-* [Select Addresses Contained by a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-addresses-contained-by-a-cidr-prefix-block-subnet)
-* [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#get-prefix-blocks-common-to-list-of-addresses)
-* [Longest Prefix Match](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#longest-prefix-match)
-* [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-addresses-and-subnets-within-arbitrary-address-range)
+* [Check if Subnet Contains Address or Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#check-if-subnet-contains-address-or-subnet)
+* [Check if Address or Subnet Falls within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#check-if-address-or-subnet-falls-within-arbitrary-address-range)
+* [Select CIDR Prefix Block Subnets Containing an Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#select-cidr-prefix-block-subnets-containing-an-address)
+* [Select Addresses Contained by a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#select-addresses-contained-by-a-cidr-prefix-block-subnet)
+* [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#get-prefix-blocks-common-to-list-of-addresses)
+* [Longest Prefix Match](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#longest-prefix-match)
+* [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#select-addresses-and-subnets-within-arbitrary-address-range)
 
 Subnetting and Other Subnet Operations
 
