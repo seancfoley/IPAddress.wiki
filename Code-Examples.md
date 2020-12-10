@@ -21,16 +21,16 @@ Subnet Containment and Matching Checks
 
 Subnetting and Other Subnet Operations
 
-* [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
-* [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
-* [Sequential or Parallel Operations on Subnets using Streams](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#sequential-or-parallel-operations-on-subnets-using-streams)
-* [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
-* [From Start and End Address, Get a Single CIDR Block Covering Both](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-single-cidr-block-covering-both)
-* [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
-* [Break a CIDR Prefix Block into Direct Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#break-a-cidr-prefix-block-into-direct-component-blocks)
-* [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iteratively-break-a-cidr-prefix-block-into-component-blocks)
-* [Derive New Subnet from Existing CIDR Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#derive-new-subnet-from-existing-cidr-subnet)
-* [Remove Address or Subnet from Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#remove-address-or-subnet-from-subnet)
+* [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
+* [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
+* [Sequential or Parallel Operations on Subnets using Streams](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#sequential-or-parallel-operations-on-subnets-using-streams)
+* [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
+* [From Start and End Address, Get a Single CIDR Block Covering Both](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#from-start-and-end-address-get-a-single-cidr-block-covering-both)
+* [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
+* [Break a CIDR Prefix Block into Direct Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#break-a-cidr-prefix-block-into-direct-component-blocks)
+* [Iteratively Break a CIDR Prefix Block into Component Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+* [Derive New Subnet from Existing CIDR Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#derive-new-subnet-from-existing-cidr-subnet)
+* [Remove Address or Subnet from Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#remove-address-or-subnet-from-subnet)
 
 Converting to/from Other Formats
 
