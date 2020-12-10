@@ -9,7 +9,7 @@ Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 * [Check if Multicast](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#check-if-multicast)
 * [Control Parsing of IP Addresses with Fewer Segments than Standard](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#control-parsing-of-ip-addresses-with-fewer-segments-than-standard)
 
-Subnetting and Other Subnet Operations
+Subnet Containment and Matching Checks
 
 * [Check if Subnet Contains Address or Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#check-if-subnet-contains-address-or-subnet)
 * [Check if Address or Subnet Falls within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#check-if-address-or-subnet-falls-within-arbitrary-address-range)
@@ -18,6 +18,9 @@ Subnetting and Other Subnet Operations
 * [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#get-prefix-blocks-common-to-list-of-addresses)
 * [Longest Prefix Match](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#select-addresses-and-subnets-within-arbitrary-address-range)
+
+Subnetting and Other Subnet Operations
+
 * [Iterate through Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnetting-and-Other-Subnet-Operations#sequential-or-parallel-operations-on-subnets-using-streams)
