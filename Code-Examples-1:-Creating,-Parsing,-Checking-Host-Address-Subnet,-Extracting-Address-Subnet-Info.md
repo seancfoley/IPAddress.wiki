@@ -447,7 +447,7 @@ address: 23.23.0.43
 ```
 You can also be more specific, using [allow_inet_aton_joined_segments](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_joined_segments-boolean-), [allow_inet_aton_hex](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_hex-boolean-), [allow_inet_aton_octal](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/ipv4/IPv4AddressStringParameters.Builder.html#allow_inet_aton_octal-boolean-), or [allowSingleSegment](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddressStringParameters.Builder.html#allowSingleSegment-boolean-).  
 
-The allowSingleSegment parameter also applies to IPv6, for which 32 hex characters or [20 base 85 chars](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) can be parsed an an IPv6 address.
+The allowSingleSegment parameter also applies to IPv6, for which 32 hex characters or [20 base 85 chars](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding) can be parsed an an IPv6 address.
 ```java
 IPAddressStringParameters strParams = new IPAddressStringParameters.Builder().
 	allowSingleSegment(false).toParams();
