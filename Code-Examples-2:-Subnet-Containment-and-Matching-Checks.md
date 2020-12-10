@@ -414,7 +414,7 @@ Here is the trie:
   └─● 127.0.0.1 (1)
 ```
 We can use the longestPrefixMatch method to get the desired matching element.
-We can also use the elementsContaining method to get a list of all containing subnets (matching prefixes).
+We can also use the elementsContaining method to get a list of all containing subnets (all matching prefixes, not just the longest).
 ```java
 longPrefMatch(trie, "8.9.8.10");
 longPrefMatch(trie, "8.9.8.11");
