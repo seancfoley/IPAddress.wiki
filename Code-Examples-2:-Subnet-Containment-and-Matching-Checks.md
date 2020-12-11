@@ -52,7 +52,7 @@ Output:
   
 ### *Containment within the enclosing CIDR prefix block*
 
-Suppose you had the address 10.10.20.1/30 instead.  This is not parsed as a subnet, because the host, the last two bits, are not zero.  So this is parsed as the individual address 10.10.20.1.  
+Suppose you had the address 10.10.20.1/30 instead.  This is not parsed as a subnet, because the host, the last two bits, are not zero.  This is parsed as the individual address 10.10.20.1.  
 
 If you wish to check the associated prefix block (the block of addresses sharing the same prefix) for containment of another subnet or address, you must get the associated prefix block, and then check that block for containment.  Use [`toPrefixBlock()` to convert any address or subnet to the associated prefix block subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet) first.  
 ```java
