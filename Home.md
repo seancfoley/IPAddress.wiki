@@ -24,7 +24,7 @@ This is a list of some of the many users of this library:
 * [MongoDB](https://www.mongodb.com/)
 * [Oracle](https://www.oracle.com/)
 * [Proofpoint](https://www.proofpoint.com/)
-* [Qi An Xin](https://www.qianxin.com/en)
+* [Qi An Xin](https://en.qianxin.com/)
 * [ReDBox](https://www.redboxresearchdata.com.au/)
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
