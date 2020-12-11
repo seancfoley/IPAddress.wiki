@@ -18,7 +18,7 @@ But there are other options and other considerations.
 
 ### *Containment within a CIDR prefix block*
 
-The most typical scenario is checking for containment a CIDR prefix block like 10.10.20.0/30.  The address 10.10.20.0/30 is parsed as a CIDR prefix block subnet because [the host, the last two bits, are zero](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-ip-address-string-as-subnet-or-ip-address).  Because such addresses are parsed directly to CIDR block subnets, `IPAddressString` can be used to immediately check for containment, which is a bit quicker and avoids `IPAddress` instance creation.
+The most typical scenario is checking for containment within a CIDR prefix block like 10.10.20.0/30.  The address 10.10.20.0/30 is parsed as a CIDR prefix block subnet because [the host, the last two bits, are zero](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-ip-address-string-as-subnet-or-ip-address).  Because such addresses are parsed directly to CIDR block subnets, `IPAddressString` can be used to immediately check for containment, which is a bit quicker and avoids `IPAddress` instance creation.
 ```java
 contains("10.10.20.0/30", "10.10.20.3");
 contains("10.10.20.0/30", "10.10.20.5");
