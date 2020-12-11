@@ -11,7 +11,8 @@
 ## Check if Subnet contains Address or Subnet
 Containment and equality checks work the same regardless of whether something is a subnet or address.  Generally, you can use `IPAddress.contains` for any and all containment checks:  
 ```java
-boolean contains = new IPAddressString("1::3-4:5-6").getAddress().contains(new IPAddressString("1::4:5").getAddress()); //true
+boolean contains = new IPAddressString("1::3-4:5-6").getAddress().contains(
+    new IPAddressString("1::4:5").getAddress()); //true
 ```
 But there are other options and other considerations.
 
