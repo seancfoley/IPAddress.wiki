@@ -92,13 +92,14 @@ static void parseAddressHost(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress();
 	if(addr.isSinglePrefixBlock()) {
 		addr = addr.toZeroHost();
+		System.out.print("zero host ");
 	}
 	System.out.println("count of "+  addr + " is " + addr.getCount());
 }
 ```
 Output:
 
-    count of 1.2.0.0/16 is 1
+    zero host count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
 **Or parse separately from the prefix length:**
@@ -126,15 +127,15 @@ parseSubnet("1.2.3.4/16");
 
 static void parseSubnet(String str) {
 	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
-	System.out.println("count of " +  addr + " is " + addr.getCount());
+	System.out.println("count of block for " +  addr + " is " + addr.getCount());
 }
 ```
 Output:
 
-    count of 1.2.0.0/16 is 65536
-    count of 1.2.3.4/16 is 65536
+    count of block for 1.2.0.0/16 is 65536
+    count of block for 1.2.3.4/16 is 65536
 
-The code above works the same way with IPv6 prefixed address strings.
+The code above works the same way with IPv6-prefixed address strings.
 
 
 &#8203;
