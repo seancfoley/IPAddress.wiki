@@ -368,9 +368,7 @@ while(nodeIterator.hasNext()) {
 	IPv4Address nextAddr = next.getKey();
 	if(nextAddr.isPrefixed()) {
 		System.out.println(nextAddr);
-	} else {
-		break;
-	}
+	} else break;
 }
 ```
 Output:
