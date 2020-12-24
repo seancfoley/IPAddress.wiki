@@ -110,7 +110,7 @@ parseHostAddress("1.2.3.4/16");
 static void parseHostAddress(String addressStr) {
 	IPAddressString addrStr = new IPAddressString(addressStr);
 	IPAddress addr = addrStr.getHostAddress(); // ignores prefix length
-	addr = addr.setPrefixLength(addrStr.getNetworkPrefixLength(), false, false);
+	addr = addr.setPrefixLength(addrStr.getNetworkPrefixLength(), false, false); // reinsert prefix length
 	System.out.println("count of "+  addr + " is " + addr.getCount());
 }
 ```
