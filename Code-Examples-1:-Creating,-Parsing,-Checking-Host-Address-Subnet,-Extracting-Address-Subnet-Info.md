@@ -67,6 +67,12 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.3.4/16 is 1
 
+This convention follows the same convention in common usage by network engineers.  An address with a zero host is known as a network address.
+
+With this convention, the network address 1.2.0.0/16 is the entire network of addresses with the same 16-bit prefix 1.2, while 1.2.3.4/16 is the host 1.2.3.4 in that same network.
+
+The same convention applies to IPv6.
+
 ### *To get just the single address*
 **Use getLower()**
 ```java
