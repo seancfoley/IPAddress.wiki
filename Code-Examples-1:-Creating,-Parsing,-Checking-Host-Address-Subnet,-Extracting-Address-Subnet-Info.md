@@ -69,7 +69,7 @@ Output:
 
 This convention follows the same convention in common usage by network engineers.  An address with a zero host is known as a network address.
 
-With this convention, the network address 1.2.0.0/16 is the entire network of addresses with the same 16-bit prefix 1.2, while 1.2.3.4/16 is the host 1.2.3.4 in that same network, sometimes referred to as the interface address.
+With this convention, the address 1.2.0.0/16 is the entire network of addresses with the same 16-bit prefix 1.2, sometimes called the _network address_, while 1.2.3.4/16 is the host 1.2.3.4 in that same network, sometimes called the _interface address_.
 
 The same convention applies to IPv6.
 
