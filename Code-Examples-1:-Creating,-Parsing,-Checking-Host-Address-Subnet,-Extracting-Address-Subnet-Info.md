@@ -52,7 +52,9 @@ val ipAddr: IPAddress? = ipv6v4AddressStr.address
 
 &#8203;
 ## Parse Prefixed IP Address String as Subnet or IP Address
-By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  The bits beyond the prefix (as determined by the prefix length) form the host.  For example:
+In the IPAddress library, an IPAddress instance can be either an address or a subnet, which differs from most other libraries, which typically use separate types.  Using a single type simplifies code.  
+
+By default, CIDR IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while CIDR IP addresses with non-zero hosts are treated as single addresses.  The bits beyond the prefix (as determined by the prefix length) form the host.  For example:
 ```java
 parse("1.2.0.0/16"); // this is a subnet of 65536 addresses, the 0.0 host makes it a network
 parse("1.2.3.4/16"); // this is a single address, since the host is 3.4
