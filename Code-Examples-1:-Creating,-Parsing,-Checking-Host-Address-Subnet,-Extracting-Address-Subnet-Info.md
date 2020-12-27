@@ -54,7 +54,7 @@ val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ## Parse Prefixed IP Address String as Subnet or IP Address
 By default, IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while addresses with non-zero hosts are treated as single addresses.  The bits beyond the prefix (as determined by the prefix length) form the host.  For example:
 ```java
-parse("1.2.0.0/16"); // this is a subnet of 65536 addresses, the 0.0 host makes it a network address
+parse("1.2.0.0/16"); // this is a subnet of 65536 addresses, the 0.0 host makes it a network
 parse("1.2.3.4/16"); // this is a single address, since the host is 3.4
 
 static void parse(String addressStr) {
@@ -69,9 +69,11 @@ Output:
 
 This convention follows the same convention in common usage by network engineers.  An address with a zero host is known as a network address.
 
-With this convention, the network address 1.2.0.0/16 is the entire network of addresses with the same 16-bit prefix 1.2, while 1.2.3.4/16 is the host 1.2.3.4 in that same network.
+With this convention, the network address 1.2.0.0/16 is the entire network of addresses with the same 16-bit prefix 1.2, while 1.2.3.4/16 is the host 1.2.3.4 in that same network, sometimes referred to as the interface address.
 
 The same convention applies to IPv6.
+
+If you wish to see the network and host bits, use [`toBinaryString()`](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/IPAddress.html#toBinaryString--).
 
 ### *To get just the single address*
 **Use getLower()**
