@@ -145,7 +145,7 @@ Output:
     count of 1.2.0.0/16 is 65536
     count of 1.2.0.0/16 is 65536
 
-The code above works the same way with IPv6-prefixed address strings.
+The code above works the same way for IPv6 address strings with prefix lengths.
 
 
 &#8203;
