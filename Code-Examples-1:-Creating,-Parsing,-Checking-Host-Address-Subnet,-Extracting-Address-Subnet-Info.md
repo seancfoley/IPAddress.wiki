@@ -151,7 +151,7 @@ The code above works the same way with IPv6-prefixed address strings.
 &#8203;
 ## Check if String is an IP Address or Host Name
 
-Unlike java.net.InetAddress.getByName(), an invalid address or host will not trigger a DNS lookup.
+Unlike java.net.InetAddress.getByName(), parsing an invalid address or host will not trigger a DNS lookup.
 ```java
 check("1.2.3.4");
 check("1.2.a.4");
