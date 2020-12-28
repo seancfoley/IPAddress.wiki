@@ -1,7 +1,7 @@
 Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 
 * [Parse IP Address or Subnet String](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-ip-address-or-subnet-string)  
-* [Parse Prefixed IP Address String as Subnet or IP Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-prefixed-as-subnet-or-ip-address)  
+* [Parse IP Address String with Prefix Length as Subnet or IP Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-ip-address-string-with-prefix-length-as-subnet-or-ip-address)
 * [Parse and Check if String is an IP Address or Host Name](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#convert-tofrom-bytes-int-biginteger-or-inetaddress)
