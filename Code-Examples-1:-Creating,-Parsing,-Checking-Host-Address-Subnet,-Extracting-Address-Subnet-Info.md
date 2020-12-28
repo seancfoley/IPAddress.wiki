@@ -1,5 +1,5 @@
 * [Parse IP Address or Subnet String](#parse-ip-address-or-subnet-string)  
-* [Parse Prefixed IP Address String as Subnet or IP Address](#parse-prefixed-ip-address-string-as-subnet-or-ip-address)  
+* [Parse IP Address String with Prefix Length as Subnet or IP Address](#parse-ip-address-string-with-prefix-length-as-subnet-or-ip-address)  
 * [Parse and Check if String is an IP Address or Host Name](#parse-and-check-if-string-is-an-ip-address-or-host-name)   
 * [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
@@ -51,7 +51,7 @@ val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
 
 &#8203;
-## Parse Prefixed IP Address String as Subnet or IP Address
+## Parse IP Address String with Prefix Length as Subnet or IP Address
 In the IPAddress library, an IPAddress instance can be either an address or a subnet, which differs from most other libraries, which typically use separate types.  Using a single type simplifies code.  
 
 By default, CIDR IP addresses with a host of zero (or IPAddress ranges whose boundaries have hosts of zero) are treated as subnets, while CIDR IP addresses with non-zero hosts are treated as single addresses.  The bits beyond the prefix (as determined by the prefix length) form the host.  For example:
