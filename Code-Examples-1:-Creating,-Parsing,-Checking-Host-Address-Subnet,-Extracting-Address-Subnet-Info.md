@@ -71,7 +71,7 @@ Output:
 
 This convention follows the same convention in common usage by network engineers.
 
-With this convention, the address 1.2.0.0/16, with a zero host, is the entire network of addresses with the same 16-bit prefix 1.2, often called the _network address_. Meanwhile, the address 1.2.3.4/16, with a non-zero host, is the single address 1.2.3.4 in that same network, [sometimes](https://docs.python.org/3/library/ipaddress.html#interface-objects) [called](https://docs.oracle.com/javase/8/docs/api/java/net/InterfaceAddress.html) an _interface address_.
+With this convention, the address 1.2.0.0/16, with a zero host, often called the _network address_, is the entire network of addresses with the same 16-bit prefix 1.2. Meanwhile, the address 1.2.3.4/16, with a non-zero host, is the single address 1.2.3.4 in that same network, [sometimes](https://docs.python.org/3/library/ipaddress.html#interface-objects) [called](https://docs.oracle.com/javase/8/docs/api/java/net/InterfaceAddress.html) an _interface address_.
 
 The same convention applies to IPv6.
 
