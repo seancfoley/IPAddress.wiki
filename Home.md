@@ -31,6 +31,7 @@ This is a list of some of the many users of this library:
 * [Silver Peak](https://www.silver-peak.com/)
 * [Simplexi](https://www.simplexi.co/)
 * [Screenovate](https://www.screenovate.com/)
+* [Softailor](https://softailor.ru/)
 * [Teradata](https://www.teradata.com/)
 * [VMware](https://www.vmware.com/)
 * [Wiley](https://www.wiley.com/)
