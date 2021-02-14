@@ -45,7 +45,7 @@ This is a list of some of the many users of this library:
   * [Casbin](https://casbin.org/) JCasbin Authorization Library
   * [Cern](https://home.cern/) Cerndb SW Zkpolicy
   * [Embrace](https://embrace.io/) Android SDK
-  * [FD.io](https://fd.io/) Lisp2vpp2
+  * [FD.io](https://fd.io/) Lisp2vpp
   * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
   * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
   * [ResCarta](https://rescarta.org/) SDK
