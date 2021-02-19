@@ -141,7 +141,7 @@ Output:
 
 &#8203;
 ## Select CIDR Prefix Block Subnets Containing an Address
-Suppose we had some CIDR prefix blocks, and we wanted to know which ones contained a specific address.  
+Suppose we had some CIDR prefix blocks, and we wanted to know which ones contained a specific address.  The address trie data structure allows you to check for containment or equality with many prefix block subnets or addresses at once in constant time.
 
 Starting with an array of address strings, we convert to a list of address objects.
 ```java
