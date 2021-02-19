@@ -85,7 +85,7 @@ Output:
 
 ### *Comparing just the prefix*
 
-Alternatively, you can simply check just the CIDR prefixes for containment using `prefixContains` or equality using `prefixEquals` of `IPAddressString`.  The latter is what many libraries do in all cases.  These options ignore the CIDR host entirely.
+Alternatively, you can simply check just the CIDR prefixes for containment using `prefixContains` or equality using `prefixEquals` of `IPAddressString`.  The latter is what many libraries do in all cases, since those other libraries do not support the additional formats supported by this library.  These two options ignore the CIDR host entirely.
 ```java
 String prefixedAddrStr = "10.10.20.1/30";
 String addrStr = "10.10.20.3";
