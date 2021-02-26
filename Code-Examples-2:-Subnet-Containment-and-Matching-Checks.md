@@ -5,7 +5,7 @@
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
 * [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
-* [Lookup Associated IP Address Data by Containing Subnet or Matching Address](#lookup-associated-ip-address-data-by-containing-subnet-or-matching-address)
+* [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 
 &#8203;
@@ -619,7 +619,7 @@ The compact trie view is
 ```
 
 &#8203;
-## Lookup Associated IP Address Data by Containing Subnet or Matching Address
+## Look up Associated IP Address Data by Containing Subnet or Matching Address
 Suppose we had a number of regional buildings, departments, and employees in an organization.
 The subnets are allocated according to these subdivisions, as shown.
 ```java	
