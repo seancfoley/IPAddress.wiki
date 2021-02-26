@@ -18,6 +18,7 @@ Subnet or Range Containment Checks
 * [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#get-prefix-blocks-common-to-list-of-addresses)
 * [Longest Prefix Match](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#select-addresses-and-subnets-within-arbitrary-address-range)
+* [Lookup Associated IP Address Data by Containing Subnet or Matching Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment-and-Matching-Checks#lookup-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 Subnetting and Other Subnet Operations
 
