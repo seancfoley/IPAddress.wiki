@@ -5,6 +5,7 @@
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
 * [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
+* [Lookup Associated IP Address Data by Containing Subnet or Matching Address](#lookup-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 
 &#8203;
@@ -615,4 +616,101 @@ The compact trie view is
 ├─● 2620:119:53::53
 ├─● 2a00:5a60::ad1:ff
 └─● 2a00:5a60::ad2:ff
+```
+
+&#8203;
+## Lookup Associated IP Address Data by Containing Subnet or Matching Address
+Suppose we had a number of regional buildings, departments, and employees in an organization.
+The subnets are allocated according to these subdivisions, as shown.
+```java	
+String mappings[] = {
+	"region R1: 1.0.0.0/8",
+				
+	"building A: 1.1.0.0/16",
+	"building B: 1.2.0.0/16",
+	"building C: 1.3.0.0/16",
+			
+	"department A1: 1.1.1.0/24",
+	"department A2: 1.1.2.0/24",
+	"department A3: 1.1.3.0/24",
+			
+	"employee 1: 1.1.1.1", // department A1
+			
+	"employee 2: 1.1.2.1", // department A2
+	"employee 3: 1.1.2.2", 
+	"employee 4: 1.1.2.3",
+			
+	"employee 5: 1.1.3.1", // department A3
+	"employee 6: 1.1.3.2",
+};
+```
+We start with a trie of the associated subnets.
+```java
+static void addToTrie(IPv4AddressAssociativeTrie<Info> trie, String entry) {
+	int index = entry.indexOf(':');
+	trie.put(getAddr(entry.substring(index + 1)), new Info(entry.substring(0, index)));
+}
+
+IPv4AddressAssociativeTrie<Info> trie = new IPv4AddressAssociativeTrie<>();
+for(String entry : mappings) {
+	addToTrie(trie, entry);
+}
+System.out.println("The trie is:");
+System.out.println(trie);
+```
+Output:
+```
+The trie is:
+
+○ 0.0.0.0/0 = null (13)
+└─● 1.0.0.0/8 = region R1 (13)
+  └─○ 1.0.0.0/14 = null (12)
+    ├─● 1.1.0.0/16 = building A (10)
+    │ └─○ 1.1.0.0/22 = null (9)
+    │   ├─● 1.1.1.0/24 = department A1 (2)
+    │   │ └─● 1.1.1.1 = employee 1 (1)
+    │   └─○ 1.1.2.0/23 = null (7)
+    │     ├─● 1.1.2.0/24 = department A2 (4)
+    │     │ └─○ 1.1.2.0/30 = null (3)
+    │     │   ├─● 1.1.2.1 = employee 2 (1)
+    │     │   └─○ 1.1.2.2/31 = null (2)
+    │     │     ├─● 1.1.2.2 = employee 3 (1)
+    │     │     └─● 1.1.2.3 = employee 4 (1)
+    │     └─● 1.1.3.0/24 = department A3 (3)
+    │       └─○ 1.1.3.0/30 = null (2)
+    │         ├─● 1.1.3.1 = employee 5 (1)
+    │         └─● 1.1.3.2 = employee 6 (1)
+    └─○ 1.2.0.0/15 = null (2)
+      ├─● 1.2.0.0/16 = building B (1)
+      └─● 1.3.0.0/16 = building C (1)
+```
+Given an address in the network, whether an employee or from some other origin, we can use the trie to identify the details for that address.
+```java
+static void printDetails(IPv4AddressAssociativeTrie<Info> trie, String addrStr) {
+	IPv4Address addr = getAddr(addrStr);
+	IPv4AssociativeTrieNode<Info> subnetNode = trie.longestPrefixMatchNode(addr);
+	Info info = subnetNode.getValue();
+	System.out.print("details for " + addr + ":\n" + info);
+	subnetNode = subnetNode.getParent();
+	while(subnetNode != null) {
+		if(subnetNode.isAdded()) {
+			info = subnetNode.getValue();
+			System.out.print(", " + info);
+		}
+		subnetNode = subnetNode.getParent();
+	}
+	System.out.println();
+}
+
+printDetails(trie, "1.1.2.2"); // known employee
+System.out.println();
+printDetails(trie, "1.1.3.11"); // unknown IP
+```
+Output:
+```
+details for 1.1.2.2:
+employee 3, department A2, building A, region R1
+
+details for 1.1.3.11:
+department A3, building A, region R1
 ```
