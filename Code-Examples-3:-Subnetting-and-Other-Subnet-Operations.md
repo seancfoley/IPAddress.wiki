@@ -8,7 +8,7 @@
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
-
+* [From Start and End Address, Get a Minimal List of Subnets with Segments either Single-Valued or Full-Range](#from-start-and-end-address-get-a-minimal-list-of-subnets-with-segments-either-single-valued-or-full-range)
 
 &#8203;
 ## Iterate through Subnet
@@ -451,8 +451,8 @@ Removing 192.0.10.2/31 from 192.0.10.0/28 results in: [192.0.10.0/31, 192.0.10.4
 converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 ```
 &#8203;
-## From start and end address, get a minimal list of subnets with segments either single-valued or full-range
-Given an address range, we can first split into a minimal list of sequential blocks.  From there, we can split them further so that no segment in the final list is neither single-valued nor full-range.
+## From Start and End Address, Get a Minimal List of Subnets with Segments either Single-Valued or Full-Range
+Given an address range, we can first split into a minimal list of sequential blocks.  From there, we can split them further so that no segment in the final list is neither single-valued nor full-range.  As in many examples, this code works for both IPv4 and IPv6.
 ```java
 static void example(String lowerStr, String upperStr) {
 	IPAddressString lower = new IPAddressString(lowerStr);
