@@ -485,32 +485,31 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 	for(IPAddress block : blocks) {
 		boolean isSplit = false;
 		if(block.isMultiple()) {
-			for(int index = 0; index < block.getSegmentCount(); 
-				index++) {
-				IPAddressSegment segment = block.getSegment(index);
+			for(int i = 0; i < block.getSegmentCount(); i++) {
+				IPAddressSegment segment = block.getSegment(i);
 				if(segment.isMultiple()) {
-					if(!segment.isFullRange()) {
+					if(segment.isFullRange()) {
 						break;
 					}
 					System.out.println("\tSplitting " + block);
 					isSplit = true;
 					Iterator<? extends IPAddress> iterator =
-						block.blockIterator(index + 1);
-					int segValueCount = block.getMaxSegmentValue() + 1;
+						block.blockIterator(i + 1);
+					int count = block.getMaxSegmentValue() + 1;
 					ArrayList<IPAddress> addrs = 
-						new ArrayList<>(segValueCount);
+						new ArrayList<>(count);
 					while(iterator.hasNext()) {
 						addrs.add(iterator.next());
 						if(!iterator.hasNext()) {
 							break;
 						}
 					}
-					int count = addrs.size();
+					int addrCount = addrs.size();
 					boolean isLastSegment =
-						index == block.getSegmentCount() - 1;
+						i == block.getSegmentCount() - 1;
 					String label = isLastSegment ? 
 						"addresses" : "subnets";
-					System.out.println("\t\t" + count + ' ' + 
+					System.out.println("\t\t" + addrCount + ' ' + 
 						label + ": " + addrs);
 					allSplits.addAll(addrs);
 					break;
