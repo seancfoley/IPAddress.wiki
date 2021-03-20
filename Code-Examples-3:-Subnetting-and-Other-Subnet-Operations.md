@@ -519,7 +519,7 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 		}
 		if(!isSplit) {
 			String label = block.isMultiple() ? "subnet" : "address";
-			System.out.println("Not splitting " + label + ' ' + block);
+			System.out.println("\tNot splitting " + label + ' ' + block);
 		}
 	}
 	return allSplits;
