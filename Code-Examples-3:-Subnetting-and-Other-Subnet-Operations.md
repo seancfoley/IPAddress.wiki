@@ -506,7 +506,8 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 						}
 					}
 					int count = addrs.size();
-					boolean isLastSegment = index == block.getSegmentCount() - 1;
+					boolean isLastSegment =
+						index == block.getSegmentCount() - 1;
 					String label = isLastSegment ? 
 						"addresses" : "subnets";
 					System.out.println("\t\t" + count + ' ' + 
