@@ -457,15 +457,18 @@ Given an address range, we can first split into a minimal list of sequential blo
 static void example(String lowerStr, String upperStr) {
 	IPAddressString lower = new IPAddressString(lowerStr);
 	IPAddressString upper = new IPAddressString(upperStr);
-	IPAddressSeqRange range = lower.getAddress().spanWithRange(upper.getAddress());
+	IPAddressSeqRange range = lower.getAddress().spanWithRange(
+		upper.getAddress());
 		
 	// first we split into sequential address blocks
 	IPAddress blocks[] = range.spanWithSequentialBlocks();
-	System.out.println("Starting with " + range + ", the minimal list of sequential blocks is: ");
+	System.out.println("Starting with " + range + 
+		", the minimal list of sequential blocks is: ");
 	System.out.println(Arrays.asList(blocks));
 		
 	// now we split further
-	System.out.println("Splitting each so all segments are either single or full range:");
+	System.out.println("Splitting each so all segments" + 
+		" are either single or full range:");
 	ArrayList<IPAddress> allSplits = splitBlocks(blocks);
 	System.out.println("Total block count: " + allSplits.size());
 		
@@ -486,21 +489,22 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 				IPAddressSegment segment = block.getSegment(index);
 				if(segment.isMultiple()) {
 					if(!segment.isFullRange()) {
-						System.out.println("\tSplitting " + block);
-						isSplit = true;
-						Iterator<? extends IPAddress> iterator = block.blockIterator(index + 1);
-						ArrayList<IPAddress> addrs = new ArrayList<>(block.getMaxSegmentValue() + 1);
-						while(iterator.hasNext()) {
-							addrs.add(iterator.next());
-							if(!iterator.hasNext()) {
-								break;
-							}
-						}
-						int count = addrs.size();
-						String label = (index == block.getSegmentCount() - 1) ? "addresses" : "subnets";
-						System.out.println("\t\t" + count + ' ' + label + ": " + addrs);
-						allSplits.addAll(addrs);
+						break;
 					}
+					System.out.println("\tSplitting " + block);
+					isSplit = true;
+					Iterator<? extends IPAddress> iterator = block.blockIterator(index + 1);
+					ArrayList<IPAddress> addrs = new ArrayList<>(block.getMaxSegmentValue() + 1);
+					while(iterator.hasNext()) {
+						addrs.add(iterator.next());
+						if(!iterator.hasNext()) {
+							break;
+						}
+					}
+					int count = addrs.size();
+					String label = (index == block.getSegmentCount() - 1) ? "addresses" : "subnets";
+					System.out.println("\t\t" + count + ' ' + label + ": " + addrs);
+					allSplits.addAll(addrs);
 					break;
 				}
 			}
