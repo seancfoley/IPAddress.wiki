@@ -485,7 +485,8 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 	for(IPAddress block : blocks) {
 		boolean isSplit = false;
 		if(block.isMultiple()) {
-			for(int index = 0; index < block.getSegmentCount(); index++) {
+			for(int index = 0; index < block.getSegmentCount(); 
+				index++) {
 				IPAddressSegment segment = block.getSegment(index);
 				if(segment.isMultiple()) {
 					if(!segment.isFullRange()) {
@@ -493,8 +494,10 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 					}
 					System.out.println("\tSplitting " + block);
 					isSplit = true;
-					Iterator<? extends IPAddress> iterator = block.blockIterator(index + 1);
-					ArrayList<IPAddress> addrs = new ArrayList<>(block.getMaxSegmentValue() + 1);
+					Iterator<? extends IPAddress> iterator =
+						block.blockIterator(index + 1);
+					ArrayList<IPAddress> addrs = 
+						new ArrayList<>(block.getMaxSegmentValue() + 1);
 					while(iterator.hasNext()) {
 						addrs.add(iterator.next());
 						if(!iterator.hasNext()) {
@@ -502,8 +505,11 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 						}
 					}
 					int count = addrs.size();
-					String label = (index == block.getSegmentCount() - 1) ? "addresses" : "subnets";
-					System.out.println("\t\t" + count + ' ' + label + ": " + addrs);
+					String label = 
+						(index == block.getSegmentCount() - 1) ? 
+							"addresses" : "subnets";
+					System.out.println("\t\t" + count + ' ' + 
+						label + ": " + addrs);
 					allSplits.addAll(addrs);
 					break;
 				}
@@ -520,18 +526,20 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 This additional code shows how to go in the reverse direction, first merging to a minimal list of blocks, then merging to a minimal list of ranges.  Alternatively, the code could have switched the blocks to ranges first, then followed with just a single merge of ranges.
 ```java
 static void reverse(IPAddressSeqRange range, ArrayList<IPAddress> allSplits) {
-	// Merge back to a minimal list of blocks
-	IPAddress merged[] = range.getLower().mergeToSequentialBlocks(allSplits.toArray(new IPAddress[allSplits.size()]));
+	// merge to a minimal list of blocks
+	IPAddress merged[] = range.getLower().mergeToSequentialBlocks(
+		allSplits.toArray(new IPAddress[allSplits.size()]));
 	System.out.println("Merged back to minimal sequential blocks again:");
 	List<IPAddress> mergedList = Arrays.asList(merged);
 	System.out.println(mergedList);
 		
-	// Now switch to ranges so we can merge back to a minimal list of ranges
+	// switch to ranges so we can merge to a minimal list of ranges
 	List<IPAddressSeqRange> ranges = new ArrayList<>(mergedList.size());
 	mergedList.forEach(addr -> ranges.add(addr.toSequentialRange()));
 	System.out.println("Merged back to range again:");
 		
-	IPAddressSeqRange rngs[] = IPAddressSeqRange.join(ranges.toArray(new IPAddressSeqRange[ranges.size()]));
+	IPAddressSeqRange rngs[] = IPAddressSeqRange.join(
+		ranges.toArray(new IPAddressSeqRange[ranges.size()]));
 	System.out.println(Arrays.asList(rngs));
 	System.out.println("\n\n");
 }
