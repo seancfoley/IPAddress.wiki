@@ -479,7 +479,8 @@ static void example(String lowerStr, String upperStr) {
 The code to split each block further finds the single segment that is neither single-valued nor full-range.  We iterate  the values preceding that segment to produce the subnets for the final list.  Earlier examples iterated over prefix blocks, which was iterating over the network part of the subnets, the part preceding the host.  Here we iterate over the part of the subnets preceding a given segment.
 ```java
 static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
-	// A sequential block can have at most one segment that is not single or full size, 
+	// A sequential block can have at most one segment 
+	// that is not single nor full size, 
 	// so for each block we iterate over that one segment
 	ArrayList<IPAddress> allSplits = new ArrayList<IPAddress>();
 	for(IPAddress block : blocks) {
@@ -509,8 +510,8 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 						i == block.getSegmentCount() - 1;
 					String label = isLastSegment ? 
 						"addresses" : "subnets";
-					System.out.println("\t\t" + addrCount + ' ' + 
-						label + ": " + addrs);
+					System.out.println("\t\t" + addrCount +
+						' ' + label + ": " + addrs);
 					allSplits.addAll(addrs);
 					break;
 				}
