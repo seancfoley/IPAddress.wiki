@@ -525,7 +525,7 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 	return allSplits;
 }
 ```
-This additional code shows how to go in the reverse direction, first merging to a minimal list of blocks, then merging to a minimal list of ranges.  Alternatively, the code could have switched the blocks to ranges first, then followed with just a single merge of ranges.
+This additional code shows how to go in the reverse direction, first merging to a minimal list of blocks, then merging to a minimal list of ranges.  Alternatively, the code could be shortened by switching the blocks to ranges right away, following with just a single merge of ranges.
 ```java
 static void reverse(IPAddressSeqRange range, ArrayList<IPAddress> allSplits) {
 	// merge to a minimal list of blocks
