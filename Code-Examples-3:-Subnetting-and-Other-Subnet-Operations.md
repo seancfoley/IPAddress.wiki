@@ -547,10 +547,9 @@ static void reverse(IPAddressSeqRange range, ArrayList<IPAddress> allSplits) {
 	System.out.println("\n\n");
 }
 ```
-We show the output for a couple of sample ranges, the first a CIDR prefix block, the second not a block, resulting in a larger list.
+We show the output for a couple of sample ranges, the first a CIDR prefix block:
 ```java
 example("41.216.124.0", "41.216.127.255");
-example("128.1.0.1", "191.255.255.255");
 ```
 Output:
 ```
@@ -565,6 +564,11 @@ Merged back to minimal sequential blocks again:
 Merged back to range again:
 [41.216.124.0 -> 41.216.127.255]
 ```
+The second example is not a block, resulting in a much larger list:
+```java
+example("128.1.0.1", "191.255.255.255");
+```
+Output:
 ```
 Starting with 128.1.0.1 -> 191.255.255.255, minimal sequential blocks are: 
 [128.1.0.1-255, 128.1.1-255.*, 128.2-255.*.*, 129-191.*.*.*]
