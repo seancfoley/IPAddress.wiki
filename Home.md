@@ -13,6 +13,7 @@ This is a list of some of the many users of this library:
 * [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
 * [F-Secure](https://f-secure.com/)
+* [Fortinet](https://www.fortinet.com/)
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/)
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
