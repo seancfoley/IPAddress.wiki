@@ -493,27 +493,8 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 						break;
 					}
 					// segment is neither single nor full-range
-					System.out.println("\tSplitting " + block);
+					split(block, i, allSplits);
 					isSplit = true;
-					Iterator<? extends IPAddress> iterator =
-						block.blockIterator(i + 1);
-					int count = block.getMaxSegmentValue() + 1;
-					ArrayList<IPAddress> addrs = 
-						new ArrayList<>(count);
-					while(iterator.hasNext()) {
-						addrs.add(iterator.next());
-						if(!iterator.hasNext()) {
-							break;
-						}
-					}
-					int addrCount = addrs.size();
-					boolean isLastSegment =
-						i == block.getSegmentCount() - 1;
-					String label = isLastSegment ? 
-						"addresses" : "subnets";
-					System.out.println("\t\t" + addrCount +
-						' ' + label + ": " + addrs);
-					allSplits.addAll(addrs);
 					break;
 				}
 			}
@@ -524,6 +505,22 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 		}
 	}
 	return allSplits;
+}
+
+static void split(IPAddress block, int index, ArrayList<IPAddress> allSplits) {
+	System.out.println("\tSplitting " + block);
+	Iterator<? extends IPAddress> iterator = block.blockIterator(index + 1);
+	ArrayList<IPAddress> addrs = new ArrayList<>(block.getMaxSegmentValue() + 1);
+	while(iterator.hasNext()) {
+		addrs.add(iterator.next());
+		if(!iterator.hasNext()) {
+			break;
+		}
+	}
+	boolean isLastSegment = index == block.getSegmentCount() - 1;
+	String label = isLastSegment ? "addresses" : "subnets";
+	System.out.println("\t\t" + addrs.size() + ' ' + label + ": " + addrs);
+	allSplits.addAll(addrs);
 }
 ```
 This additional code shows how to go in the reverse direction, first merging to a minimal list of blocks, then merging to a minimal list of ranges.  Alternatively, the code could be shortened by switching the blocks to ranges right away, following with just a single merge of ranges.
