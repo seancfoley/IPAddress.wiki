@@ -69,8 +69,7 @@ enclosingBlockContains(prefixedAddrStr, addrStr);
 
 static void enclosingBlockContains(String network, String address) {
 	IPAddressString one = new IPAddressString(network);
-	IPAddress oneAddr = new IPAddressString(network).getAddress().
-		toPrefixBlock();
+	IPAddress oneAddr = one.getAddress().toPrefixBlock();
 	IPAddress twoAddr = new IPAddressString(address).getAddress();
 	System.out.println(one + " block " + oneAddr + " contains " + 
 		twoAddr + " " + oneAddr.contains(twoAddr));
