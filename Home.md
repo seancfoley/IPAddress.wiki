@@ -31,6 +31,7 @@ This is a list of some of the many users of this library:
 * [ReDBox](https://www.redboxresearchdata.com.au/)
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
+* [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
 * [Silver Peak](https://www.silver-peak.com/)
 * [Simplexi](https://www.simplexi.co/)
