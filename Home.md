@@ -39,6 +39,7 @@ This is a list of some of the many users of this library:
 * [Screenovate](https://www.screenovate.com/)
 * [Softailor](https://softailor.ru/)
 * [Teradata](https://www.teradata.com/)
+* [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
 * [Wiley](https://www.wiley.com/)
 * [Yandex](https://yandex.com/company/)
