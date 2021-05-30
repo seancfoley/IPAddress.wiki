@@ -51,9 +51,11 @@ This is a list of some of the many users of this library:
   * [Apache Unomi](http://unomi.apache.org/)
   * [Casbin](https://casbin.org/) JCasbin Authorization Library
   * [Cern](https://home.cern/) Cerndb SW Zkpolicy
+  * [Dice](https://github.com/DiceTechnology) Where
   * [Embrace](https://embrace.io/) Android SDK
   * [FD.io](https://fd.io/) Lisp2vpp
   * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
+  * [Play-iO](https://playio.cloud/) QWE Protocol
   * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
   * [ResCarta](https://rescarta.org/) SDK
   * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
