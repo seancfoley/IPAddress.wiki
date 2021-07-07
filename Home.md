@@ -9,6 +9,7 @@ This is a list of some of the many users of this library:
 * [Comcast](https://corporate.comcast.com/)
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
+* [Ecosia](https://www.ecosia.org/)
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
