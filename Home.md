@@ -27,6 +27,7 @@ This is a list of some of the many users of this library:
 * [Minerva](https://www.minervanetworks.com/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [MongoDB](https://www.mongodb.com/)
+* [MTS](http://ir.mts.ru/home/default.aspx)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [Nube iO](http://nube-io.com/)
 * [Oracle](https://www.oracle.com/)
