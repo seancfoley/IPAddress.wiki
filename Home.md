@@ -6,6 +6,7 @@
 This is a list of some of the many users of this library:
 * [Aternity](https://www.aternity.com/)
 * [Broadcom](https://www.broadcom.com/)
+* [Citibank](https://www.citi.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
