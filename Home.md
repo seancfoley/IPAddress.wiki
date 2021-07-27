@@ -5,6 +5,7 @@
 ## Users
 This is a list of some of the many users of this library:
 * [Aternity](https://www.aternity.com/)
+* [Basenet](https://www.basenet.us/)
 * [Broadcom](https://www.broadcom.com/)
 * [Citibank](https://www.citi.com/)
 * [Comcast](https://corporate.comcast.com/)
