@@ -6,6 +6,7 @@
 This is a list of some of the many users of this library:
 * [Ailleron](https://ailleron.com/)
 * [Aternity](https://www.aternity.com/)
+* [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
 * [Basenet](https://www.basenet.us/)
 * [Broadcom](https://www.broadcom.com/)
