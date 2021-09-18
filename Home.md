@@ -56,6 +56,7 @@ This is a list of some of the many users of this library:
   * [Adscore](https://www.adscore.com/) Client Libraries
   * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
   * [Apache Unomi](http://unomi.apache.org/)
+  * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
   * [Casbin](https://casbin.org/) JCasbin Authorization Library
   * [Cern](https://home.cern/) Cerndb SW Zkpolicy
   * [Dice](https://github.com/DiceTechnology) Where
