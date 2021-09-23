@@ -29,6 +29,7 @@ This is a list of some of the many users of this library:
 * [Insentry](https://insentry.io/)
 * [LG](https://www.lg.com/)
 * [Lumen](https://www.lumen.com)
+* [Microsoft](https://www.microsoft.com/)
 * [Minerva](https://www.minervanetworks.com/)
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [MongoDB](https://www.mongodb.com/)
