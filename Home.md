@@ -3,22 +3,34 @@
 * [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
-This is a list of some of the many users of this library:
+This is a list of some of the many users (some on [maven](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
+* [3D City DB](https://www.3dcitydb.org/)
+* [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
+* [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
+* [Apache Cassandra](https://cassandra.apache.org/)
+* [Apache Unomi](http://unomi.apache.org/)
+* [APIMAN](https://www.apiman.io/)
 * [Aternity](https://www.aternity.com/)
 * [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
 * [Basenet](https://www.basenet.us/)
 * [Broadcom](https://www.broadcom.com/)
+* [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
+* [Casbin](https://casbin.org/) JCasbin Authorization Library
+* [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Citibank](https://www.citi.com/)
 * [Comcast](https://corporate.comcast.com/)
+* [Dice](https://github.com/DiceTechnology) Where
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
+* [Embrace](https://embrace.io/) Android SDK
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
 * [F-Secure](https://f-secure.com/)
+* [FD.io](https://fd.io/) Lisp2vpp
 * [Fortinet](https://www.fortinet.com/)
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/)
@@ -27,6 +39,7 @@ This is a list of some of the many users of this library:
 * [IBM](https://www.ibm.com/)
 * [Imperva](https://www.imperva.com/)
 * [Insentry](https://insentry.io/)
+* [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
 * [LG](https://www.lg.com/)
 * [Lumen](https://www.lumen.com)
 * [Microsoft](https://www.microsoft.com/)
@@ -36,36 +49,32 @@ This is a list of some of the many users of this library:
 * [MTS](http://ir.mts.ru/home/default.aspx)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [Nube iO](http://nube-io.com/)
+* [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
+* [Play-iO](https://playio.cloud/) QWE Protocol
 * [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://en.qianxin.com/)
+* [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
 * [ReDBox](https://www.redboxresearchdata.com.au/)
+* [ResCarta](https://rescarta.org/) SDK
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
 * [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
+* [SET](https://set-sas.fr/)
 * [Silver Peak](https://www.silver-peak.com/)
 * [Simplexi](https://www.simplexi.co/)
 * [Screenovate](https://www.screenovate.com/)
+* [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
 * [Teradata](https://www.teradata.com/)
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
 * [Wiley](https://www.wiley.com/)
 * [Yandex](https://yandex.com/company/)
-* [maven usages](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages): 
-  * [Adscore](https://www.adscore.com/) Client Libraries
-  * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
-  * [Apache Unomi](http://unomi.apache.org/)
-  * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
-  * [Casbin](https://casbin.org/) JCasbin Authorization Library
-  * [Cern](https://home.cern/) Cerndb SW Zkpolicy
-  * [Dice](https://github.com/DiceTechnology) Where
-  * [Embrace](https://embrace.io/) Android SDK
-  * [FD.io](https://fd.io/) Lisp2vpp
-  * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
-  * [Play-iO](https://playio.cloud/) QWE Protocol
-  * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
-  * [ResCarta](https://rescarta.org/) SDK
-  * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
+
+
+  
+
+  
 
