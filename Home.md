@@ -50,6 +50,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [MTS](http://ir.mts.ru/home/default.aspx)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [Nube iO](http://nube-io.com/)
+* [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
 * [Play-iO](https://playio.cloud/) QWE Protocol
