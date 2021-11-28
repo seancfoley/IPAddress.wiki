@@ -40,7 +40,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Imperva](https://www.imperva.com/)
 * [Insentry](https://insentry.io/)
 * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
-* [ITTone)(https://ittone.ma/)
+* [ITTone](https://ittone.ma/)
 * [jqwik](https://jqwik.net/)
 * [LG](https://www.lg.com/)
 * [Lumen](https://www.lumen.com)
