@@ -514,9 +514,6 @@ static void split(IPAddress block, int index, ArrayList<IPAddress> allSplits) {
 	ArrayList<IPAddress> addrs = new ArrayList<>(block.getMaxSegmentValue() + 1);
 	while(iterator.hasNext()) {
 		addrs.add(iterator.next());
-		if(!iterator.hasNext()) {
-			break;
-		}
 	}
 	boolean isLastSegment = index == block.getSegmentCount() - 1;
 	String label = isLastSegment ? "addresses" : "subnets";
