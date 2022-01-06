@@ -502,6 +502,7 @@ static ArrayList<IPAddress> splitBlocks(IPAddress[] blocks) {
 		if(!isSplit) {
 			String label = block.isMultiple() ? "subnet" : "address";
 			System.out.println("\tNot splitting " + label + ' ' + block);
+			allSplits.add(block);
 		}
 	}
 	return allSplits;
