@@ -373,7 +373,7 @@ converted back to fe80::5efe:c000:28f
 &#8203;
 ## Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address
 
-Here we extend the IPAddress IPv4 and IPv6 address types to make customized IPv4/v6 conversion automatic.  Extending the type system allows the conversion to be customized with no calls to external conversion routines required, instead using the built-in toIPv4/v6() methods, with the conversion rules governed by the instances themselves, thus reducing the potential for error.  This also allows the IPv4 addresses converted from IPv6 to remember details about their IPv6 counterparts when converted back to IPv6.
+Adding to the code from the previous example, here we extend the IPAddress IPv4 and IPv6 address types to make customized IPv4/v6 conversion automatic.  Extending the type system allows for conversion with no explicit calls to external conversion routines required, instead using the built-in toIPv4/v6() methods, with the conversion rules governed by the instances themselves, thus reducing the potential for error.  The IPv4 addresses converted from IPv6 will remember details regarding how to convert back to IPv6.
 
 All address creation within the IPAddress library goes through the network address creator instances.
 Providing your own network instances allows you to insert your own address types.  You override the address creation methods to create your own address instances.  In the creator types there are a few methods that create address instances, but for the purposes of this example we need override only one method in each, the one used from most places in the library taking an address section as its only argument.  
