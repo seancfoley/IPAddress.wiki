@@ -3,7 +3,7 @@
 * [Convert to/from IPv6 Address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
 * [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
-* [Conversion to/from IPv4 Address from/to IPv6 Address](#conversion-tofrom-ipv4-address-fromto-ipv6-address)
+* [Convert to/from IPv4 Address from/to IPv6 Address](#convert-tofrom-ipv4-address-fromto-ipv6-address)
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
@@ -197,7 +197,7 @@ Output:
 
 
 &#8203;
-## Conversion to/from IPv4 Address from/to IPv6 Address
+## Convert to/from IPv4 Address from/to IPv6 Address
 
 The library provides numerous common standard conversions between IPv4 and IPv6, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
 
