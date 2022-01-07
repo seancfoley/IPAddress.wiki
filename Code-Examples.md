@@ -41,6 +41,7 @@ Converting to/from Other Formats
 * [Convert to/from IPv6 Address from/to MAC Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
 * [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
+* [Conversion to/from IPv4 Address from/to IPv6 Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
