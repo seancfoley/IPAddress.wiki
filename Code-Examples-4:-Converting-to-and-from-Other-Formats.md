@@ -201,7 +201,7 @@ Output:
 
 The library provides numerous common standard conversions between IPv4 and IPv6, if you are using a tunneling solution or other IPv4/v6 transition mechanism for managing IPv4/IPv6 integration.  Such conversion methods generally insert an IPv4 address into the lower 4 bytes of a 16-byte IPv6 address.
 
-Starting with an IPv6 address, the following `convert` method checks for various conversion formats, such as Teredo, 6 to 4, 6 over 4, Isatap, IPv4 translation, and IPv4 mapping.  It returns the converted address and a instance of ConversionFlags that indicates how the IPv4 address was converted from IPv6.
+Starting with an IPv6 address, the following `convert` method checks for various conversion formats, such as Teredo, 6 to 4, 6 over 4, Isatap, IPv4-translation, and IPv4-mapping.  It returns the converted address and an instance of ConversionFlags that indicates how the IPv4 address was converted from IPv6, so that it can be converted back again.
 ```java
 static class ConvertedIPv4Address {
 	IPv4Address address;
