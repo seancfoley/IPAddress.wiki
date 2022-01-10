@@ -49,6 +49,7 @@ val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
 val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
 val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
+Comparing to the analogous code with the Go library...
 ### *Go*
 Starting with address or subnet strings, use errors to handle invalid formats:
 ```go
