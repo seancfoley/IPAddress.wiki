@@ -1,3 +1,5 @@
+These are the Java/JVM code examples.  You can also compare to the [Go code examples](https://github.com/seancfoley/ipaddress-go/wiki/Code-Examples).
+
 Creating, Parsing, Checking Host/Address/Subnet, Extracting Address/Subnet Info
 
 * [Parse IP Address or Subnet String](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Checking-Host-Address-Subnet,-Extracting-Address-Subnet-Info#parse-ip-address-or-subnet-string)  
