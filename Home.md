@@ -57,6 +57,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Play-iO](https://playio.cloud/) QWE Protocol
 * [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://en.qianxin.com/)
+* [Quip](https://quip.com/)
 * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
 * [ReDBox](https://www.redboxresearchdata.com.au/)
 * [ResCarta](https://rescarta.org/) SDK
