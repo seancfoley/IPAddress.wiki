@@ -25,6 +25,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
+* [Ecotel](https://www.ecotel.de/)
 * [Embrace](https://embrace.io/) Android SDK
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
