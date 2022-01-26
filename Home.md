@@ -72,6 +72,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Screenovate](https://www.screenovate.com/)
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
+* [Tabnine](https://www.tabnine.com/)
 * [Teradata](https://www.teradata.com/)
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
