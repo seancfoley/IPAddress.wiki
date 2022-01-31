@@ -8,6 +8,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
+* [Amazon](https://www.amazon.com/)
 * [Apache Cassandra](https://cassandra.apache.org/)
 * [Apache Unomi](http://unomi.apache.org/)
 * [APIMAN](https://www.apiman.io/)
