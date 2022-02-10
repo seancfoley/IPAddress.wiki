@@ -12,6 +12,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Apache Cassandra](https://cassandra.apache.org/)
 * [Apache Unomi](http://unomi.apache.org/)
 * [APIMAN](https://www.apiman.io/)
+* [Appscms](https://appscms.com/)
 * [Aternity](https://www.aternity.com/)
 * [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
