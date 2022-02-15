@@ -23,6 +23,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Citibank](https://www.citi.com/)
 * [Comcast](https://corporate.comcast.com/)
+* [DI2E](https://www.di2e.net/)
 * [Dice](https://github.com/DiceTechnology) Where
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
