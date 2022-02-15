@@ -54,6 +54,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [MongoDB](https://www.mongodb.com/)
 * [MTS](http://ir.mts.ru/home/default.aspx)
 * [NHN](https://www.nhn.com/en/index.nhn)
+* [NIST](https://www.nist.gov/)
 * [Nube iO](http://nube-io.com/)
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
@@ -67,6 +68,7 @@ This is a list of some of the many users (some on [maven](https://mvnrepository.
 * [ResCarta](https://rescarta.org/) SDK
 * [Resolution](https://www.resolution.de/)
 * [REWE digital](https://www.rewe-digital.com/)
+* [Rudder](https://www.rudder.io/)
 * [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
 * [SET](https://set-sas.fr/)
