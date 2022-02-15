@@ -3,7 +3,7 @@
 * [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
-This is a list of some of the many users (some on [maven](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
+This is a list of some of the many users (some in [maven](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
 * [3D City DB](https://www.3dcitydb.org/)
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
