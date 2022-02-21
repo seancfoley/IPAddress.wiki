@@ -10,6 +10,8 @@ This is a list of some of the many users (some in [maven](https://mvnrepository.
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Apache Cassandra](https://cassandra.apache.org/)
+* [Apache EventMesh](https://eventmesh.apache.org/)
+* [Apache Pulsar](https://pulsar.apache.org/)
 * [Apache Unomi](http://unomi.apache.org/)
 * [APIMAN](https://www.apiman.io/)
 * [Appscms](https://appscms.com/)
@@ -41,11 +43,13 @@ This is a list of some of the many users (some in [maven](https://mvnrepository.
 * [Hulu](https://www.hulu.com/)
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
 * [IBM](https://www.ibm.com/)
+* [ICANN](https://www.icann.org/) rdap conformance tool
 * [Imperva](https://www.imperva.com/)
 * [Insentry](https://insentry.io/)
 * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
 * [ITTone](https://ittone.ma/)
 * [jqwik](https://jqwik.net/)
+* [Technical University of Munich, Department of Informatics](https://ase.in.tum.de) [Artemis](https://docs.artemis.ase.in.tum.de/)
 * [LG](https://www.lg.com/)
 * [Lumen](https://www.lumen.com)
 * [Microsoft](https://www.microsoft.com/)
@@ -56,6 +60,7 @@ This is a list of some of the many users (some in [maven](https://mvnrepository.
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
 * [Nube iO](http://nube-io.com/)
+* [Open Networking Foundation](http://opennetworking.org) onos open network operating system
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
@@ -77,6 +82,7 @@ This is a list of some of the many users (some in [maven](https://mvnrepository.
 * [Screenovate](https://www.screenovate.com/)
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
+* [Stryker Project](https://zalex.dev/stryker/)
 * [Tabnine](https://www.tabnine.com/)
 * [Teradata](https://www.teradata.com/)
 * [TNG](https://www.tngtech.com/en/index.html)
