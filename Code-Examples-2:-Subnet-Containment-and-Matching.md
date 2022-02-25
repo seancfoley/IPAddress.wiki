@@ -646,6 +646,19 @@ String mappings[] = {
 ```
 We start with a trie of the associated subnets.
 ```java
+static class Info {
+	String str;
+		
+	Info(String str) {
+		this.str = str;
+	}
+		
+	@Override
+	public String toString() {
+		return str;
+	}
+}
+
 static IPv4Address getAddr(String addrStr) {
 	return new IPAddressString(addrStr).getAddress().toIPv4();
 }
