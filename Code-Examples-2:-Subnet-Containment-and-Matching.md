@@ -646,6 +646,10 @@ String mappings[] = {
 ```
 We start with a trie of the associated subnets.
 ```java
+static IPv4Address getAddr(String addrStr) {
+	return new IPAddressString(addrStr).getAddress().toIPv4();
+}
+
 static void addToTrie(IPv4AddressAssociativeTrie<Info> trie, String entry) {
 	int index = entry.indexOf(':');
 	trie.put(getAddr(entry.substring(index + 1)), new Info(entry.substring(0, index)));
