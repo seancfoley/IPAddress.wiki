@@ -518,6 +518,39 @@ for(String str : ipv6AddrStrs) {
 	addresses.add(new IPAddressString(str).getAddress().toIPv6());
 }
 ```
+The simplest way is to sort the list, here we could have sorted the list directly but we convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.
+```java
+IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
+IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
+IPv6Address arr[] = addresses.toArray(new IPv6Address[addresses.size()]);
+Arrays.sort(arr, Address.DEFAULT_ADDRESS_COMPARATOR);
+System.out.println("The addresses are:");
+for(int i = 0; i < arr.length; i++)  { 
+	if(arr[i].compareTo(lowerBound) >= 0) {
+		for(int j = i; j < arr.length; j++)  { 
+			IPv6Address addr = (arr[j]);
+			if(addr.compareTo(upperBound) <= 0) {
+				System.out.println(addr);
+			}
+		}
+		break;
+	}
+}
+```
+Output:
+```
+The addresses are:
+2620:74:1b::1:1
+2620:74:1c::2:2
+2620:fe::9
+2620:fe::fe
+2620:119:35::35
+2620:119:53::53
+2a00:5a60::ad1:ff
+2a00:5a60::ad2:ff
+```
+Another way is to use an address trie. Create an address trie and add the addresses to it.
+
 Create an address trie and add the addresses to it.
 ```java
 IPv6AddressTrie addressTrie = new IPv6AddressTrie();
@@ -569,8 +602,6 @@ The arbitrary address range we choose for the example is 2610:: to 2a08::, so we
 We convert the trie to a sorted set so that we can obtain a subset using the range:
 ```java
 AddressTrieSet<IPv6Address> set = addressTrie.asSet();
-IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
-IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
 AddressTrieSet<IPv6Address> reducedSet = set.subSet(lowerBound, upperBound);
 ```
 The subset has the addresses we are looking for.  It is backed by the original trie.  We can create a new trie so that we can alter it without affecting the original trie.
