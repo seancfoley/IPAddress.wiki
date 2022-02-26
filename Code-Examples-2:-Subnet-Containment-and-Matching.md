@@ -550,8 +550,6 @@ The addresses are:
 2a00:5a60::ad2:ff
 ```
 Another way is to use an address trie. Create an address trie and add the addresses to it.
-
-Create an address trie and add the addresses to it.
 ```java
 IPv6AddressTrie addressTrie = new IPv6AddressTrie();
 for(IPv6Address addr : addresses) {
