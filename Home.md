@@ -88,7 +88,6 @@ This is a list of some of the many users (some in [maven](https://mvnrepository.
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
 * [Wiley](https://www.wiley.com/)
-* [Yandex](https://yandex.com/company/)
 
 
   
