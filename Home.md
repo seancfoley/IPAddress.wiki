@@ -5,6 +5,7 @@
 ## Users
 This is a list of some of the many users (some in [maven](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
 * [3D City DB](https://www.3dcitydb.org/)
+* [Absolute](https://www.absolute.com/)
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
