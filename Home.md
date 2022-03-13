@@ -5,7 +5,7 @@
 ## Users
 From [Maven Central](https://search.maven.org/search?q=ipaddress) the library has over 100,000 downloads by over 30,000 unique IP addresses monthly.
 
-This is a list of some of the many users (some in [maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
+This is a list of some of the many users (some in [Maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
 * [3D City DB](https://www.3dcitydb.org/)
 * [Absolute](https://www.absolute.com/)
 * [Adscore](https://www.adscore.com/) Client Libraries
