@@ -38,6 +38,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
+* [Exabeam](https://www.exabeam.com/) Cloud Connectors
 * [F-Secure](https://f-secure.com/)
 * [FD.io](https://fd.io/) Lisp2vpp
 * [Fortinet](https://www.fortinet.com/)
