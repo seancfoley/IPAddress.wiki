@@ -18,6 +18,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Apache Unomi](http://unomi.apache.org/)
 * [APIMAN](https://www.apiman.io/)
 * [Appscms](https://appscms.com/)
+* [Atalk](https://cmeng-git.github.io/atalk/)
 * [Aternity](https://www.aternity.com/)
 * [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
