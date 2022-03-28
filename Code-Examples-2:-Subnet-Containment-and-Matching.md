@@ -5,6 +5,7 @@
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
 * [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
+* [Select Address Ranges Containing Arbitrary Address or Subnet](#select-address-ranges-containing-arbitrary-address-or-subnet)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 
@@ -646,6 +647,128 @@ The compact trie view is
 ├─● 2620:119:53::53
 ├─● 2a00:5a60::ad1:ff
 └─● 2a00:5a60::ad2:ff
+```
+
+
+
+
+
+
+
+
+
+
+
+&#8203;
+## Select Address Ranges Containing Arbitrary Address or Subnet
+
+We start with 28 random address ranges.
+```java
+String ipRangeStrs[][] = new String[][]{
+	{"26.154.36.255", "82.200.127.52"}, {"26.154.36.255", "192.250.200.250"},
+	{"37.99.32.76", "62.192.232.40"}, {"37.99.32.76", "141.101.231.182"},
+	{"37.99.32.144", "185.148.82.122"}, {"37.99.32.144", "194.59.250.237"},
+	{"46.56.236.163", "186.169.171.32"}, {"46.56.236.163", "195.231.4.217"},
+	{"62.109.3.240", "91.87.64.89"}, {"62.109.11.226", "62.192.232.40"},
+	{"82.200.127.52", "103.192.63.244"}, {"88.250.248.235", "188.18.253.203"},
+	{"88.250.248.235", "212.74.202.30"}, {"91.87.64.89", "209.97.191.87"},
+	{"103.192.63.244", "212.253.90.11"}, {"109.197.13.33", "109.197.13.149"},
+	{"109.197.13.33", "141.101.231.203"}, {"109.197.13.33", "195.231.4.217"},
+	{"109.197.13.33", "212.253.90.11"}, {"109.197.13.149", "212.253.90.11"},
+	{"122.114.118.63", "186.169.171.32"}, {"122.114.118.63", "188.18.253.203"},
+	{"141.101.231.182", "185.148.82.122"}, {"141.101.231.203", "212.74.202.30"},
+	{"192.250.200.250", "212.253.90.111"}, {"194.59.250.237", "212.253.90.11"},
+	{"195.231.4.132", "209.97.191.87"}, {"195.231.4.132", "212.253.90.111"},
+};
+```
+We will select those ranges which contain the address `88.255.1.1`.
+
+One way is to use sequential ranges, iterating through each. This is O(n), where n is the number of ranges.
+```java
+IPAddressSeqRange ipRanges[] = new IPAddressSeqRange[ipRangeStrs.length];
+int i = 0;
+for(String strs[]: ipRangeStrs) {
+	IPAddress addr1 = new IPAddressString(strs[0]).getAddress();
+	IPAddress addr2 = new IPAddressString(strs[1]).getAddress();
+	IPAddressSeqRange rng = addr1.spanWithRange(addr2);
+	ipRanges[i++] = rng;
+}
+
+IPAddress addrToCheck = new IPAddressString("88.255.1.1").getAddress();
+int counter = 0;
+for(IPAddressSeqRange range : ipRanges) {
+	if(range.contains(addrToCheck)) {
+		System.out.println("range " + ++counter + " " + range + " contains " + addrToCheck);
+	}
+}
+```
+Output:
+```
+range 1 26.154.36.255 -> 192.250.200.250 contains 88.255.1.1
+range 2 37.99.32.76 -> 141.101.231.182 contains 88.255.1.1
+range 3 37.99.32.144 -> 185.148.82.122 contains 88.255.1.1
+range 4 37.99.32.144 -> 194.59.250.237 contains 88.255.1.1
+range 5 46.56.236.163 -> 186.169.171.32 contains 88.255.1.1
+range 6 46.56.236.163 -> 195.231.4.217 contains 88.255.1.1
+range 7 62.109.3.240 -> 91.87.64.89 contains 88.255.1.1
+range 8 82.200.127.52 -> 103.192.63.244 contains 88.255.1.1
+range 9 88.250.248.235 -> 188.18.253.203 contains 88.255.1.1
+range 10 88.250.248.235 -> 212.74.202.30 contains 88.255.1.1
+```
+The following is an alternative algorithm, using a trie.  Each search is a constant time operation O(1).  Building the trie is O(n).  So this is best for cases where you may be doing multiple searches to find the containing ranges, and the list of ranges is fixed, or is not changing much.
+
+We convert each range to spanning blocks that can be added to an associative address trie, and map each block to the original range.
+```java
+AssociativeAddressTrie<? extends IPAddress, IPAddressSeqRange[]> ipv4Trie = new IPv4AddressAssociativeTrie<IPAddressSeqRange[]>();
+@SuppressWarnings("unchecked")
+AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]> trie = (AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]>) ipv4Trie;
+for(IPAddressSeqRange range: ipRanges) {
+	IPAddress blocks[] = range.spanWithPrefixBlocks();
+	for(IPAddress block: blocks) {
+		trie.remap(block, 
+			existing -> {
+				// make the node point to the original range(s)
+				if(existing == null) {
+					return new IPAddressSeqRange[]{range};
+				} else {
+					int length = existing.length;
+					IPAddressSeqRange newRanges[] = new IPAddressSeqRange[length + 1];
+					System.arraycopy(existing, 0, newRanges, 0, existing.length);
+					newRanges[length] = range;
+					return newRanges;
+				}
+			});
+	}
+}
+System.out.println("The trie has " + trie.size() + " blocks");
+//print the trie with: System.out.println(trie)
+```
+We look up the trie elements containing the address `88.255.1.1`.  This is a constant time operation that requires at most 32 comparisons because IPv4 address bit-size is 32.  On average, it will do log(n) comparisons where n is the number of items in the trie.  So in this example, the average is 9 comparisons (trie size is 421), less than the 28 comparisons required with the previous code.
+
+From each containing block trie element, we get the associated ranges:
+```java
+AssociativeTrieNode<IPAddress, IPAddressSeqRange[]> trieNode = trie.elementsContaining(addrToCheck);
+
+// ElementsContaining returns a linked list in trie form of containing blocks.
+// The mapped values of each in the list are the containing ranges.
+ArrayList<IPAddressSeqRange> result = new ArrayList<>();
+while(trieNode != null) {
+	IPAddressSeqRange ranges[] = trieNode.getValue();
+	for(IPAddressSeqRange range: ranges) {
+		result.add(range);
+	}
+	if(trieNode.getUpperSubNode() != null) {
+		trieNode = trieNode.getUpperSubNode();
+	} else {
+		trieNode = trieNode.getLowerSubNode();
+	}
+}
+System.out.println("The " + result.size() + " containing ranges are: " + result);
+```
+Output:
+```
+The trie has 421 blocks
+The 10 containing ranges are: [26.154.36.255 -> 192.250.200.250, 37.99.32.76 -> 141.101.231.182, 37.99.32.144 -> 185.148.82.122, 37.99.32.144 -> 194.59.250.237, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 82.200.127.52 -> 103.192.63.244, 62.109.3.240 -> 91.87.64.89, 88.250.248.235 -> 188.18.253.203, 88.250.248.235 -> 212.74.202.30]
 ```
 
 &#8203;
