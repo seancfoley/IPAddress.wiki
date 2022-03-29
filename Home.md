@@ -28,6 +28,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Casbin](https://casbin.org/) JCasbin Authorization Library
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Citibank](https://www.citi.com/)
+* [cloudimed](https://cloudimed.pl/)
 * [Comcast](https://corporate.comcast.com/)
 * [DI2E](https://www.di2e.net/)
 * [Dice](https://github.com/DiceTechnology) Where
