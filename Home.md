@@ -51,6 +51,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [IBM](https://www.ibm.com/)
 * [ICANN](https://www.icann.org/) rdap conformance tool
 * [Imperva](https://www.imperva.com/)
+* [Inango](https://www.inango.com/)
 * [Insentry](https://insentry.io/)
 * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
 * [ITTone](https://ittone.ma/)
