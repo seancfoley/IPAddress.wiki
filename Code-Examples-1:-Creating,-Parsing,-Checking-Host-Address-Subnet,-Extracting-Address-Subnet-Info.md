@@ -337,7 +337,7 @@ static void cidr(String str) {
 	BigInteger size = addr.getCount();
 	Integer prefixLen = addr.getNetworkPrefixLength();
 	IPAddress mask = addr.getNetworkMask();
-	IPAddress maskNoPrefix = mask.removePrefixLength();
+	IPAddress maskNoPrefix = mask.withoutPrefixLength();
 
 	// three different ways to get the network address
 	IPAddress networkAddr = addr.mask(mask);
