@@ -519,7 +519,7 @@ for(String str : ipv6AddrStrs) {
 	addresses.add(new IPAddressString(str).getAddress().toIPv6());
 }
 ```
-The simplest way is to sort the list, here we could have sorted the list directly but we convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper.
+The simplest way is to sort the list, here we could have sorted the list directly but we convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
 ```java
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
