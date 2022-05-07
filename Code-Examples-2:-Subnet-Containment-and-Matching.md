@@ -525,7 +525,7 @@ IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
 IPv6Address arr[] = addresses.toArray(new IPv6Address[addresses.size()]);
 Arrays.sort(arr, Address.DEFAULT_ADDRESS_COMPARATOR);
-System.out.println("The addresses are:");
+System.out.println("The selected addresses are:");
 for(int i = 0; i < arr.length; i++)  { 
 	if(arr[i].compareTo(lowerBound) >= 0) {
 		for(int j = i; j < arr.length; j++)  { 
@@ -541,7 +541,7 @@ for(int i = 0; i < arr.length; i++)  {
 ```
 Output:
 ```
-The addresses are:
+The selected addresses are:
 2620:74:1b::1:1
 2620:74:1c::2:2
 2620:fe::9
@@ -598,7 +598,7 @@ There are 16 unique addresses in the trie:
       ├─● 2a0d:2a00:1::2 (1)
       └─● 2a0d:2a00:2::2 (1)
 ```
-The arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range, using the trie.
+The arbitrary address range we chose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range, using the trie.
 We convert the trie to a sorted set so that we can obtain a subset using the range:
 ```java
 AddressTrieSet<IPv6Address> set = addressTrie.asSet();
