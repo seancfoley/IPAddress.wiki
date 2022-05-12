@@ -13,6 +13,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Apache Cassandra](https://cassandra.apache.org/)
+* [Apache Druid](https://druid.apache.org/)
 * [Apache EventMesh](https://eventmesh.apache.org/)
 * [Apache Pulsar](https://pulsar.apache.org/)
 * [Apache Unomi](http://unomi.apache.org/)
