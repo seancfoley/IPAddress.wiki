@@ -30,6 +30,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Citibank](https://www.citi.com/)
 * [cloudimed](https://cloudimed.pl/)
+* [Coc Coc](https://coccoc.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [DI2E](https://www.di2e.net/)
 * [Dice](https://github.com/DiceTechnology) Where
