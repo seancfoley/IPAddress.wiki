@@ -24,6 +24,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
 * [Basenet](https://www.basenet.us/)
+* [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
 * [Broadcom](https://www.broadcom.com/)
 * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
 * [Casbin](https://casbin.org/) JCasbin Authorization Library
@@ -33,17 +34,20 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Coc Coc](https://coccoc.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [DI2E](https://www.di2e.net/)
+* [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
 * [Dell EMC](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
 * [Ecotel](https://www.ecotel.de/)
+* [Edgeness](https://edgeness.leeds.ac.uk/) onos
 * [Embrace](https://embrace.io/) Android SDK
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
 * [Evernote](https://yinxiang.com/)
 * [Exabeam](https://www.exabeam.com/) Cloud Connectors
 * [F-Secure](https://f-secure.com/)
+* [FairEmail](https://email.faircode.eu/)
 * [FD.io](https://fd.io/) Lisp2vpp
 * [Fortinet](https://www.fortinet.com/)
 * [Google](https://about.google/)
@@ -66,6 +70,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [MongoDB](https://www.mongodb.com/)
 * [MTS](http://ir.mts.ru/home/default.aspx)
+* [Neo4j](https://neo4j.com/)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
 * [Nube iO](http://nube-io.com/)
@@ -73,8 +78,10 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
+* [Palantir](https://www.palantir-project.eu/)
 * [Play-iO](https://playio.cloud/) QWE Protocol
 * [Poly](https://www.poly.com/) Clariti Relay
+* [Prebid](https://prebid.org/)
 * [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://en.qianxin.com/)
 * [Quip](https://quip.com/)
@@ -97,6 +104,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Teradata](https://www.teradata.com/)
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
+* [VinylDNS](http://vinyldns.io/)
 * [Wiley](https://www.wiley.com/)
 
 
