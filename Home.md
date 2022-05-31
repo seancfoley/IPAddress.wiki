@@ -101,6 +101,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Softailor](https://softailor.ru/)
 * [Stryker Project](https://zalex.dev/stryker/)
 * [Tabnine](https://www.tabnine.com/)
+* [Tenable](https://www.tenable.com/)
 * [Teradata](https://www.teradata.com/)
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
