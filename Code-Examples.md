@@ -22,7 +22,7 @@ Subnet or Range Containment, Matching, and Comparing
 * [Select Addresses and Subnets within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Select Address Ranges Containing Arbitrary Address or Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-address-ranges-containing-arbitrary-address-or-subnet)
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
-* [Select IP Address Ranges Intersecting with Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-ip-address-ranges-intersecting-with-arbitrary-range)
+* [Select Address Ranges Intersecting with Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-ip-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 Subnetting and Other Subnet Operations
