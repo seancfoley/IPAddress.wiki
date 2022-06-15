@@ -870,7 +870,7 @@ This is similar to the previous example, although range intersection is not alwa
 
 Much like the previous example for CIDR blocks, one way is to simply iterate through the ranges.
 		
-We reuse the array of 28 ranges in the variable `ipRanges` from the second-previous example.
+We reuse the array of 28 ranges in the variable `ipRanges` from the [second-previous example](#select-address-ranges-containing-arbitrary-address-or-subnet).
 The range from 37.97.0.0 to 88.0.0.0 is this example's arbitrary range to check for intersection.
 ```java
 IPv4AddressSeqRange candidateRange = new IPAddressString("37.97.0.0").getAddress().toIPv4().
@@ -896,7 +896,7 @@ Once again, a more efficient option is to use a trie.
 This time, in order to use a trie, we must first convert each range to its associated spanning CIDR blocks.
 We can recover the original range from each by using an associative trie that maps each trie element to its originating ranges.
 		
-We created such a trie in the second-previous example.  It was populated from our example ranges using the trie's `remap` operation and stored in the variable `ipv4Trie`.  We can reuse that same trie here. 
+We created such a trie in the [second-previous example](#select-address-ranges-containing-arbitrary-address-or-subnet).  It was populated from our example ranges using the trie's `remap` operation and stored in the variable `ipv4Trie`.  We can reuse that same trie here. 
 
 To use the trie we must also split the candidate range into spanning blocks:
 ```java	
