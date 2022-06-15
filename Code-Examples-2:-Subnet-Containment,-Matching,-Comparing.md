@@ -680,7 +680,7 @@ One way is to use sequential ranges, iterating through each. This is O(n), where
 ```java
 IPAddressSeqRange ipRanges[] = new IPAddressSeqRange[ipRangeStrs.length];
 int i = 0;
-for(String strs[]: ipRangeStrs) {
+for(String strs[] : ipRangeStrs) {
 	IPAddress addr1 = new IPAddressString(strs[0]).getAddress();
 	IPAddress addr2 = new IPAddressString(strs[1]).getAddress();
 	IPAddressSeqRange rng = addr1.spanWithRange(addr2);
@@ -719,7 +719,7 @@ AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]> trie =
 	(AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]>) ipv4Trie;
 for(IPAddressSeqRange range : ipRanges) {
 	IPAddress blocks[] = range.spanWithPrefixBlocks();
-	for(IPAddress block: blocks) {
+	for(IPAddress block : blocks) {
 		trie.remap(block, 
 			existing -> {
 				// make the node point to the original range(s)
@@ -905,7 +905,7 @@ IPv4Address blocks[] = candidateRange.spanWithPrefixBlocks();
 For each such block we check for intersecting blocks in the trie.  
 ```java
 HashSet<IPAddressSeqRange> intersectingRanges = new HashSet<>();
-for(IPv4Address block: blocks) {
+for(IPv4Address block : blocks) {
 	AssociativeTrieNode<?, IPAddressSeqRange[]> containingBlocks, containedBlocks;
  	containingBlocks = ipv4Trie.elementsContaining(block);
 	containedBlocks = ipv4Trie.elementsContainedBy(block);
