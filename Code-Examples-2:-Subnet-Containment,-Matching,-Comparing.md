@@ -717,7 +717,7 @@ AssociativeAddressTrie<? extends IPAddress, IPAddressSeqRange[]> ipv4Trie =
 @SuppressWarnings("unchecked")
 AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]> trie = 
 	(AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]>) ipv4Trie;
-for(IPAddressSeqRange range: ipRanges) {
+for(IPAddressSeqRange range : ipRanges) {
 	IPAddress blocks[] = range.spanWithPrefixBlocks();
 	for(IPAddress block: blocks) {
 		trie.remap(block, 
@@ -750,7 +750,7 @@ AssociativeTrieNode<IPAddress, IPAddressSeqRange[]> trieNode = trie.elementsCont
 ArrayList<IPAddressSeqRange> result = new ArrayList<>();
 while(trieNode != null) {
 	IPAddressSeqRange ranges[] = trieNode.getValue();
-	for(IPAddressSeqRange range: ranges) {
+	for(IPAddressSeqRange range : ranges) {
 		result.add(range);
 	}
 	if(trieNode.getUpperSubNode() != null) {
@@ -916,7 +916,7 @@ for(IPv4Address block: blocks) {
 		nodeIterator = containingBlocks.containingFirstIterator(true);
 		while(nodeIterator.hasNext()) {
 			IPAddressSeqRange[] ranges = nodeIterator.next().getValue();
-			for(IPAddressSeqRange range: ranges) {
+			for(IPAddressSeqRange range : ranges) {
 				intersectingRanges.add(range);
 			}
 		}
@@ -926,7 +926,7 @@ for(IPv4Address block: blocks) {
 		nodeIterator = containedBlocks.containingFirstIterator(true);
 		while(nodeIterator.hasNext()) {
 			IPAddressSeqRange[] ranges = nodeIterator.next().getValue();
-			for(IPAddressSeqRange range: ranges) {
+			for(IPAddressSeqRange range : ranges) {
 				intersectingRanges.add(range);
 			}
 		}
