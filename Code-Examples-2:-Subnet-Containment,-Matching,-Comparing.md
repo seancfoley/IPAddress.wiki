@@ -826,14 +826,14 @@ One way is to simply iterate through the ranges:
 List<IPAddress> containing = new ArrayList<>();
 List<IPAddress> contained = new ArrayList<>();
 for(IPAddress block : blocks) {
-if(block.contains(candidate)) {
-				containing.add(block);
-			} else if(candidate.contains(block)) {
-				contained.add(block);
-			}
-		}
-		System.out.println("contained by " + containing);
-		System.out.println("contains " + contained);
+	if(block.contains(candidate)) {
+		containing.add(block);
+	} else if(candidate.contains(block)) {
+		contained.add(block);
+	}
+}
+System.out.println("contained by " + containing);
+System.out.println("contains " + contained);
 ```
 Output:
 ```
