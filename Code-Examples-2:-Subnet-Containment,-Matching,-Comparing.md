@@ -850,8 +850,9 @@ for(IPAddress block : blocks) {
 	ipv6AddressTrie.add(block.toIPv6());
 }
 
-TrieNode<? extends IPAddress> containingBlocks = ipv6AddressTrie.elementsContaining(candidate);
-TrieNode<? extends IPAddress> containedBlocks = ipv6AddressTrie.elementsContainedBy(candidate);
+TrieNode<? extends IPAddress> containingBlocks, containedBlocks;
+containingBlocks = ipv6AddressTrie.elementsContaining(candidate);
+containedBlocks = ipv6AddressTrie.elementsContainedBy(candidate);
 		
 System.out.println("contained by " + containingBlocks.asNewTrie().asSet());
 System.out.println("contains " + containedBlocks.asNewTrie().asSet());
