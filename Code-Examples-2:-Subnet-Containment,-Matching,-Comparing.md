@@ -6,6 +6,8 @@
 * [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Select Address Ranges Containing Arbitrary Address or Subnet](#select-address-ranges-containing-arbitrary-address-or-subnet)
+* [Select CIDR Blocks Intersecting with Arbitrary Block](#select-cidr-blocks-intersecting-with-arbitrary-block)
+* [Select IP Address Ranges Intersecting with Arbitrary Address Range](#select-ip-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 
@@ -650,15 +652,6 @@ The compact trie view is
 ```
 
 
-
-
-
-
-
-
-
-
-
 &#8203;
 ## Select Address Ranges Containing Arbitrary Address or Subnet
 
@@ -719,9 +712,11 @@ The following is an alternative algorithm, using a trie.  Each search is a const
 
 We convert each range to spanning blocks that can be added to an associative address trie, and map each block to the original range.
 ```java
-AssociativeAddressTrie<? extends IPAddress, IPAddressSeqRange[]> ipv4Trie = new IPv4AddressAssociativeTrie<IPAddressSeqRange[]>();
+AssociativeAddressTrie<? extends IPAddress, IPAddressSeqRange[]> ipv4Trie = 
+	new IPv4AddressAssociativeTrie<IPAddressSeqRange[]>();
 @SuppressWarnings("unchecked")
-AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]> trie = (AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]>) ipv4Trie;
+AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]> trie = 
+	(AssociativeAddressTrie<IPAddress, IPAddressSeqRange[]>) ipv4Trie;
 for(IPAddressSeqRange range: ipRanges) {
 	IPAddress blocks[] = range.spanWithPrefixBlocks();
 	for(IPAddress block: blocks) {
@@ -732,7 +727,8 @@ for(IPAddressSeqRange range: ipRanges) {
 					return new IPAddressSeqRange[]{range};
 				} else {
 					int length = existing.length;
-					IPAddressSeqRange newRanges[] = new IPAddressSeqRange[length + 1];
+					IPAddressSeqRange newRanges[] = 
+						new IPAddressSeqRange[length + 1];
 					System.arraycopy(existing, 0, newRanges, 0, existing.length);
 					newRanges[length] = range;
 					return newRanges;
@@ -770,6 +766,178 @@ Output:
 The trie has 421 blocks
 The 10 containing ranges are: [26.154.36.255 -> 192.250.200.250, 37.99.32.76 -> 141.101.231.182, 37.99.32.144 -> 185.148.82.122, 37.99.32.144 -> 194.59.250.237, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 82.200.127.52 -> 103.192.63.244, 62.109.3.240 -> 91.87.64.89, 88.250.248.235 -> 188.18.253.203, 88.250.248.235 -> 212.74.202.30]
 ```
+
+&#8203;
+## Select CIDR Blocks Intersecting with Arbitrary Block
+Given a lists of CIDR blocks and addresses, we find which ones intersect with a given subnet.
+With CIDR blocks, intersection means either containment or equality.
+In other words, if two blocks intersect, then they are either the same, or one is contained in the other.
+
+We start with some blocks and addresses:
+```java
+String ipv6BlockStrs[] = {
+	"2001:4860:4860::8888", 
+	"2001:4860:4860::/64", 
+	"2001:4860:4860::/96", 
+	"2001:4860:4860:0:1::/96", 
+	"2001:4860:4860::8844", 
+			
+	"2001:4801:7825:103:be76:4eff::/96",
+	"2001:4801:7825:103:be76:4efe::/96",
+	"2001:4801:7825:103:be76::/80",
+	"2001:4801:7825:103:be75::/80",
+	"2001:4801:7825:103:be77::/80",
+	"2001:4801:7825:103:be76:4eff:fe10:2e49",
+			
+	"2001:4800:780e:510:a8cf:392e:ff04:8982",
+	"2001:4800:7825:103:be76:4eff:fe10:2e49",
+	"2001:4800:7825:103:be76:4eff:fe10:2e48",
+	"2001:4800:7800::/40",
+	"2001:4800:7825::/40",
+	"2001:4800:7825:103::/64",
+	"2001:4800:780e:510::/64",
+	"2001:4800:780e:510:a8cf::/80",
+	"2001:4800:780e:510:a8ff::/80",
+	"2001:4800:7825:103:be76:4eff::/96",
+	"2001:4800:7825:103:be76:4efe::/96",
+	"2001:4800:7825:103:be76::/80",
+	"2001:4800:7825:103:ce76::/80",
+			
+	"2620:fe::fe", 
+	"2620:fe::9", 
+	"2620:119:35::/64", 
+	"2620:119:35::35", 
+	"2620:119:35::37", 
+	"2620:119:53::53",
+};
+		
+List<IPAddress> blocks = new ArrayList<>();
+for(String str : ipv6BlockStrs) {
+	blocks.add(new IPAddressString(str).getAddress());
+}
+```
+Our example block to check for intersection is 2001:4800:7825:103:be76:4000::/84
+```java
+IPv6Address candidate = new IPAddressString("2001:4800:7825:103:be76:4000::/84").
+	getAddress().toIPv6();		
+```
+One way is to simply iterate through the ranges:
+```java
+List<IPAddress> containing = new ArrayList<>();
+List<IPAddress> contained = new ArrayList<>();
+for(IPAddress block : blocks) {
+if(block.contains(candidate)) {
+				containing.add(block);
+			} else if(candidate.contains(block)) {
+				contained.add(block);
+			}
+		}
+		System.out.println("contained by " + containing);
+		System.out.println("contains " + contained);
+```
+Output:
+```
+contained by [2001:4800:7800::/40, 2001:4800:7825:103::/64, 2001:4800:7825:103:be76::/80]
+contains [2001:4800:7825:103:be76:4eff:fe10:2e49, 2001:4800:7825:103:be76:4eff:fe10:2e48, 2001:4800:7825:103:be76:4eff::/96, 2001:4800:7825:103:be76:4efe::/96]
+```
+Suppose you wanted to repeat this operation many times against the same set of blocks.
+Then comparing every block in the list, every time, is expensive, especially if the list is large or the check is repeated many times.
+In such cases a more efficient option is to use a trie.
+Create a trie with all the addresses, and use that to check for containment.
+```java
+IPv6AddressTrie ipv6AddressTrie = new IPv6AddressTrie();
+for(IPAddress block : blocks) {
+	ipv6AddressTrie.add(block.toIPv6());
+}
+
+TrieNode<? extends IPAddress> containingBlocks = ipv6AddressTrie.elementsContaining(candidate);
+TrieNode<? extends IPAddress> containedBlocks = ipv6AddressTrie.elementsContainedBy(candidate);
+		
+System.out.println("contained by " + containingBlocks.asNewTrie().asSet());
+System.out.println("contains " + containedBlocks.asNewTrie().asSet());
+```
+Output:
+```
+contained by [2001:4800:7825:103::/64, 2001:4800:7825:103:be76::/80, 2001:4800:7800::/40]
+contains [2001:4800:7825:103:be76:4efe::/96, 2001:4800:7825:103:be76:4eff::/96, 2001:4800:7825:103:be76:4eff:fe10:2e48, 2001:4800:7825:103:be76:4eff:fe10:2e49]
+```
+
+&#8203;
+## Select IP Address Ranges Intersecting with Arbitrary Range
+Given a lists of sequential address ranges, we find which ones intersect with a given range.
+This is similar to the previous example, although range intersection is not always containment, as is the case with CIDR blocks.
+
+Much like the previous example for CIDR blocks, one way is to simply iterate through the ranges.
+		
+We reuse the array of 28 ranges in the variable `ipRanges` from the second-previous example.
+The range from 37.97.0.0 to 88.0.0.0 is this example's arbitrary range to check for intersection.
+```java
+IPv4AddressSeqRange candidateRange = new IPAddressString("37.97.0.0").getAddress().toIPv4().
+	spanWithRange(new IPAddressString("88.0.0.0").getAddress().toIPv4());
+		
+HashSet<IPAddressSeqRange> intersectingRanges = new HashSet<>();
+for(IPAddressSeqRange range : ipRanges) {
+	if(range.intersect(candidateRange) != null) {
+		intersectingRanges.add(range);
+	}
+}
+		
+System.out.println("intersects: " + intersectingRanges);
+```
+Output:
+```
+intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.109.3.240 -> 91.87.64.89, 62.109.11.226 -> 62.192.232.40, 26.154.36.255 -> 192.250.200.250, 37.99.32.144 -> 185.148.82.122, 37.99.32.76 -> 141.101.231.182, 82.200.127.52 -> 103.192.63.244, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 37.99.32.144 -> 194.59.250.237]
+```
+Much like the previous example, when you need to repeat this operation many times against the same list of ranges,
+and that list of ranges may be large, then comparing with each and every range in the list is expensive.
+Once again, a more efficient option is to use a trie.
+		
+This time, in order to use a trie, we must first convert each range to its associated spanning CIDR blocks.
+We can recover the original range from each by using an associative trie that maps each trie element to its originating ranges.
+		
+We created such a trie in the second-previous example.  It was populated from our example ranges using the trie's `remap` operation and stored in the variable `ipv4Trie`.  We can reuse that same trie here. 
+
+To use the trie we must also split the candidate range into spanning blocks:
+```java	
+IPv4Address blocks[] = candidateRange.spanWithPrefixBlocks();
+```		
+For each such block we check for intersecting blocks in the trie.  
+```java
+HashSet<IPAddressSeqRange> intersectingRanges = new HashSet<>();
+for(IPv4Address block: blocks) {
+	AssociativeTrieNode<?, IPAddressSeqRange[]> containingBlocks, containedBlocks;
+ 	containingBlocks = ipv4Trie.elementsContaining(block);
+	containedBlocks = ipv4Trie.elementsContainedBy(block);
+			
+	// We must map these intersecting blocks back to their original ranges.
+	Iterator<? extends AssociativeTrieNode<?, IPAddressSeqRange[]>> nodeIterator;
+	if(containingBlocks != null) {
+		nodeIterator = containingBlocks.containingFirstIterator(true);
+		while(nodeIterator.hasNext()) {
+			IPAddressSeqRange[] ranges = nodeIterator.next().getValue();
+			for(IPAddressSeqRange range: ranges) {
+				intersectingRanges.add(range);
+			}
+		}
+	}
+
+	if(containedBlocks != null) {
+		nodeIterator = containedBlocks.containingFirstIterator(true);
+		while(nodeIterator.hasNext()) {
+			IPAddressSeqRange[] ranges = nodeIterator.next().getValue();
+			for(IPAddressSeqRange range: ranges) {
+				intersectingRanges.add(range);
+			}
+		}
+	}
+}
+
+System.out.println("intersects: " + intersectingRanges);
+```
+Output:
+```java
+intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.109.3.240 -> 91.87.64.89, 62.109.11.226 -> 62.192.232.40, 26.154.36.255 -> 192.250.200.250, 37.99.32.144 -> 185.148.82.122, 37.99.32.76 -> 141.101.231.182, 82.200.127.52 -> 103.192.63.244, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 37.99.32.144 -> 194.59.250.237]
+```	
 
 &#8203;
 ## Look up Associated IP Address Data by Containing Subnet or Matching Address
