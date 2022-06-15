@@ -6,7 +6,7 @@
 * [Longest Prefix Match](#longest-prefix-match)
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Select Address Ranges Containing Arbitrary Address or Subnet](#select-address-ranges-containing-arbitrary-address-or-subnet)
-* [Select CIDR Blocks Intersecting with Arbitrary Block](#select-cidr-blocks-intersecting-with-arbitrary-block)
+* [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
 * [Select IP Address Ranges Intersecting with Arbitrary Address Range](#select-ip-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
@@ -768,7 +768,7 @@ The 10 containing ranges are: [26.154.36.255 -> 192.250.200.250, 37.99.32.76 -> 
 ```
 
 &#8203;
-## Select CIDR Blocks Intersecting with Arbitrary Block
+## Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block
 Given a lists of CIDR blocks and addresses, we find which ones intersect with a given subnet.
 With CIDR blocks, intersection means either containment or equality.
 In other words, if two blocks intersect, then they are either the same, or one is contained in the other.
