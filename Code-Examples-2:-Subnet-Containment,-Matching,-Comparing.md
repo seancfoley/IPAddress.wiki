@@ -7,7 +7,7 @@
 * [Select Addresses and Subnets within Arbitrary Address Range](#select-addresses-and-subnets-within-arbitrary-address-range)
 * [Select Address Ranges Containing Arbitrary Address or Subnet](#select-address-ranges-containing-arbitrary-address-or-subnet)
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
-* [Select IP Address Ranges Intersecting with Arbitrary Address Range](#select-ip-address-ranges-intersecting-with-arbitrary-range)
+* [Select Address Ranges Intersecting with Arbitrary Address Range](#select-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 
 
@@ -863,7 +863,7 @@ contains [2001:4800:7825:103:be76:4efe::/96, 2001:4800:7825:103:be76:4eff::/96, 
 ```
 
 &#8203;
-## Select IP Address Ranges Intersecting with Arbitrary Range
+## Select Address Ranges Intersecting with Arbitrary Range
 Given a lists of sequential address ranges, we find which ones intersect with a given range.
 This is similar to the previous example, although range intersection is not always containment, as is the case with CIDR blocks.
 
