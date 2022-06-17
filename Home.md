@@ -3,7 +3,7 @@
 * [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
 ## Users
-From [Maven Central](https://search.maven.org/search?q=ipaddress) the library has over 160,000 downloads from over 40,000 unique IP addresses monthly.  Proud to be a part of five of the most influential Apache projects today, and a part of so many leading projects and products, large and small.
+From [Maven Central](https://search.maven.org/search?q=ipaddress) the library has over 160,000 downloads from over 40,000 unique IP addresses monthly.  IPAddress is a part of five of the most influential Apache projects today, and a part of many leading projects and products, large and small.
 
 This is a list of some of the many users (some in [Maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
 * [3D City DB](https://www.3dcitydb.org/)
