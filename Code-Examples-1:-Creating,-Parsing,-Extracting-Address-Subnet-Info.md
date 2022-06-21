@@ -130,7 +130,7 @@ Output:
     zero host count of 1.2.0.0/16 is 1
     count of 1.2.3.4/16 is 1
 
-**Or parse separately from the prefix length:**
+**Or parse separately from the prefix length using getHostAddress() or toHostAddress():**
 ```java
 parseHostAddress("1.2.0.0/16");
 parseHostAddress("1.2.3.4/16");
