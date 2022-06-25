@@ -769,7 +769,7 @@ The 10 containing ranges are: [26.154.36.255 -> 192.250.200.250, 37.99.32.76 -> 
 
 &#8203;
 ## Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block
-Given a lists of CIDR blocks and addresses, we find which ones intersect with a given subnet.
+Given a list of CIDR blocks and addresses, we find which ones intersect with a given subnet.
 With CIDR blocks, intersection means either containment or equality.
 In other words, if two blocks intersect, then they are either the same, or one is contained in the other.
 
@@ -865,7 +865,7 @@ contains [2001:4800:7825:103:be76:4efe::/96, 2001:4800:7825:103:be76:4eff::/96, 
 
 &#8203;
 ## Select Address Ranges Intersecting with Arbitrary Range
-Given a lists of sequential address ranges, we find which ones intersect with a given range.
+Given a list of sequential address ranges, we find which ones intersect with a given range.
 This is similar to the previous example, although range intersection is not always containment, as is the case with CIDR blocks.
 
 Much like the previous example for CIDR blocks, one way is to simply iterate through the ranges.
