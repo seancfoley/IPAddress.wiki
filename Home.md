@@ -44,6 +44,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Embrace](https://embrace.io/) Android SDK
 * [Ericsson](https://www.ericsson.com)
 * [Esnet](https://software.es.net/)
+* [ESUP-Portail](https://www.esup-portail.org/)
 * [Evernote](https://yinxiang.com/)
 * [Exabeam](https://www.exabeam.com/) Cloud Connectors
 * [F-Secure](https://f-secure.com/)
