@@ -36,7 +36,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [DI2E](https://www.di2e.net/)
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
-* [Dell EMC](https://www.dellemc.com/)
+* [Dell](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
 * [Ecotel](https://www.ecotel.de/)
