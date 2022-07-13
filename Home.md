@@ -29,6 +29,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
 * [Casbin](https://casbin.org/) JCasbin Authorization Library
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
+* [Cisco](https://www.cisco.com/)
 * [Citibank](https://www.citi.com/)
 * [cloudimed](https://cloudimed.pl/)
 * [Coc Coc](https://coccoc.com/)
