@@ -105,6 +105,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Tabnine](https://www.tabnine.com/)
 * [Tenable](https://www.tenable.com/)
 * [Teradata](https://www.teradata.com/)
+* [TinyRadius](https://sourceforge.net/projects/tinyradius/)
 * [TNG](https://www.tngtech.com/en/index.html)
 * [VMware](https://www.vmware.com/)
 * [VinylDNS](http://vinyldns.io/)
