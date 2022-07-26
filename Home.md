@@ -101,6 +101,8 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Screenovate](https://www.screenovate.com/)
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
+* [Spotify](https://open.spotify.com/)
+* [Sky](https://www.skygroup.sky/)
 * [Stryker Project](https://zalex.dev/stryker/)
 * [Tabnine](https://www.tabnine.com/)
 * [Tenable](https://www.tenable.com/)
