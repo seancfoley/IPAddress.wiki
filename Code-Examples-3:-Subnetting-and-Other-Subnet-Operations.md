@@ -54,9 +54,12 @@ You can use `withoutPrefixLength()` to remove the prefix length from all iterate
 IPAddress subnet = new IPAddressString("1.186.0.1/15").getAddress().
 	toPrefixBlock().withoutPrefixLength();
 Iterator<? extends IPAddress> iterator = subnet.iterator();
-for(int i = 0; i < 4 && iterator.hasNext(); i++) {
+int listNum = 4;
+for(int i = 0; i < listNum && iterator.hasNext(); i++) {
 	System.out.println(iterator.next());
 }
+System.out.println(subnet.getCount().subtract(BigInteger.valueOf(listNum)) + 
+	" more addresses...");
 ```
 Output:
 ```
@@ -64,6 +67,7 @@ Output:
 1.186.0.1
 1.186.0.2
 1.186.0.3
+131068 more addresses...
 ```
 
 &#8203;
