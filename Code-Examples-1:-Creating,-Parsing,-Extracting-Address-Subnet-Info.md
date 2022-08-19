@@ -4,6 +4,7 @@
 * [Parse Socket Address](#parse-socket-address)
 * [Convert to/from byte[], int, BigInteger or InetAddress](#convert-tofrom-bytes-int-biginteger-or-inetaddress)
 * [Get Prefix Length, Network Mask, Network Address, Version, Subnet Size and Segments from CIDR Address or Subnet](#get-prefix-length-network-mask-network-address-version-subnet-size-and-segments-from-CIDR-address-or-subnet)
+* [Apply Masks and Prefix Lengths](#apply-masks-and-prefix-lengths)
 * [Check if Multicast](#check-if-multicast)
 * [Control Parsing of IP Addresses with Fewer Segments than Standard](#control-parsing-of-ip-addresses-with-fewer-segments-than-standard)
 
@@ -374,6 +375,73 @@ Output:
     mask with prefix: ffff:ffff:ffff:ffff::/64
     mask: ffff:ffff:ffff:ffff::
     network address: 2001:db8:abcd:12::
+
+
+&#8203;
+## Apply Masks and Prefix Lengths
+
+Starting with a mask string we can convert directly to a prefix length:
+```java
+String maskStr = "255.255.255.0";
+IPAddress mask = new IPAddressString(maskStr).getAddress();
+Integer prefixLen =  mask.getBlockMaskPrefixLength(true);
+System.out.println(maskStr + " is the network mask for prefix length " + prefixLen);
+```
+Output:
+```
+255.255.255.0 is the network mask for prefix length 24
+```
+Or we can parse addresses paired with masks, which converts the mask to a prefix length and pairs it with the address:
+```java
+String addrStr = "1.2.3.4";
+String fullAddrStr = addrStr + IPAddress.PREFIX_LEN_SEPARATOR + maskStr;
+IPAddress addr = new IPAddressString(fullAddrStr).getAddress();
+prefixLen = addr.getPrefixLength();
+System.out.println(fullAddrStr + " parsed as " + addr + " has prefix length " + prefixLen);
+```
+Output:
+```
+1.2.3.4/255.255.255.0 parsed as 1.2.3.4/24 has prefix length 24
+```
+We can obtain the enclosing block, the network for that mask:
+```java
+IPAddress block = addr.toPrefixBlock();
+IPAddress blockNoPrefix = block.withoutPrefixLength();
+System.out.println("Enclosing block is " + block + ", without prefix length it is " + blockNoPrefix);
+```
+Output:
+```
+Enclosing block is 1.2.3.0/24, without prefix length it is 1.2.3.*
+```
+In the reverse direction, we can obtain a mask corresponding to the prefix length:
+```java
+IPAddress networkMaskAgain = IPv4Address.defaultIpv4Network().
+	getNetworkMask(prefixLen).withoutPrefixLength();
+System.out.println("Mask for prefix length " + prefixLen + " is " + networkMaskAgain);
+```
+Output:
+```
+Mask for prefix length 24 is 255.255.255.0
+```
+And we can apply that network mask to an address:
+```java
+IPAddress ipAddr = new IPAddressString(addrStr).getAddress();
+IPAddress masked = ipAddr.mask(mask);
+System.out.println(ipAddr + " masked by " + mask + " is " + masked);
+```
+Output:
+```
+1.2.3.4 masked by 255.255.255.0 is 1.2.3.0
+```
+Or we can zero-out the host with the prefix length:
+```java
+IPAddress zeroHost = ipAddr.toZeroHost(prefixLen);
+System.out.println(ipAddr + " with zero host for prefix length " + prefixLen + " is " + zeroHost);
+```
+Output:
+```
+1.2.3.4 with zero host for prefix length 24 is 1.2.3.0
+```
 
 
 &#8203;
