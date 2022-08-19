@@ -444,7 +444,8 @@ Output:
 ```
 Or simply pair the prefix length with the address
 ```java
-addr = ipAddr.setPrefixLength(prefixLen, false /* no zeroing bits */, false /* no zero-host block conversion */);
+addr = ipAddr.setPrefixLength(prefixLen, false /* no zeroing bits */, 
+	false /* no zero-host block conversion */);
 System.out.println(ipAddr + " with prefix length " + prefixLen + " is " + addr);
 ```
 Output:
