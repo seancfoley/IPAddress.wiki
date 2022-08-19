@@ -8,6 +8,7 @@ From [Maven Central](https://search.maven.org/search?q=ipaddress) the library ha
 This is a list of some of the many users (some in [Maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages)) of this library:
 * [3D City DB](https://www.3dcitydb.org/)
 * [Absolute](https://www.absolute.com/)
+* [AdoptOpenJDK](https://adoptopenjdk.net/) IcedTeaWeb
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
@@ -42,6 +43,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
 * [Ecotel](https://www.ecotel.de/)
+* [ecovaci](https://github.com/ecovaci) winfoom
 * [Edgeness](https://edgeness.leeds.ac.uk/) onos
 * [Embrace](https://embrace.io/) Android SDK
 * [Ericsson](https://www.ericsson.com)
@@ -52,9 +54,10 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [F-Secure](https://f-secure.com/)
 * [FairEmail](https://email.faircode.eu/)
 * [FD.io](https://fd.io/) Lisp2vpp
+* [FizzGate](http://www.fizzgate.com/) Fizz Gateway
 * [Fortinet](https://www.fortinet.com/)
 * [Google](https://about.google/)
-* [Huawei](https://www.huawei.com/)
+* [Huawei](https://www.huawei.com/) futurewei alcor
 * [Hulu](https://www.hulu.com/)
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
 * [IBM](https://www.ibm.com/)
