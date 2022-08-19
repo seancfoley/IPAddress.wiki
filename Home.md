@@ -23,6 +23,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Aternity](https://www.aternity.com/)
 * [Atlas](https://atlas-iac.com/)
 * [Atlassian](https://www.atlassian.com/)
+* [BanManagement](https://banmanagement.com/) BanManager
 * [Basenet](https://www.basenet.us/)
 * [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
 * [Broadcom](https://www.broadcom.com/)
@@ -76,6 +77,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
 * [Nube iO](http://nube-io.com/)
+* [Open Distro](https://opendistro.github.io/)
 * [Open Networking Foundation](http://opennetworking.org) onos open network operating system
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
@@ -91,6 +93,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [ReDBox](https://www.redboxresearchdata.com.au/)
 * [ResCarta](https://rescarta.org/) SDK
 * [Resolution](https://www.resolution.de/)
+* [RethinkDNS](https://rethinkdns.com/) Rethink App
 * [REWE digital](https://www.rewe-digital.com/)
 * [Rudder](https://www.rudder.io/)
 * [Samsung](https://www.samsung.com/)
