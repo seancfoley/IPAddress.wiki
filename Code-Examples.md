@@ -51,7 +51,7 @@ Converting to/from Other Formats
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
 
-<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1">
-<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2">
-<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3">
-<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4">
+<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Extracting-Address-Subnet-Info">
+<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing">
+<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations">
+<link rel="preload" href="https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats">
