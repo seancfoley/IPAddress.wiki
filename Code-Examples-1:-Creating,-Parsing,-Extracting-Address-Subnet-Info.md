@@ -380,7 +380,7 @@ Output:
 &#8203;
 ## Apply Masks and Prefix Lengths
 
-Starting with a mask string we can convert directly to a prefix length:
+Starting with a mask string, we convert directly to a prefix length:
 ```java
 String maskStr = "255.255.255.0";
 IPAddress mask = new IPAddressString(maskStr).getAddress();
@@ -403,7 +403,7 @@ Output:
 ```
 1.2.3.4/255.255.255.0 parsed as 1.2.3.4/24 has prefix length 24
 ```
-We can obtain the enclosing block, the network for that mask:
+We obtain the enclosing block, the network for that mask:
 ```java
 IPAddress block = addr.toPrefixBlock();
 IPAddress blockNoPrefix = block.withoutPrefixLength();
@@ -433,7 +433,7 @@ Output:
 ```
 1.2.3.4 masked by 255.255.255.0 is 1.2.3.0
 ```
-Or we can zero-out the host with the prefix length:
+Equivalently, we can zero-out the host with the prefix length:
 ```java
 IPAddress zeroHost = ipAddr.toZeroHost(prefixLen);
 System.out.println(ipAddr + " with zero host for prefix length " + prefixLen + " is " + zeroHost);
@@ -442,7 +442,7 @@ Output:
 ```
 1.2.3.4 with zero host for prefix length 24 is 1.2.3.0
 ```
-Or simply pair the prefix length with the address:
+Or we can simply pair the prefix length with the address:
 ```java
 addr = ipAddr.setPrefixLength(prefixLen, false /* no zeroing bits */, 
 	false /* no zero-host block conversion */);
