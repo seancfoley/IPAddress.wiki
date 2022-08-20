@@ -407,7 +407,8 @@ We obtain the enclosing block, the network for that mask:
 ```java
 IPAddress block = addr.toPrefixBlock();
 IPAddress blockNoPrefix = block.withoutPrefixLength();
-System.out.println("Enclosing block is " + block + ", without prefix length it is " + blockNoPrefix);
+System.out.println("Enclosing block is " + block + ", without prefix length it is " + 
+	blockNoPrefix);
 ```
 Output:
 ```
@@ -436,7 +437,8 @@ Output:
 Equivalently, we can zero-out the host with the prefix length:
 ```java
 IPAddress zeroHost = ipAddr.toZeroHost(prefixLen);
-System.out.println(ipAddr + " with zero host for prefix length " + prefixLen + " is " + zeroHost);
+System.out.println(ipAddr + " with zero host for prefix length " + prefixLen +
+	" is " + zeroHost);
 ```
 Output:
 ```
@@ -526,7 +528,8 @@ address: 23.23.0.43
 Host names:
 ```java
 HostNameParameters hostParams = new HostNameParameters.Builder().
-	getAddressOptionsBuilder().allow_inet_aton(false).getParentBuilder().toParams();
+	getAddressOptionsBuilder().allow_inet_aton(false).
+	getParentBuilder().toParams();
 String str = "23.23.43";
 
 // do not allow it this time
