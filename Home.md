@@ -102,6 +102,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
 * [SET](https://set-sas.fr/)
+* [Siemens](https://www.siemens.com/)
 * [Silver Peak](https://www.silver-peak.com/)
 * [Simplexi](https://www.simplexi.co/)
 * [Screenovate](https://www.screenovate.com/)
