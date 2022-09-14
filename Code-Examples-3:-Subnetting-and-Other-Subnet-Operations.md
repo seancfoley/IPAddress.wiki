@@ -8,6 +8,7 @@
 * [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
+* [Variable Length Subnetting](#variable-length-subnetting)
 * [From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range](#from-start-and-end-address-get-a-minimal-list-of-spanning-subnets-each-with-segments-either-single-valued-or-full-range)
 
 &#8203;
@@ -471,6 +472,199 @@ converted to prefix blocks: [192.0.10.0/32, 192.0.10.2/31, 192.0.10.4/30, 192.0.
 Removing 192.0.10.2/31 from 192.0.10.0/28 results in: [192.0.10.0/31, 192.0.10.4-12/30]
 converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 ```
+
+&#8203;
+## Variable Length Subnetting
+In this example is code that can produce the subnetting shown in some online examples of subnetting, [here](https://study-ccna.com/variable-length-subnet-mask-vlsm/) and [here](https://www.cisco.com/c/dam/en_us/training-events/netacad/demos/CCNA3v3Demo/PDF/lab_1_1_4.pdf) as well as the calculator shown [here](https://subnettingpractice.com/vlsm.html).
+
+We have a number of groups of hosts, each group to be allocated a subnet.  We will represent each host group with the `HostGroup` class, and each resulting subnet allocation with the `Allocation` class:
+```java
+class HostGroup {
+	String name;
+	int count;
+		
+	HostGroup(String name, int count) {
+		this.name = name;
+		this.count = count;
+	}
+		
+	@Override
+	public String toString() {
+		return name + " of size " + count;
+	}
+}
+	
+class Allocation {
+	HostGroup hostGroup;
+	IPAddress subnet;
+		
+	Allocation(HostGroup group, IPAddress subnet) {
+		this.hostGroup = group;
+		this.subnet = subnet;
+	}
+		
+	@Override
+	public String toString() {
+		return hostGroup + " from " + subnet;
+	}
+}
+```
+We start with one or more CIDR blocks of adequate size for the subnetting, the `availableBlocks` list.  Throughout, the `availableBlocks` list will maintain the list of available CIDR prefix block subnets, sorted by block size from smallest to largest.  We want the smallest in the list first because it is more efficient to try to allocate from smaller blocks first, using the smallest block that can fit the number of required hosts.  
+
+After we are done, each allocation will have an assigned CIDR block subnet for its host group, and the `availableBlocks` list will have the unused CIDR blocks that can be used for additional host groups at a future time.
+
+The host groups list is also sorted by size, but instead by largest groups first.  We will allocate a subnet for each host group in turn.
+```java
+static void allocateHosts(String availableBlockStrs[], HostGroup toAllocate[], int reservedPerBlock) {
+	try {
+		List<IPAddress> unusedBlocks = new ArrayList<>();
+		for(String blockStr : availableBlockStrs) {
+			IPAddress block = new IPAddressString(blockStr).toAddress();
+			if(!block.isSinglePrefixBlock()) {
+				throw new IncompatibleAddressException("not a single CIDR subnet");
+			}
+			unusedBlocks.add(block);
+		}
+		Allocation allocs[] = allocate(unusedBlocks, toAllocate, reservedPerBlock);
+		System.out.println("\nallocated subnets:\n" + Arrays.asList(allocs));
+		System.out.println("remaining unused blocks:\n" + unusedBlocks);
+	} catch(InsufficientAddressSpaceException e) {
+		System.out.println("unable to allocate: insufficient space");
+	} catch(AddressStringException | IncompatibleAddressException e) {
+		System.out.println("unable to allocate: " + e);
+	}
+}
+
+class InsufficientAddressSpaceException extends Exception {}
+
+static Allocation[] allocate(
+	List<IPAddress> availableBlocks,
+	HostGroup toAllocate[],
+	int reservedPerBlock) throws InsufficientAddressSpaceException { 
+	Arrays.sort(toAllocate, new Comparator<HostGroup>() {
+		@Override
+		public int compare(HostGroup one, HostGroup two) {
+			return two.count - one.count;
+		}
+	});
+	availableBlocks.sort(new Comparator<IPAddress>() {
+		@Override
+		public int compare(IPAddress one, IPAddress two) {
+			return two.getPrefixLength().compareTo(one.getPrefixLength());
+		}
+	});
+	Allocation allocated[] = new Allocation[toAllocate.length];
+	for(int i = 0; i < allocated.length; i++) { // allocate each group
+		HostGroup group = toAllocate[i];
+		allocated[i] = new Allocation(group, assign(availableBlocks, group, reservedPerBlock));
+	}
+	return allocated;
+}
+```
+We iterate through the available blocks until we find one large enough, a subnet whose address count matches or exceeds the required number.  Each subnet may have a number of reserved addresses, which for IPv4 may include the network and broadcast addresses, so the subnet size must match or exceed the total of required hosts and reserved addresses.  The selected block will be partitioned so that we do not waste address space.
+```java
+static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int reserved) 
+		throws InsufficientAddressSpaceException {
+	for(int i = 0; i < availableBlocks.size(); i++) {
+		BigInteger requiredSize = BigInteger.valueOf(group.count + reserved);
+		IPAddress candidate = availableBlocks.get(i);
+		if(candidate.getCount().compareTo(requiredSize) < 0) {
+			continue; // candidate not big enough
+		}
+			
+		// remove the partitioned block from the list
+		availableBlocks.remove(i);
+						
+		// use the candidate for the allocation
+		return partition(candidate, group, reserved, availableBlocks, i);
+	}
+	throw new InsufficientAddressSpaceException();
+}
+```
+To partition the selected block, we calculate the prefix bit-length for the required block size.  Then we iterate through the equal-sized blocks of that bit-length, keeping the first for the host group, and returning the remaining blocks for insertion back into the list of available blocks.
+```go
+static IPAddress partition(IPAddress block, HostGroup group, int reserved, List<IPAddress> availableBlocks, int listIndex) {
+	int sizeRequired = group.count + reserved;
+	if(sizeRequired < 0) { // check for overflow
+		throw new IllegalArgumentException();
+	}
+		
+	// bitsRequired is the ceiling of log base 2 of the size required
+	int bitsRequired = Integer.SIZE - Integer.numberOfLeadingZeros(sizeRequired - 1);
+	int newPrefixLen = block.getBitCount() - bitsRequired;
+	if(block.getPrefixLength().intValue() < newPrefixLen) {
+		Iterator<? extends IPAddress> iterator = block.prefixBlockIterator(newPrefixLen);
+		IPAddress allocated = iterator.next();
+			
+		// insert unused blocks of equal size back into the list, maintaining sorted order
+		for(; listIndex > 0; listIndex--) {
+			if(availableBlocks.get(listIndex-1).getPrefixLength().intValue() >= allocated.getPrefixLength()) {
+				break;
+			}
+		}
+		int iteratorCount = block.getPrefixCount(newPrefixLen).intValue();
+		int unusedCount = iteratorCount - 1;
+		availableBlocks.addAll(Collections.nCopies(unusedCount, null));
+		int j = availableBlocks.size() - 1;
+		int k = j - unusedCount;
+		for(; k >= listIndex; j--, k--) {
+			availableBlocks.set(j, availableBlocks.get(k));
+		}
+		for(int l = 0; l < unusedCount; l++) {
+			availableBlocks.set(++k, iterator.next());
+		}
+		return allocated;
+	}
+	return block;
+}
+```
+Now we are ready to run the code with a couple of examples.  In the [first example from Study-CCNA.com](https://study-ccna.com/variable-length-subnet-mask-vlsm/) we have 5 host groups (of host group sizes 50, 30, 20, 2, 2, and 2) to assign from the single block `192.168.10.0/24`.
+```java
+int adjustment = 2; // we do not use the network or broadcast address from each IPv4 subnet
+		allocateHosts(
+			new String[]{
+				"192.168.10.0/24"
+			},
+			new HostGroup[]{
+				new HostGroup("HQ LAN", 50),
+				new HostGroup("BRANCH 1", 30),
+				new HostGroup("BRANCH 2", 20),
+				new HostGroup("WAN 1", 2),
+				new HostGroup("WAN 2", 2),
+				new HostGroup("WAN 3", 2),
+			},
+			adjustment);
+```
+Output:
+```
+allocated subnets:
+ [HQ LAN of size 50 from 192.168.10.0/26, BRANCH 1 of size 30 from 192.168.10.64/27, BRANCH 2 of size 20 from 192.168.10.96/27, WAN 1 of size 2 from 192.168.10.128/30, WAN 2 of size 2 from 192.168.10.132/30, WAN 3 of size 2 from 192.168.10.136/30]
+remaining unused blocks:
+ [192.168.10.140/30, 192.168.10.144/30, 192.168.10.148/30, 192.168.10.152/30, 192.168.10.156/30, 192.168.10.160/30, 192.168.10.164/30, 192.168.10.168/30, 192.168.10.172/30, 192.168.10.176/30, 192.168.10.180/30, 192.168.10.184/30, 192.168.10.188/30, 192.168.10.192/26]
+```
+In the [second example from Cisco](https://www.cisco.com/c/dam/en_us/training-events/netacad/demos/CCNA3v3Demo/PDF/lab_1_1_4.pdf) we have 4 host groups (of host group sizes 60, 12, 12, and 28) to assign from the same example block `192.168.10.0/24`.
+```java
+allocateHosts(
+	new String[]{
+		"192.168.10.0/24",
+	},
+	new HostGroup[]{
+		new HostGroup("Perth", 60),
+		new HostGroup("Sydney", 12),
+		new HostGroup("Singapore", 12),
+		new HostGroup("Kuala Lumpur", 28),
+	},
+	adjustment); // same as before to reserve the network and broadcast IPv4 addresses
+```
+Output:
+```
+allocated subnets:
+ [Perth of size 60 from 192.168.10.0/26, Kuala Lumpur of size 28 from 192.168.10.64/27, Sydney of size 12 from 192.168.10.96/28, Singapore of size 12 from 192.168.10.112/28]
+remaining unused blocks:
+ [192.168.10.128/26, 192.168.10.192/26]
+```
+Also note that this code works equally well with IPv6, although with IPv6 the address space is much larger, and thus splitting up the blocks efficiently may result in a large number of unused blocks.  Using variable length prefixes for efficiency is typically not as important with IPv6.
+
 &#8203;
 ## From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range
 Given an address range, we can first split into a minimal list of sequential blocks.  From there, we can split them further so that no segment in the final list is neither single-valued nor full-range.  As in many examples, this code works for both IPv4 and IPv6.
