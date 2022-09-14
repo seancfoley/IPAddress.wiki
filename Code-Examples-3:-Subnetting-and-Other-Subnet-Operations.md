@@ -581,7 +581,7 @@ static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int re
 	throw new InsufficientAddressSpaceException();
 }
 ```
-To partition the selected block, we calculate the prefix bit-length for the required block size.  Then we iterate through the equal-sized blocks of that prefix length, keeping the first for the host group, and returning the remaining blocks for insertion back into the list of available blocks.
+To partition the selected block, we calculate the prefix bit-length for the required block size.  If that prefix length is larger than that of the selected block, we then iterate through the equal-sized blocks of that prefix length, keeping the first block for the host group, and inserting the remaining blocks into the list of available blocks.
 ```go
 static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 		List<IPAddress> availableBlocks, int listIndex) {
@@ -598,12 +598,16 @@ static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 		IPAddress allocated = iterator.next();
 			
 		// insert unused blocks of equal size back into the list, maintaining sorted order
+
+		// find the insertion index
 		for(; listIndex > 0; listIndex--) {
 			if(availableBlocks.get(listIndex-1).getPrefixLength().intValue()
 					>= allocated.getPrefixLength()) {
 				break;
 			}
 		}
+
+		// make space in the list
 		int iteratorCount = block.getPrefixCount(newPrefixLen).intValue();
 		int unusedCount = iteratorCount - 1;
 		availableBlocks.addAll(Collections.nCopies(unusedCount, null));
@@ -612,9 +616,12 @@ static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 		for(; k >= listIndex; j--, k--) {
 			availableBlocks.set(j, availableBlocks.get(k));
 		}
+
+		// add the unused blocks to the list
 		for(int l = 0; l < unusedCount; l++) {
 			availableBlocks.set(++k, iterator.next());
 		}
+
 		return allocated;
 	}
 	return block;
