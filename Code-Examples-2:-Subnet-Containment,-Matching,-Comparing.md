@@ -745,7 +745,8 @@ We look up the trie elements containing the address `88.255.1.1`.  This is a con
 
 From each containing block trie element, we get the associated ranges:
 ```java
-AssociativeTrieNode<IPAddress, IPAddressSeqRange[]> trieNode = trie.elementsContaining(addrToCheck);
+AssociativeTrieNode<IPAddress, IPAddressSeqRange[]> trieNode = 
+	trie.elementsContaining(addrToCheck);
 
 // ElementsContaining returns a linked list in trie form of containing blocks.
 // The mapped values of each in the list are the containing ranges.
@@ -989,7 +990,8 @@ static IPv4Address getAddr(String addrStr) {
 
 static void addToTrie(IPv4AddressAssociativeTrie<Info> trie, String entry) {
 	int index = entry.indexOf(':');
-	trie.put(getAddr(entry.substring(index + 1)), new Info(entry.substring(0, index)));
+	trie.put(getAddr(entry.substring(index + 1)),
+		new Info(entry.substring(0, index)));
 }
 
 IPv4AddressAssociativeTrie<Info> trie = new IPv4AddressAssociativeTrie<>();
