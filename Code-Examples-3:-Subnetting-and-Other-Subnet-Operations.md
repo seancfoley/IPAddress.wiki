@@ -617,7 +617,7 @@ static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 			availableBlocks.set(j, availableBlocks.get(k));
 		}
 
-		// add the unused blocks to the list
+		// put the unused blocks in the list
 		for(int l = 0; l < unusedCount; l++) {
 			availableBlocks.set(++k, iterator.next());
 		}
