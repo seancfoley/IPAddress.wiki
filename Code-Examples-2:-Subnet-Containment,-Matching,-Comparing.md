@@ -691,7 +691,8 @@ IPAddress addrToCheck = new IPAddressString("88.255.1.1").getAddress();
 int counter = 0;
 for(IPAddressSeqRange range : ipRanges) {
 	if(range.contains(addrToCheck)) {
-		System.out.println("range " + ++counter + " " + range + " contains " + addrToCheck);
+		System.out.println("range " + ++counter + " " + range +
+ 			" contains " + addrToCheck);
 	}
 }
 ```
@@ -729,7 +730,8 @@ for(IPAddressSeqRange range : ipRanges) {
 					int length = existing.length;
 					IPAddressSeqRange newRanges[] = 
 						new IPAddressSeqRange[length + 1];
-					System.arraycopy(existing, 0, newRanges, 0, existing.length);
+					System.arraycopy(existing, 0, 
+						newRanges, 0, existing.length);
 					newRanges[length] = range;
 					return newRanges;
 				}
