@@ -581,7 +581,7 @@ static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int re
 	throw new InsufficientAddressSpaceException();
 }
 ```
-To partition the selected block, we calculate the prefix bit-length for the required block size.  Then we iterate through the equal-sized blocks of that bit-length, keeping the first for the host group, and returning the remaining blocks for insertion back into the list of available blocks.
+To partition the selected block, we calculate the prefix bit-length for the required block size.  Then we iterate through the equal-sized blocks of that prefix length, keeping the first for the host group, and returning the remaining blocks for insertion back into the list of available blocks.
 ```go
 static IPAddress partition(IPAddress block, HostGroup group, int reserved, List<IPAddress> availableBlocks, int listIndex) {
 	int sizeRequired = group.count + reserved;
