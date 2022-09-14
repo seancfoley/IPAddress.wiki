@@ -630,19 +630,19 @@ static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 Now we are ready to run the code with a couple of examples.  In the [first example from Study-CCNA.com](https://study-ccna.com/variable-length-subnet-mask-vlsm/) we have 5 host groups (of host group sizes 50, 30, 20, 2, 2, and 2) to assign from the single block `192.168.10.0/24`.
 ```java
 int adjustment = 2; // we do not use the network or broadcast address from each IPv4 subnet
-		allocateHosts(
-			new String[]{
-				"192.168.10.0/24"
-			},
-			new HostGroup[]{
-				new HostGroup("HQ LAN", 50),
-				new HostGroup("BRANCH 1", 30),
-				new HostGroup("BRANCH 2", 20),
-				new HostGroup("WAN 1", 2),
-				new HostGroup("WAN 2", 2),
-				new HostGroup("WAN 3", 2),
-			},
-			adjustment);
+allocateHosts(
+	new String[]{
+		"192.168.10.0/24"
+	},
+	new HostGroup[]{
+		new HostGroup("HQ LAN", 50),
+		new HostGroup("BRANCH 1", 30),
+		new HostGroup("BRANCH 2", 20),
+		new HostGroup("WAN 1", 2),
+		new HostGroup("WAN 2", 2),
+		new HostGroup("WAN 3", 2),
+	},
+	adjustment);
 ```
 Output:
 ```
