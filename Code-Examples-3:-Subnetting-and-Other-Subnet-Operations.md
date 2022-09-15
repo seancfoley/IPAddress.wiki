@@ -508,6 +508,8 @@ class Allocation {
 		return hostGroup + " from " + subnet;
 	}
 }
+
+class InsufficientAddressSpaceException extends Exception {}
 ```
 We start with one or more CIDR blocks of adequate size for the subnetting, the `availableBlocks` list.  Throughout, the `availableBlocks` list will maintain the list of available CIDR prefix block subnets, sorted by block size from smallest to largest.  We want the smallest in the list first because it is more efficient to try to allocate from smaller blocks first, using the smallest block that can fit the number of required hosts.  
 
@@ -515,13 +517,17 @@ After we are done, each allocation will have an assigned CIDR block subnet for i
 
 The host groups list is also sorted by size, but instead by largest groups first.  We will allocate a subnet for each host group in turn.
 ```java
-static void allocateHosts(String availableBlockStrs[], HostGroup toAllocate[], int reservedPerBlock) {
+static void allocateHosts(
+		String availableBlockStrs[],
+		HostGroup toAllocate[],
+		int reservedPerBlock) {
 	try {
 		List<IPAddress> unusedBlocks = new ArrayList<>();
 		for(String blockStr : availableBlockStrs) {
 			IPAddress block = new IPAddressString(blockStr).toAddress();
 			if(!block.isSinglePrefixBlock()) {
-				throw new IncompatibleAddressException("not a single CIDR subnet");
+				throw new IncompatibleAddressException(
+					"not a single CIDR subnet");
 			}
 			unusedBlocks.add(block);
 		}
@@ -534,8 +540,6 @@ static void allocateHosts(String availableBlockStrs[], HostGroup toAllocate[], i
 		System.out.println("unable to allocate: " + e);
 	}
 }
-
-class InsufficientAddressSpaceException extends Exception {}
 
 static Allocation[] allocate(
 	List<IPAddress> availableBlocks,
@@ -556,7 +560,8 @@ static Allocation[] allocate(
 	Allocation allocated[] = new Allocation[toAllocate.length];
 	for(int i = 0; i < allocated.length; i++) { // allocate each group
 		HostGroup group = toAllocate[i];
-		allocated[i] = new Allocation(group, assign(availableBlocks, group, reservedPerBlock));
+		allocated[i] = new Allocation(group, 
+			assign(availableBlocks, group, reservedPerBlock));
 	}
 	return allocated;
 }
@@ -590,15 +595,16 @@ static IPAddress partition(IPAddress block, HostGroup group, int reserved,
 		throw new IllegalArgumentException();
 	}
 		
-	// bitsRequired is the ceiling of log base 2 of the size required
+	// bitsRequired is the ceiling of log base 2 of the required size
 	int bitsRequired = Integer.SIZE - Integer.numberOfLeadingZeros(sizeRequired - 1);
 	int newPrefixLen = block.getBitCount() - bitsRequired;
 	if(block.getPrefixLength().intValue() < newPrefixLen) {
-		Iterator<? extends IPAddress> iterator = block.prefixBlockIterator(newPrefixLen);
+		Iterator<? extends IPAddress> iterator = 
+			block.prefixBlockIterator(newPrefixLen);
 		IPAddress allocated = iterator.next();
 			
-		// insert unused blocks of equal size back into the list, maintaining sorted order
-
+		// insert equal-sized unused blocks into list, maintaining sort order
+		
 		// find the insertion index
 		for(; listIndex > 0; listIndex--) {
 			if(availableBlocks.get(listIndex-1).getPrefixLength().intValue()
@@ -663,7 +669,7 @@ allocateHosts(
 		new HostGroup("Singapore", 12),
 		new HostGroup("Kuala Lumpur", 28),
 	},
-	adjustment); // same as before to reserve the network and broadcast IPv4 addresses
+	adjustment); // reserve the network and broadcast addresses
 ```
 Output:
 ```
