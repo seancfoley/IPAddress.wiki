@@ -536,7 +536,9 @@ static void allocateHosts(
 		System.out.println("remaining unused blocks:\n" + unusedBlocks);
 	} catch(InsufficientAddressSpaceException e) {
 		System.out.println("unable to allocate: insufficient space");
-	} catch(AddressStringException | IncompatibleAddressException e) {
+	} catch(AddressStringException | 
+			IncompatibleAddressException | 
+			IllegalArgumentException e) {
 		System.out.println("unable to allocate: " + e);
 	}
 }
@@ -571,9 +573,14 @@ We iterate through the available blocks until we find one large enough, a subnet
 static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int reserved) 
 		throws InsufficientAddressSpaceException {
 	for(int i = 0; i < availableBlocks.size(); i++) {
-		BigInteger requiredSize = BigInteger.valueOf(group.count + reserved);
+		
+		int requiredSize = group.count + reserved;
+		if(group.count < 0 || reserved < 0 || requiredSize < 0) {
+			throw new IllegalArgumentException();
+		}
+			
 		IPAddress candidate = availableBlocks.get(i);
-		if(candidate.getCount().compareTo(requiredSize) < 0) {
+		if(candidate.getCount().compareTo(BigInteger.valueOf(requiredSize)) < 0) {
 			continue; // candidate not big enough
 		}
 			
@@ -588,15 +595,11 @@ static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int re
 ```
 To partition the selected block, we calculate the prefix bit-length for the required block size.  If that prefix length is larger than that of the selected block, we then iterate through the equal-sized blocks of that prefix length, keeping the first block for the host group, and inserting the remaining blocks into the list of available blocks.
 ```go
-static IPAddress partition(IPAddress block, HostGroup group, int reserved,
-		List<IPAddress> availableBlocks, int listIndex) {
-	int sizeRequired = group.count + reserved;
-	if(sizeRequired < 0) { // check for overflow
-		throw new IllegalArgumentException();
-	}
+static IPAddress partition(IPAddress block, int requiredSize, 
+			List<IPAddress> availableBlocks, int listIndex) {
 		
 	// bitsRequired is the ceiling of log base 2 of the required size
-	int bitsRequired = Integer.SIZE - Integer.numberOfLeadingZeros(sizeRequired - 1);
+	int bitsRequired = Integer.SIZE - Integer.numberOfLeadingZeros(requiredSize - 1);
 	int newPrefixLen = block.getBitCount() - bitsRequired;
 	if(block.getPrefixLength().intValue() < newPrefixLen) {
 		Iterator<? extends IPAddress> iterator = 
