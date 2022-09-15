@@ -576,7 +576,7 @@ static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int re
 		
 		int requiredSize = group.count + reserved;
 		if(group.count < 0 || reserved < 0 || requiredSize < 0) {
-			throw new IllegalArgumentException();
+			throw new IllegalArgumentException("invalid size");
 		}
 			
 		IPAddress candidate = availableBlocks.get(i);
