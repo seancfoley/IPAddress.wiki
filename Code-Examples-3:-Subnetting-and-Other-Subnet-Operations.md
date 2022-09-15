@@ -515,7 +515,7 @@ We start with one or more CIDR blocks of adequate size for the subnetting, the `
 
 After we are done, each allocation will have an assigned CIDR block subnet for its host group, and the `availableBlocks` list will have the unused CIDR blocks that can be used for additional host groups at a future time.
 
-The host groups list is also sorted by size, but instead by largest groups first.  We will allocate a subnet for each host group in turn.
+The host groups list is also sorted by size, but instead by largest groups first.  We will allocate a subnet for each host group in turn, starting with the largest.
 ```java
 static void allocateHosts(
 		String availableBlockStrs[],
