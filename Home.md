@@ -91,6 +91,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Prebid](https://prebid.org/)
 * [Proofpoint](https://www.proofpoint.com/)
 * [Qi An Xin](https://en.qianxin.com/)
+* [Quboscanner](https://github.com/replydev/Quboscanner)
 * [Quip](https://quip.com/)
 * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
 * [ReDBox](https://www.redboxresearchdata.com.au/)
