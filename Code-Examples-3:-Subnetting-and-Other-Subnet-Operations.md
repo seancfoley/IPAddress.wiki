@@ -572,13 +572,11 @@ We iterate through the available blocks until we find one large enough, a subnet
 ```java
 static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int reserved) 
 		throws InsufficientAddressSpaceException {
-	for(int i = 0; i < availableBlocks.size(); i++) {
-		
-		int requiredSize = group.count + reserved;
-		if(group.count < 0 || reserved < 0 || requiredSize < 0) {
-			throw new IllegalArgumentException("invalid size");
-		}
-			
+	int requiredSize = group.count + reserved;
+	if(group.count < 0 || reserved < 0 || requiredSize < 0) {
+		throw new IllegalArgumentException("invalid size");
+	}
+	for(int i = 0; i < availableBlocks.size(); i++) {	
 		IPAddress candidate = availableBlocks.get(i);
 		if(candidate.getCount().compareTo(BigInteger.valueOf(requiredSize)) < 0) {
 			continue; // candidate not big enough
