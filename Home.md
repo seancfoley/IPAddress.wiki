@@ -2,6 +2,8 @@
 
 * [Integrating into Development: Intellij, Android Studio, and Eclipse](Development-IDEs)
 
+* See a [list of users of the Go library](https://github.com/seancfoley/ipaddress-go/wiki)
+
 ## Users
 From [Maven Central](https://search.maven.org/search?q=ipaddress) the library has over 200,000 downloads from over 60,000 unique IP addresses monthly.  IPAddress is a part of six of the most influential Apache projects today, and a part of many leading projects and products, large and small.
 
