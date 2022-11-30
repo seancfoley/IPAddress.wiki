@@ -32,6 +32,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
 * [Broadcom](https://www.broadcom.com/)
 * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
+* [Camara](https://camaraproject.org/) QualityOnDemand
 * [Casbin](https://casbin.org/) JCasbin Authorization Library
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Cisco](https://www.cisco.com/)
