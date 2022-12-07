@@ -40,6 +40,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [cloudimed](https://cloudimed.pl/)
 * [Coc Coc](https://coccoc.com/)
 * [Comcast](https://corporate.comcast.com/)
+* [Commonwealth Bank of Australia](https://www.commbank.com.au/)
 * [DI2E](https://www.di2e.net/)
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
