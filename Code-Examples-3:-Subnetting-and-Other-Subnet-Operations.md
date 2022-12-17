@@ -605,12 +605,12 @@ static IPAddress partition(IPAddress block, int requiredSize,
 		IPAddress allocated = iterator.next();
 
 		// insert unused blocks into list, maintaining sort order
+		
+		// the unused range spans from the beginning of the next iterator block, 
+		// to the end of the last iterator block
 		IPAddressSeqRange unused = iterator.next().getLower().
 			spanWithRange(block.getUpper());
 
-		// the unused range spans from 
-		// the beginning of the next iterator block, 
-		// to the end of the last iterator block
 		insertUnused(availableBlocks, listIndex, unused);
 		
 		return allocated;
