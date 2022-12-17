@@ -591,7 +591,7 @@ static IPAddress assign(List<IPAddress> availableBlocks, HostGroup group, int re
 	throw new InsufficientAddressSpaceException();
 }
 ```
-To partition the selected block, we calculate the prefix bit-length for the required block size.  If that prefix length is larger than that of the selected block, we then iterate through the equal-sized blocks of that prefix length, keeping the first block for the host group, and inserting the remaining blocks into the list of available blocks.
+To partition the selected block, we calculate the prefix bit-length for the required block size.  If that prefix length is larger than that of the selected block, we obtain an iterator from the selected block of that prefix length.  We will use the first element of the iterator, while returning the remaining addresses back into the list.  The remaining can be converted to a minimal list of prefix blocks using a sequential range that is spanned by prefix blocks.
 ```go
 static IPAddress partition(IPAddress block, int requiredSize, 
 			List<IPAddress> availableBlocks, int listIndex) {
@@ -603,35 +603,45 @@ static IPAddress partition(IPAddress block, int requiredSize,
 		Iterator<? extends IPAddress> iterator = 
 			block.prefixBlockIterator(newPrefixLen);
 		IPAddress allocated = iterator.next();
-			
-		// insert equal-sized unused blocks into list, maintaining sort order
+
+		// insert unused blocks into list, maintaining sort order
+		IPAddressSeqRange unused = iterator.next().getLower().
+			spanWithRange(block.getUpper());
+
+		// the unused range spans from 
+		// the beginning of the next iterator block, 
+		// to the end of the last iterator block
+		insertUnused(availableBlocks, listIndex, unused);
 		
-		// find the insertion index
-		for(; listIndex > 0; listIndex--) {
-			if(availableBlocks.get(listIndex-1).getPrefixLength().intValue()
-					>= allocated.getPrefixLength()) {
-				break;
-			}
-		}
-
-		// make space in the list
-		int iteratorCount = block.getPrefixCount(newPrefixLen).intValue();
-		int unusedCount = iteratorCount - 1;
-		availableBlocks.addAll(Collections.nCopies(unusedCount, null));
-		int j = availableBlocks.size() - 1;
-		int k = j - unusedCount;
-		for(; k >= listIndex; j--, k--) {
-			availableBlocks.set(j, availableBlocks.get(k));
-		}
-
-		// put the unused blocks in the list
-		for(int l = 0; l < unusedCount; l++) {
-			availableBlocks.set(++k, iterator.next());
-		}
-
 		return allocated;
 	}
 	return block;
+}
+
+static void insertUnused(List<IPAddress> availableBlocks, int listIndex, 
+	IPAddressSeqRange unused) {
+	// convert to prefix blocks
+	IPAddress unusedBlocks[] = unused.spanWithPrefixBlocks();
+		
+	// sort unused prefix blocks by size, smallest block first, same as availableBlocks
+	Arrays.sort(unusedBlocks, new Comparator<IPAddress>() {
+		@Override
+		public int compare(IPAddress one, IPAddress two) {
+			return two.getPrefixLength() - one.getPrefixLength();
+		}
+	});
+		
+	// insert them, maintaining sorted order of availableBlocks
+	for(int i = unusedBlocks.length - 1; i >= 0 ; i--) {
+		IPAddress lastUnused = unusedBlocks[i];
+		for(; listIndex > 0; listIndex--) {
+			if(availableBlocks.get(listIndex-1).getPrefixLength() >=
+				lastUnused.getPrefixLength()) {
+				break;
+			}
+		}
+		availableBlocks.add(listIndex, lastUnused);
+	}
 }
 ```
 Now we are ready to run the code with a couple of examples.  In the [first example from Study-CCNA.com](https://study-ccna.com/variable-length-subnet-mask-vlsm/) we have 5 host groups (of host group sizes 50, 30, 20, 2, 2, and 2) to assign from the single block `192.168.10.0/24`.
