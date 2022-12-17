@@ -95,6 +95,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Poly](https://www.poly.com/) Clariti Relay
 * [Prebid](https://prebid.org/)
 * [Proofpoint](https://www.proofpoint.com/)
+* [Proton-VPN](https://protonvpn.com/) app for Android
 * [Qi An Xin](https://en.qianxin.com/)
 * [Quboscanner](https://github.com/replydev/Quboscanner)
 * [Quip](https://quip.com/)
