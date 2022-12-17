@@ -1,5 +1,5 @@
 * [Produce a Variety of Strings of an Address for Text Search](#produce-a-variety-of-strings-of-an-address-for-text-search)
-* [Convert to Binary String](#convert-to-binary-string)  
+* [Convert to/from Binary String from/to IP Address](#convert-tofrom-binary-string-fromto-ip-address)  
 * [Convert to/from IPv6 Address from/to MAC Address](#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
 * [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
@@ -70,9 +70,9 @@ Output:
     FFFF::8FFF:FFFF:0.0.255.255
 
 &#8203;
-## Convert to Binary String
+## Convert to/from Binary String from/to IP Address 
 ```java
-String str = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
+String str = "2001:db8:85a3::8a2e:370:7334";
 IPAddressString addrStr = new IPAddressString(str);
 IPAddress addr  = addrStr.getAddress();
 String binaryStr = addr.toBinaryString();
@@ -81,6 +81,30 @@ System.out.println(binaryStr);
 Output:
 ```	
 00100000000000010000110110111000100001011010001100000000000000000000000000000000100010100010111000000011011100000111001100110100
+```
+Parse it as binary, which requires a "0b" string prefix:
+```java
+addrStr = new IPAddressString(Address.BINARY_PREFIX + binaryStr);
+addr  = addrStr.getAddress();
+```
+You can preserve the segments when printing:
+```java
+binaryStr = addr.toSegmentedBinaryString();
+System.out.println(binaryStr);
+```
+Output:
+```
+0b0010000000000001:0b0000110110111000:0b1000010110100011:0b0000000000000000:0b0000000000000000:0b1000101000101110:0b0000001101110000:0b0111001100110100
+```
+ Parse it as binary segments:
+```go
+addrStr = new IPAddressString(binaryStr);
+addr  = addrStr.getAddress();
+System.out.println(addr);
+```
+Output:
+```
+2001:db8:85a3::8a2e:370:7334
 ```
 &#8203;
 
