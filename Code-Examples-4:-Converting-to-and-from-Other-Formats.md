@@ -85,7 +85,7 @@ Output:
 Parse it as binary, which requires a "0b" string prefix:
 ```java
 addrStr = new IPAddressString(Address.BINARY_PREFIX + binaryStr);
-addr  = addrStr.getAddress();
+addr = addrStr.getAddress();
 ```
 You can preserve the segments when printing:
 ```java
@@ -99,7 +99,7 @@ Output:
  Parse it as binary segments:
 ```go
 addrStr = new IPAddressString(binaryStr);
-addr  = addrStr.getAddress();
+addr = addrStr.getAddress();
 System.out.println(addr);
 ```
 Output:
