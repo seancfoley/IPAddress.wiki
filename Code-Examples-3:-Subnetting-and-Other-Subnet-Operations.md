@@ -9,6 +9,7 @@
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
 * [Variable Length Subnetting](#variable-length-subnetting)
+* [Automatic Subnetting](#automatic-subnetting)
 * [From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range](#from-start-and-end-address-get-a-minimal-list-of-spanning-subnets-each-with-segments-either-single-valued-or-full-range)
 
 &#8203;
@@ -690,6 +691,39 @@ remaining unused blocks:
  [192.168.10.128/26, 192.168.10.192/26]
 ```
 Also note that this code works equally well with IPv6, although with IPv6 the address space is much larger, and thus splitting up the blocks efficiently may result in a large number of unused blocks.  Using variable length prefixes for efficiency is typically not as important with IPv6.
+
+&#8203;
+## Automatic Subnetting
+
+The previous example illustrates variable-length subnetting that can be customized as desired.
+
+However, the algorithm outlined in that example is frequently suitable without any customization.  If no further customization is required, you can simply use the PrefixBlockAllocator, which follows the same algorithm.
+```java
+AllocatedBlock<IPAddress> allocated[] = alloc(new String[]{"192.168.10.0/24"}, 30, 20, 2, 2, 2);
+int i = 0;
+for(AllocatedBlock<IPAddress> block : allocated) {
+	System.out.println(++i + " " + block);
+}
+	
+static AllocatedBlock<IPAddress>[] alloc(String blockStrs[], long ...blockSizes) {
+	IPAddress blocks[] = new IPAddress[blockStrs.length];
+	for(int i = 0; i < blockStrs.length; i++) {
+		blocks[i] = new IPAddressString(blockStrs[i]).getAddress();
+	}
+	PrefixBlockAllocator<IPAddress> allocator = new PrefixBlockAllocator<>();
+	allocator.addAvailable(blocks);
+	allocator.setReserved(2);
+	return allocator.allocateSizes(blockSizes);
+}
+```
+Output:
+```
+1 192.168.10.0/27 for 30 hosts and 2 reserved addresses
+2 192.168.10.32/27 for 20 hosts and 2 reserved addresses
+3 192.168.10.64/30 for 2 hosts and 2 reserved addresses
+4 192.168.10.68/30 for 2 hosts and 2 reserved addresses
+5 192.168.10.72/30 for 2 hosts and 2 reserved addresses
+```
 
 &#8203;
 ## From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range
