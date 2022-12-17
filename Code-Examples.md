@@ -45,7 +45,7 @@ Subnetting and Other Subnet Operations
 Converting to/from Other Formats
 
 * [Produce a Variety of Strings of an Address for Text Search](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#produce-a-variety-of-strings-of-an-address-for-text-search)
-* [Convert to Binary String](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-to-binary-string)  
+* [Convert to/from Binary String from/to IP Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-binary-string-fromto-ip-address)
 * [Convert to/from IPv6 Address from/to MAC Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-mac-address)  
 * [Convert to/from IPv6 Address from/to Ascii Base 85 Encoding](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-tofrom-ipv6-address-fromto-ascii-base-85-encoding)
 * [Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-4:-Converting-to-and-from-Other-Formats#convert-subnet-members-to-Integers-using-filter-map-and-collect-stream-operations)
