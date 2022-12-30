@@ -15,6 +15,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Ailleron](https://ailleron.com/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
+* [Anva](https://anva.nl/)
 * [Apache Cassandra](https://cassandra.apache.org/)
 * [Apache Druid](https://druid.apache.org/)
 * [Apache EventMesh](https://eventmesh.apache.org/)
