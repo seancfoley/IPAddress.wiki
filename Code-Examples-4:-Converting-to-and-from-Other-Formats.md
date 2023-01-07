@@ -151,7 +151,7 @@ IPv6Address addr = new IPAddressString("102:304:506:708:90a:b0c:d0e:fff").
 	toAddress().toIPv6();
 				
 // to bytes and back
-bytes = addr.getBytes();
+byte bytes[] = addr.getBytes();
 addr = new IPv6Address(bytes);
 print(addr, bytes);
 		
