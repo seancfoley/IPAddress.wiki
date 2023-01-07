@@ -143,9 +143,9 @@ Output:
     converted aa:bb:cc:dd:ee:ff to link local fe80::a8bb:ccff:fedd:eeff
 
 &#8203;
-## [Convert to/from IPv6 address from/to Ascii Base 85 Encoding](https://tools.ietf.org/html/rfc1924)
+## Convert to/from IPv6 address from/to Ascii Base 85 Encoding
 
-Storing an IPv6 address, with no scope or zone, takes 16 bytes.  When using ascii chars with conventional notation, it takes anywhere from two bytes ("::") to 45 bytes ("aaaa:bbbb:cccc:dddd:eeee:ffff:255.255.255.255"), typically extending to 39 bytes ("aaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb").  Using a base 85 ascii string takes 20 bytes, not much more than using bytes directly.
+Storing an IPv6 address, with no scope or zone, takes 16 bytes.  When using ascii chars with conventional notation, it takes anywhere from two bytes ("::") to 45 bytes ("aaaa:bbbb:cccc:dddd:eeee:ffff:255.255.255.255"), typically extending to 39 bytes ("aaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb").  [RFC 1924](https://tools.ietf.org/html/rfc1924) describes a compact representation of IPv6 using base 85 digits, implemented by this library.  Using a base 85 ascii string takes 20 bytes, not much more than using bytes directly.
 ```java
 IPv6Address addr = new IPAddressString("102:304:506:708:90a:b0c:d0e:fff").
 	toAddress().toIPv6();
@@ -162,17 +162,18 @@ System.out.println("base 85 string is " + base85Str);
 bytes = base85Str.getBytes(utf8);
 addr = new IPAddressString(new String(bytes, utf8)).toAddress().toIPv6();
 print(addr, bytes);
-	
+
 static void print(IPAddress addr, byte bytes[]) {
-	System.out.println("got " + addr + " from byte[] len " + bytes.length +
-		' ' + Arrays.toString(bytes));
+	System.out.println("got " + addr + " from byte[] " + 
+		Arrays.toString(bytes) + " of length " + bytes.length);
 }
 ```
 Output:
-
-    got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 16 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1]
-    base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
-    got 102:304:506:708:90a:b0c:d0e:fff from byte[] len 20 [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90]
+```
+got 102:304:506:708:90a:b0c:d0e:fff from byte[] [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, -1] of length 16
+base 85 string is 0O|s)GT}-*WUn!Z$mO4Z
+got 102:304:506:708:90a:b0c:d0e:fff from byte[] [48, 79, 124, 115, 41, 71, 84, 125, 45, 42, 87, 85, 110, 33, 90, 36, 109, 79, 52, 90] of length 20
+```
 
 &#8203;
 ## Convert Subnet Members to Integers using Filter, Map and Collect Stream Operations
