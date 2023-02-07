@@ -228,7 +228,7 @@ try {
 &#8203;
 ## Convert to/from bytes, int, BigInteger or InetAddress
 
-### IP-version polymorphic to byte[] and back:
+### IP-version polymorphic to byte[] and back
 ```java
 IPAddress loopback = new IPAddressString("::1").getAddress();
 byte bytes[] = loopback.getBytes(); 
@@ -242,7 +242,7 @@ Output:
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
     ::1
 
-### IP-version polymorphic to InetAddress and back:
+### IP-version polymorphic to InetAddress and back
 ```java
 IPAddress loopback = new IPAddressString("::1").getAddress();
 InetAddress inetAddress = loopback.toInetAddress();
@@ -256,7 +256,7 @@ Output:
     /0:0:0:0:0:0:0:1
     ::1
 
-### IPv6 to BigInteger and back:
+### IPv6 to BigInteger and back
 ```java
 IPAddress loopbackv6 = new IPAddressString("::1").getAddress();
 BigInteger bigVal = loopbackv6.getValue();
@@ -269,7 +269,7 @@ Output:
     1
     ::1
 
-### IPv4 to int and back:
+### IPv4 to int and back
 ```java
 IPv4Address loopbackv4 = new IPAddressString("127.0.0.1").
 	getAddress().toIPv4();
@@ -283,7 +283,7 @@ Output:
 2130706433
 127.0.0.1
 ```
-### IPv4/v6 to BigInteger and back:
+### IPv4/v6 to BigInteger and back
 ```java
 IPAddress loopback = new IPAddressString("::1").getAddress();
 BigInteger value = loopback.getValue();
@@ -297,7 +297,7 @@ Output:
     1
     ::1
 
-### IP-version polymorphic to BigInteger and back:
+### IP-version polymorphic to BigInteger and back
 ```java
 static byte[] extendArray(byte bytes[], int len) {
 	if(bytes.length < len) { 
