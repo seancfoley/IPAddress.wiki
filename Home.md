@@ -62,6 +62,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [FD.io](https://fd.io/) Lisp2vpp
 * [FizzGate](http://www.fizzgate.com/) Fizz Gateway
 * [Fortinet](https://www.fortinet.com/)
+* [France Life Imaging](https://project.inria.fr/fli/) Shanoir-NG
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/) futurewei alcor
 * [Hulu](https://www.hulu.com/)
