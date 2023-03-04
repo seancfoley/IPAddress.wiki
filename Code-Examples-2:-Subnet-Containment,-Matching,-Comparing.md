@@ -9,6 +9,7 @@
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
 * [Select Address Ranges Intersecting with Arbitrary Address Range](#select-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
+* [Search Text of Database for Addresses in a CIDR Prefix Block Subnet](#search-text-of-database-for-addresses-in-a-cidr-prefix-block-subnet)
 
 
 &#8203;
@@ -1057,3 +1058,63 @@ employee 3, department A2, building A, region R1
 details for 1.1.3.11:
 department A3, building A, region R1
 ```
+
+&#8203;
+## Search Text of Database for Addresses in a CIDR Prefix Block Subnet
+
+Suppose you wanted to search for all addresses from a subnet in a large amount of text data. Suppose the subnet was a:&#8203;b:0:0::/64. Starting with a representation of just the network prefix section of the address, you can get all strings representing that prefix.
+```java
+IPAddressSection prefix = new IPAddressString("a:b::").getAddress().
+  getNetworkSection(64, false);
+String strings[] = prefix.toStandardStringCollection().toStrings();
+for(String str : strings) {
+  System.out.println(str);
+}
+```
+Output:
+```
+a:b:0:0  
+000a:000b:0000:0000  
+A:B:0:0  
+000A:000B:0000:0000  
+a:b::  
+000a:000b::  
+A:B::  
+000A:000B::
+```
+If you need to be more or less stringent about the address formats you wish to search, then you can use `toStringCollection(IPStringBuilderOptions options)` with an instance of `IPv6StringBuilderOptions`.
+
+Searching for those strings will find the subnet addresses. However, you may get a few false positives, like "a:&#8203;b::d:e:f:&#8203;a:&#8203;b". To eliminate the false positives, you need to account for the number of segments.  The library can produce the SQL query you need for a MySQL database search:
+```java
+public static void main(String[] args) {
+  IPAddressSection prefix = new IPAddressString("a:b::").  
+    getAddress().getNetworkSection(64, false);  
+  StringBuilder sql = new StringBuilder("Select rows from table where");  
+  prefix.getStartsWithSQLClause(sql, "column1");  
+  System.out.println(sql);
+}
+```
+Output:
+```sql
+Select rows from table where ((substring_index(column1,':',4) =
+'a:b:0:0') OR ((substring_index(column1,':',3) = 'a:b:') AND (LENGTH
+(column1) - LENGTH(REPLACE(column1, ':', '')) <= 6)))
+```
+For IPv4, another way to search for a subnet like 1.2.0.0/16 would be to
+do an SQL `SELECT` with the SQL wildcard string:
+```java
+public static void main(String[] args) {  
+  String wildcardString = new IPAddressString("1.2.0.0/16").  
+    getAddress().toSQLWildcardString();  
+  System.out.println(wildcardString);
+}
+```
+Output:
+```
+1.2.%.%
+```
+Then your SQL search string would be like:
+```sql
+Select rows from table where column1 like 1.2.%.%
+```
+
