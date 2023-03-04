@@ -25,6 +25,7 @@ Subnet or Range Containment, Matching, and Comparing
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
 * [Select Address Ranges Intersecting with Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-address-ranges-intersecting-with-arbitrary-range)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
+* [Search Text of Database for Addresses in a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#search-text-of-database-for-addresses-in-a-cidr-prefix-block-subnet)
 
 Subnetting and Other Subnet Operations
 
