@@ -50,25 +50,7 @@ val ipv6v4Str = "a:b:c:d:e:f:1.2.3.4/112"
 val ipv6v4AddressStr = IPAddressString(ipv6v4Str)
 val ipAddr: IPAddress? = ipv6v4AddressStr.address
 ```
-Comparing to the analogous code with the Go library...
-### *Go*
-Starting with address or subnet strings, use errors to handle invalid formats:
-```go
-ipv6AddrStr := ipaddr.NewIPAddressString("a:b:c:d::a:b/64")
-if ipAddr, err := ipv6AddrStr.ToAddress(); err != nil {
-	// err.Error() has validation error
-} else {
-	// use the address
-}
-```
-...or avoid errors, checking for nil:
-```go
-str := ipaddr.NewIPAddressString("a:b:c:d:e-f:f:1.2-3.3.4/64")
-addr := str.GetAddress()
-if addr != nil {
-	// use address
-}
-```
+
 &#8203;
 ## Parse IP Address String with Prefix Length as Subnet or IP Address
 In the IPAddress library, an IPAddress instance can be either an address or a subnet, which differs from most other libraries, which typically use separate types.  Using a single type simplifies code.  
