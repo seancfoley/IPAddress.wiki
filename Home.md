@@ -63,6 +63,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [FizzGate](http://www.fizzgate.com/) Fizz Gateway
 * [Fortinet](https://www.fortinet.com/)
 * [France Life Imaging](https://project.inria.fr/fli/) Shanoir-NG
+* [FTL](http://ftl.vn/)
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/) futurewei alcor
 * [Hulu](https://www.hulu.com/)
@@ -130,9 +131,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [VMware](https://www.vmware.com/)
 * [VinylDNS](http://vinyldns.io/)
 * [Wiley](https://www.wiley.com/)
-
-
-  
+* [Xylink](http://xylink.us/)
 
   
 
