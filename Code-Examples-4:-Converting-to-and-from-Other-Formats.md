@@ -86,6 +86,11 @@ Parse it as binary, which requires a "0b" string prefix:
 ```java
 addrStr = new IPAddressString(Address.BINARY_PREFIX + binaryStr);
 addr = addrStr.getAddress();
+System.out.println(addr);
+```
+Output:
+```
+2001:db8:85a3::8a2e:370:7334
 ```
 You can preserve the segments when printing:
 ```java
