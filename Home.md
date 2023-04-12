@@ -112,6 +112,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Rudder](https://www.rudder.io/)
 * [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
+* [SecureAuth](https://www.secureauth.com/)
 * [SET](https://set-sas.fr/)
 * [Siemens](https://www.siemens.com/)
 * [Silver Peak](https://www.silver-peak.com/)
