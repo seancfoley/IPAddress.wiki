@@ -94,6 +94,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
+* [Overleaf](https://www.overleaf.com/)
 * [Palantir](https://www.palantir-project.eu/)
 * [Play-iO](https://playio.cloud/) QWE Protocol
 * [Poly](https://www.poly.com/) Clariti Relay
