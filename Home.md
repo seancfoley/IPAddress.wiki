@@ -106,6 +106,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Quip](https://quip.com/)
 * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
 * [ReDBox](https://www.redboxresearchdata.com.au/)
+* [Republic of Estonia Information System Authority](https://ria.ee/en) 
 * [ResCarta](https://rescarta.org/) SDK
 * [Resolution](https://www.resolution.de/)
 * [RethinkDNS](https://rethinkdns.com/) Rethink App
