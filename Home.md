@@ -60,6 +60,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [F-Secure](https://f-secure.com/)
 * [FairEmail](https://email.faircode.eu/)
 * [FD.io](https://fd.io/) Lisp2vpp
+* [Fit2cloud](https://fit2cloud.com/cloudexplorer-lite/) CloudExplorer-Lite
 * [FizzGate](http://www.fizzgate.com/) Fizz Gateway
 * [Fortinet](https://www.fortinet.com/)
 * [France Life Imaging](https://project.inria.fr/fli/) Shanoir-NG
