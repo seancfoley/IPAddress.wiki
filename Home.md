@@ -85,6 +85,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [MongoDB](https://www.mongodb.com/)
 * [MTS](http://ir.mts.ru/home/default.aspx)
+* [Needham Software](https://needhamsoftware.com/) jesterj
 * [Neo4j](https://neo4j.com/)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
