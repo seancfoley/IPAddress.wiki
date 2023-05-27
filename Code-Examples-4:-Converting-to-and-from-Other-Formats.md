@@ -200,7 +200,7 @@ static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList
 	
 static void collectInts(String strs[], boolean inParallel) {
 	System.out.println("Converting to integers the following " + strs.length +
-		" subnets: " + Arrays.asList(strs));
+		" subnets: " + Arrays.toString(strs));
 	List<? extends IPAddress> subnets = 
 			Arrays.stream(strs).
 			map(IPAddressString::new).
@@ -708,8 +708,8 @@ IPAddress ipv4Addresses[] = readFromBuffer(getBufferBytes(ipv4Bytes),
 	IPv4Address.BYTE_COUNT);
 IPAddress ipv6Addresses[] = readFromBuffer(getBufferBytes(ipv6Bytes), 
 	IPv6Address.BYTE_COUNT);
-System.out.println("IPv4: " + Arrays.asList(ipv4Addresses));
-System.out.println("IPv6: " + Arrays.asList(ipv6Addresses));
+System.out.println("IPv4: " + Arrays.toString(ipv4Addresses));
+System.out.println("IPv6: " + Arrays.toString(ipv6Addresses));
 
 static IPAddressString[] getAddressStrings(String ...addrStr) {
 	return Arrays.stream(addrStr).
