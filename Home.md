@@ -64,6 +64,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [FizzGate](http://www.fizzgate.com/) Fizz Gateway
 * [Fortinet](https://www.fortinet.com/)
 * [France Life Imaging](https://project.inria.fr/fli/) Shanoir-NG
+* [freshworks](https://www.freshworks.com/)
 * [FTL](http://ftl.vn/)
 * [Google](https://about.google/)
 * [Huawei](https://www.huawei.com/) futurewei alcor
