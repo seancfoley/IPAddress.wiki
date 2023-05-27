@@ -184,20 +184,20 @@ static void toPrefixBlocks(String str1, String str2) {
 		string2 = new IPAddressString(str2);
 	IPAddress addr1 = string1.getAddress(),
 		addr2 = string2.getAddress();
-	IPAddressSeqRange range = addr1.toSequentialRange(addr2);
+	IPAddressSeqRange range = addr1.spanWithRange(addr2);
 	IPAddress blocks[] = range.spanWithPrefixBlocks();
 	System.out.println("Starting with range " + range + ",\n" + 
-		"CIDR prefix blocks are " + Arrays.asList(blocks) + "\n");
+		"CIDR prefix blocks are " + Arrays.toString(blocks) + "\n");
 }
 ```
 Output:
+```
+Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
+CIDR prefix blocks are [2001:db8:abcd:12:1::/80, 2001:db8:abcd:12:2::/80, 2001:db8:abcd:12:3::/128]
 
-    Starting with range 2001:db8:abcd:12:1:: -> 2001:db8:abcd:12:3::,
-    CIDR prefix blocks are [2001:db8:abcd:12:1::/80, 2001:db8:abcd:12:2::/80, 2001:db8:abcd:12:3::/128]
-
-    Starting with range 1.1.1.111 -> 1.1.1.120,
-    CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
-
+Starting with range 1.1.1.111 -> 1.1.1.120,
+CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
+```
 
 &#8203;
 ## From Start and End Address, Get a Single CIDR Block Covering Both
@@ -234,7 +234,7 @@ print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66",
 	"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
 	
 static void print(IPAddress addresses[]) {
-	System.out.println("blocks are " + Arrays.asList(addresses));
+	System.out.println("blocks are " + Arrays.toString(addresses));
 }
 	
 static IPAddress[] merge(String ...strs) {
@@ -246,11 +246,11 @@ static IPAddress[] merge(String ...strs) {
 }
 ```
 Output:
-
-    blocks are [209.152.214.112/29]
-    blocks are [209.152.214.112/30, 209.152.214.116/32, 209.152.214.118/31]
-    blocks are [1:2:3:4::/63]
-
+```
+blocks are [209.152.214.112/29]
+blocks are [209.152.214.112/30, 209.152.214.116/32, 209.152.214.118/31]
+blocks are [1:2:3:4::/63]
+```
 &#8203;
 ## Break a CIDR Prefix Block into Direct Component Blocks
 
@@ -457,7 +457,7 @@ static void exclude(String addrStr, String sub) {
 	IPAddress two = new IPAddressString(sub).getAddress();
 	IPAddress result[] = one.subtract(two);
 	System.out.println("Removing " + two + " from " + one + " results in: " + 
-		Arrays.asList(result));
+		Arrays.toString(result));
 	ArrayList<IPAddress> blockList = new ArrayList<>();
 	for(IPAddress addr : result) {
 		blockList.addAll(Arrays.asList(addr.spanWithPrefixBlocks()));
