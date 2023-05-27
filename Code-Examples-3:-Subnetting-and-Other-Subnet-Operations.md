@@ -535,7 +535,7 @@ static void allocateHosts(
 			unusedBlocks.add(block);
 		}
 		Allocation allocs[] = allocate(unusedBlocks, toAllocate, reservedPerBlock);
-		System.out.println("\nallocated subnets:\n" + Arrays.asList(allocs));
+		System.out.println("\nallocated subnets:\n" + Arrays.toString(allocs));
 		System.out.println("remaining unused blocks:\n" + unusedBlocks);
 	} catch(InsufficientAddressSpaceException e) {
 		System.out.println("unable to allocate: insufficient space");
@@ -743,7 +743,7 @@ static void example(String lowerStr, String upperStr) {
 	IPAddress blocks[] = range.spanWithSequentialBlocks();
 	System.out.println("Starting with " + range + 
 		", the minimal list of sequential blocks is: ");
-	System.out.println(Arrays.asList(blocks));
+	System.out.println(Arrays.toString(blocks));
 		
 	// now we split further
 	System.out.println("Splitting each so all segments" + 
@@ -817,7 +817,7 @@ static void reverse(IPAddressSeqRange range, ArrayList<IPAddress> allSplits) {
 		
 	IPAddressSeqRange rngs[] = IPAddressSeqRange.join(
 		ranges.toArray(new IPAddressSeqRange[ranges.size()]));
-	System.out.println(Arrays.asList(rngs));
+	System.out.println(Arrays.toString(rngs));
 	System.out.println("\n\n");
 }
 ```
