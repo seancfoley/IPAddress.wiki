@@ -712,7 +712,8 @@ static AllocatedBlock<IPAddress>[] alloc(String blockStrs[], long ...blockSizes)
 	for(int i = 0; i < blockStrs.length; i++) {
 		blocks[i] = new IPAddressString(blockStrs[i]).getAddress();
 	}
-	System.out.println("Allocating subnets from " + Arrays.toString(blocks) + " for blocks of size " + Arrays.toString(blockSizes));
+	System.out.println("Allocating subnets from " + Arrays.toString(blocks) +
+		" for blocks of size " + Arrays.toString(blockSizes));
 	PrefixBlockAllocator<IPAddress> allocator = new PrefixBlockAllocator<>();
 	allocator.addAvailable(blocks);
 	allocator.setReserved(2);
