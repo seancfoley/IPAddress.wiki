@@ -331,7 +331,7 @@ static void cidr(String str) {
 	out.println(version + " address: " + addr);
 	out.println("prefix length: " + prefixLen);
 	out.println("bit length: " + bitLength);
-	out.println("segments: " + Arrays.asList(segments));
+	out.println("segments: " + Arrays.toString(segments));
 	out.println("size: " + size);
 	out.println("mask with prefix: " + mask);
 	out.println("mask: " + maskNoPrefix);
