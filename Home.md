@@ -19,6 +19,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Apache Cassandra](https://cassandra.apache.org/)
 * [Apache Druid](https://druid.apache.org/)
 * [Apache EventMesh](https://eventmesh.apache.org/)
+* [Apache Guacamole](https://guacamole.apache.org/)
 * [Apache Pinot](https://pinot.apache.org/)
 * [Apache Pulsar](https://pulsar.apache.org/)
 * [Apache Unomi](http://unomi.apache.org/)
@@ -38,6 +39,7 @@ This is a list of some of the many users (some in [Maven themselves](https://mvn
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Cisco](https://www.cisco.com/)
 * [Citibank](https://www.citi.com/)
+* [Cloudera](https://www.cloudera.com/)
 * [cloudimed](https://cloudimed.pl/)
 * [Coc Coc](https://coccoc.com/)
 * [Comcast](https://corporate.comcast.com/)
