@@ -97,6 +97,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Nube iO](http://nube-io.com/)
 * [Open Distro](https://opendistro.github.io/)
 * [Open Networking Foundation](http://opennetworking.org) onos open network operating system
+* [OpenHAB](https://www.openhab.org/)
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
