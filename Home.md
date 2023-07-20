@@ -90,6 +90,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [MongoDB](https://www.mongodb.com/)
 * [Mobile Platform](https://mplat.io/)
 * [MTS](http://ir.mts.ru/home/default.aspx)
+* [NAVER](https://navercorp.com/en)
 * [Needham Software](https://needhamsoftware.com/) jesterj
 * [Neo4j](https://neo4j.com/)
 * [NHN](https://www.nhn.com/en/index.nhn)
