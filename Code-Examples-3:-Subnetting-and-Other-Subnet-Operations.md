@@ -50,7 +50,9 @@ static void iterateAll(IPAddress subnet, int edgeCount) {
 		} else if(currCount.compareTo(bigEdge) < 0) { // end values
 			out.println(count.subtract(currCount) + ": " + addr);
 		} else if(i == edgeCount) {
-			out.println("skipping...");
+			out.println("skipping " + 
+				count.subtract(BigInteger.valueOf(2 * edgeCount)) + 
+				" addresses");
 			i++;
 		}
 	}
@@ -61,7 +63,7 @@ Output:
 1: 192.168.5.0/24
 2: 192.168.5.1/24
 3: 192.168.5.2/24
-skipping...
+skipping 250 addresses
 254: 192.168.5.253/24
 255: 192.168.5.254/24
 256: 192.168.5.255/24
@@ -113,10 +115,12 @@ static void iterateEdges(IPAddress subnet, int edgeCount) {
 			out.println((increment + 1) + ": " + 
 				lower.increment(increment));
 		}
-		System.out.println("skipping...");
+		BigInteger count = subnet.getCount();
+		out.println("skipping " + 
+			count.subtract(BigInteger.valueOf(2 * edgeCount)) + 
+			" addresses");
 		// print high boundary addresses
 		IPAddress upper = subnet.getUpper();
-		BigInteger count = subnet.getCount();
 		for(int decrement = 1 - edgeCount; decrement <= 0; decrement++) {
 	    		out.println(count.add(BigInteger.valueOf(decrement)) +
 	    			": " + upper.increment(decrement));
@@ -129,7 +133,7 @@ Output:
 1: 2001:db8:abcd:12::/64
 2: 2001:db8:abcd:12::1/64
 3: 2001:db8:abcd:12::2/64
-skipping...
+skipping 18446744073709551610 addresses
 18446744073709551614: 2001:db8:abcd:12:ffff:ffff:ffff:fffd/64
 18446744073709551615: 2001:db8:abcd:12:ffff:ffff:ffff:fffe/64
 18446744073709551616: 2001:db8:abcd:12:ffff:ffff:ffff:ffff/64
