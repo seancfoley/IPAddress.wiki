@@ -131,7 +131,8 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
 * [Softcamp](https://www.softcamp.co.kr/)
-* [Spotify](https://open.spotify.com/)
+* [Spotify](https://newsroom.spotify.com/company-info/)
+* [SPRYLAB](https://sprylab.com/en/)
 * [Sky](https://www.skygroup.sky/)
 * [Stryker Project](https://zalex.dev/stryker/)
 * [Tabnine](https://www.tabnine.com/)
