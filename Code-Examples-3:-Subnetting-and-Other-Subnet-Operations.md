@@ -15,6 +15,22 @@
 &#8203;
 ## Iterate through Subnet
 Use with caution, subnets can get quite large, an IPv6 /64 subnet has 18,446,744,073,709,551,616 addresses.
+
+The basic structure is this:
+```java
+IPAddress subnet = new IPAddressString("192.168.1.0/24").getAddress().withoutPrefixLength();
+Iterator<? extends IPAddress> iterator = subnet.iterator();
+while(iterator.hasNext()) {
+	System.out.println(iterator.next());
+}
+```
+`withoutPrefixLen()` removes the prefix length from the subnet and all iterated addresses.  The first 3 of the 256 lines of output:
+```
+192.168.1.0
+192.168.1.1
+192.168.1.2
+```
+Here we iterate through all, but print only beginning and end.  The same iterator can be obtained using the `Iterable` instance from `getIterable()`.  
 ```java
 show("192.168.5.0/24");
 
@@ -50,8 +66,7 @@ skipping...
 255: 192.168.5.254/24
 256: 192.168.5.255/24
 ```
-The same iterator can be obtained from the `iterator()` method.  You can use `toPrefixBlock()` to [get the containing block](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet).
-You can use `withoutPrefixLength()` to remove the prefix length from all iterated addresses.
+You can use `toPrefixBlock()` to [get the containing block](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-1:-Creating,-Parsing,-Extracting-Address-Subnet-Info#to-get-just-the-prefix-block-subnet).
 ```java
 IPAddress subnet = new IPAddressString("1.186.0.1/15").getAddress().
 	toPrefixBlock().withoutPrefixLength();
