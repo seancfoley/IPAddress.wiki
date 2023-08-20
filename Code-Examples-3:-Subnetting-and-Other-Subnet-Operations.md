@@ -88,10 +88,10 @@ Output:
 1.186.0.3
 131068 more addresses...
 ```
-The addresses are iterated in order starting from the zero host, so this variation omits the zero host and max host.  In IPv4, these are the network and broadcast addresses.
+The addresses are iterated in order starting from the zero host, so this variation omits the zero host and max host.  In IPv4, those are the network and broadcast addresses, respectively.
 ```java
 IPAddress subnet = new IPAddressString("192.168.1.0/29").getAddress();
-Iterator<? extends IPAddress> iterator = subnet.withoutPrefixLength().iterator();
+Iterator<? extends IPAddress> iterator = subnet.iterator();
 if (iterator.hasNext()) {
 	iterator.next();
 	for (IPAddress addr = iterator.next(); iterator.hasNext(); addr = iterator.next()) {
@@ -101,12 +101,12 @@ if (iterator.hasNext()) {
 ```
 Output:
 ```
-192.168.1.1
-192.168.1.2
-192.168.1.3
-192.168.1.4
-192.168.1.5
-192.168.1.6
+192.168.1.1/29
+192.168.1.2/29
+192.168.1.3/29
+192.168.1.4/29
+192.168.1.5/29
+192.168.1.6/29
 ```
 
 &#8203;
