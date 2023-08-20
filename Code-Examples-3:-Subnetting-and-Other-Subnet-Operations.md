@@ -24,7 +24,7 @@ while(iterator.hasNext()) {
 	System.out.println(iterator.next());
 }
 ```
-`withoutPrefixLen()` removes the prefix length from the subnet and all iterated addresses.  The first 3 of the 256 lines of output:
+The call to `withoutPrefixLen()` is optional, it removes the prefix length from the subnet and all iterated addresses.  The first 3 of the 256 lines of output:
 ```
 192.168.1.0
 192.168.1.1
@@ -87,6 +87,26 @@ Output:
 1.186.0.2
 1.186.0.3
 131068 more addresses...
+```
+The addresses are iterated in order starting from the zero host, so this variation omits the zero host and max host.  In IPv4, these are the network and broadcast addresses.
+```java
+IPAddress subnet = new IPAddressString("192.168.1.0/29").getAddress();
+Iterator<? extends IPAddress> iterator = subnet.withoutPrefixLength().iterator();
+if (iterator.hasNext()) {
+	iterator.next();
+	for (IPAddress addr = iterator.next(); iterator.hasNext(); addr = iterator.next()) {
+		System.out.println(addr);
+	}
+}
+```
+Output:
+```
+192.168.1.1
+192.168.1.2
+192.168.1.3
+192.168.1.4
+192.168.1.5
+192.168.1.6
 ```
 
 &#8203;
