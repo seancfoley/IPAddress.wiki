@@ -144,6 +144,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [VinylDNS](http://vinyldns.io/)
 * [Wiley](https://www.wiley.com/)
 * [Xylink](http://xylink.us/)
+* [Yahoo](https://www.yahooinc.com/)
 
   
 
