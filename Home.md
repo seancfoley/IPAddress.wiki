@@ -76,6 +76,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [ICANN](https://www.icann.org/) rdap conformance tool
 * [Imperva](https://www.imperva.com/)
 * [Inango](https://www.inango.com/)
+* [Indeed](https://www.indeed.com/about)
 * [Insentry](https://insentry.io/)
 * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
 * [ITTone](https://ittone.ma/)
