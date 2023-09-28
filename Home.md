@@ -142,6 +142,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Teradata](https://www.teradata.com/)
 * [TinyRadius](https://sourceforge.net/projects/tinyradius/)
 * [TNG](https://www.tngtech.com/en/index.html)
+* [Union Pacific](https://www.up.com/index.htm)
 * [VMware](https://www.vmware.com/)
 * [VinylDNS](http://vinyldns.io/)
 * [Wiley](https://www.wiley.com/)
