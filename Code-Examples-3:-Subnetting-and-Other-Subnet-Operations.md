@@ -24,7 +24,7 @@ while(iterator.hasNext()) {
 	System.out.println(iterator.next());
 }
 ```
-The call to `withoutPrefixLen()` is optional, it removes the prefix length from the subnet and all iterated addresses.  The first 3 of the 256 lines of output:
+The call to `withoutPrefixLength()` is optional, it removes the prefix length from the subnet and all iterated addresses.  The first 3 of the 256 lines of output:
 ```
 192.168.1.0
 192.168.1.1
