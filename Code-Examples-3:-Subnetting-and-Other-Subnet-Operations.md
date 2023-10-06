@@ -111,7 +111,7 @@ Output:
 
 &#8203;
 ## Iterate through Subnet Boundaries
-List addresses at the beginning and end of a subnet's address range.  Unlike the previous example, no caution is required with large subnets.
+List addresses at the beginning and end of a subnet's address range.  Unlike the [previous example](#iterate-through-subnet), no caution is required with large subnets.
 ```java
 show("2001:db8:abcd:0012::/64");
 
@@ -517,7 +517,7 @@ converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 ## Variable Length Subnetting
 In this example is code that can produce the subnetting shown in some online examples of subnetting, [here](https://study-ccna.com/variable-length-subnet-mask-vlsm/) and [here](http://www.utez.edu.mx/curriculas/ccna3_EN/en-knet-311053022539739/ccna3theme/ccna3/pdf/knet-ESAWh5MBCQKBSXEg/CCNA3_lab_inst_1_1_4_en.pdf) as well as the calculator shown [here](https://subnettingpractice.com/vlsm.html).
 
-For the quick and easy solution see the next example. This example shows a longer solution that can be customized.
+For the quick and easy solution see the [next example](#automatic-subnetting). This example shows a longer solution that can be customized.
 
 We have a number of groups of hosts, each group to be allocated a subnet.  We will represent each host group with the `HostGroup` class, and each resulting subnet allocation with the `Allocation` class:
 ```java
@@ -736,7 +736,7 @@ Also note that this code works equally well with IPv6, although with IPv6 the ad
 &#8203;
 ## Automatic Subnetting
 
-The previous example illustrates variable-length subnetting that can be customized as desired.
+The [previous example](#variable-length-subnetting) illustrates variable-length subnetting that can be customized as desired.
 
 However, the algorithm outlined in that example is frequently suitable without any customization.  If no further customization is required, you can simply use the PrefixBlockAllocator, which follows the same algorithm.
 ```java
