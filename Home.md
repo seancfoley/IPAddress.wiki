@@ -82,6 +82,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [ITTone](https://ittone.ma/)
 * [jqwik](https://jqwik.net/)
 * [Technical University of Munich, Department of Informatics](https://ase.in.tum.de) [Artemis](https://docs.artemis.ase.in.tum.de/)
+* [LakeSoul](https://github.com/lakesoul-io/LakeSoul)
 * [LG](https://www.lg.com/)
 * [Line](https://linecorp.com/)
 * [Lumen](https://www.lumen.com)
