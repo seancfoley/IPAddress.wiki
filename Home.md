@@ -28,7 +28,9 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Atalk](https://cmeng-git.github.io/atalk/)
 * [Aternity](https://www.aternity.com/)
 * [Atlas](https://atlas-iac.com/)
+* [Atlas of Living Australia](http://www.ala.org.au/) ALA WS Security Library
 * [Atlassian](https://www.atlassian.com/)
+* [Azisaba Network](https://www.azisaba.net/) SimpleProxy
 * [BanManagement](https://banmanagement.com/) BanManager
 * [Basenet](https://www.basenet.us/)
 * [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
@@ -80,6 +82,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Insentry](https://insentry.io/)
 * [IPK Leibniz Institute - Gatersleben](https://www.ipk-gatersleben.de/) EDAL MetaDataAPI
 * [ITTone](https://ittone.ma/)
+* [Jenkins](https://community.jenkins.io/) codebuild-cloud-plugin
 * [jqwik](https://jqwik.net/)
 * [Technical University of Munich, Department of Informatics](https://ase.in.tum.de) [Artemis](https://docs.artemis.ase.in.tum.de/)
 * [LakeSoul](https://github.com/lakesoul-io/LakeSoul)
@@ -115,6 +118,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Qi An Xin](https://en.qianxin.com/)
 * [Quboscanner](https://github.com/replydev/Quboscanner)
 * [Quip](https://quip.com/)
+* [random:seed](https://randomseed.io/software/utils/) Random Utilities Clojure library
 * [RBK Money](https://rbk.money/) Adapter Cashreg Spring Boot Starter
 * [ReDBox](https://www.redboxresearchdata.com.au/)
 * [Republic of Estonia Information System Authority](https://ria.ee/en) 
