@@ -139,6 +139,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
 * [Softcamp](https://www.softcamp.co.kr/)
+* [SpigotMC](https://www.spigotmc.org/resources/plan-player-analytics.32536/) Minecraft Player Analytics Plugin
 * [Spotify](https://newsroom.spotify.com/company-info/)
 * [SPRYLAB](https://sprylab.com/en/)
 * [Sky](https://www.skygroup.sky/)
