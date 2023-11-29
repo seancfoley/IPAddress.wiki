@@ -50,6 +50,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [DI2E](https://www.di2e.net/)
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
+* [Disney](https://www.disney.com/)
 * [Dell](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
 * [Ecosia](https://www.ecosia.org/)
