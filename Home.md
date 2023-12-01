@@ -73,6 +73,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [freshworks](https://www.freshworks.com/)
 * [FTL](http://ftl.vn/)
 * [Google](https://about.google/)
+* [Hewlett Packard Enterprise](https://www.hpe.com/us/en/home.html)
 * [Huawei](https://www.huawei.com/) futurewei alcor
 * [Hulu](https://www.hulu.com/)
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
