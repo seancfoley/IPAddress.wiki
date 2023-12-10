@@ -5,7 +5,7 @@
 * See a [list of users of the Go library](https://github.com/seancfoley/ipaddress-go/wiki)
 
 ## Users
-From [Maven Central](https://search.maven.org/search?q=ipaddress), this library has over 400,000 downloads from over 50,000 unique IP addresses monthly.  IPAddress is a part of seven influential [Apache](https://www.apache.org/) projects today, and a part of many leading projects and products, large and small.
+From [Maven Central](https://search.maven.org/search?q=ipaddress), this library has over 400,000 downloads from over 90,000 unique IP addresses monthly.  IPAddress is a part of seven influential [Apache](https://www.apache.org/) projects today, and a part of many leading projects and products, large and small.
 
 This is a list of some of the many users of this library, some in [Maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages):
 * [3D City DB](https://www.3dcitydb.org/)
