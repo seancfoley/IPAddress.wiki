@@ -158,10 +158,10 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [Xylink](http://xylink.us/)
 * [Yahoo](https://www.yahooinc.com/)
 
+
 ## Stargazers over time
 
-![Stargazers over time](https://starchart.cc/seancfoley/IPAddress.svg)
-
+[![Stargazers over time](https://starchart.cc/seancfoley/IPAddress.svg)](https://starchart.cc/seancfoley/IPAddress)
 
 
 
