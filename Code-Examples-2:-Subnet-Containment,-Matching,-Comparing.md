@@ -997,6 +997,10 @@ static <E extends Address> E closest(E candidate, E lower, E higher) {
 	}
 	return higher;
 }
+
+static void printAddr(Address addr) {
+	System.out.println(addr);
+}
 ```
 Output:
 ```
