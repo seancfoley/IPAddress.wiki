@@ -118,6 +118,7 @@ Output:
 1::f/64 prefix contains 1::1 true
 ```
 
+
 &#8203;
 ## Check if Address or Subnet Falls within Arbitrary Address Range
 ```java
@@ -139,11 +140,13 @@ range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
 	"2002:0db8:85a3::8a03:a:b");
 ```
 Output:
+```
+192.200.0.0 -> 192.255.0.0 contains 192.200.3.0 true
+2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2001:db8:85a3::8a03:a:b true
+192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
+2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
+```
 
-    192.200.0.0 -> 192.255.0.0 contains 192.200.3.0 true
-    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2001:db8:85a3::8a03:a:b true
-    192.200.0.0 -> 192.255.0.0 contains 191.200.3.0 false
-    2001:db8:85a3::8a00:ff:ffff -> 2001:db8:85a3::8a2e:370:7334 contains 2002:db8:85a3::8a03:a:b false
 
 &#8203;
 ## Select CIDR Prefix Block Subnets Containing an Address
@@ -240,6 +243,7 @@ Output:
 ```
 For address 188.18.253.203 containing block is 188.18.253.0/24
 ```
+
 
 &#8203;
 ## Select Addresses Contained by a CIDR Prefix Block Subnet
@@ -360,7 +364,7 @@ In order they are:
 62.192.232.40
 ```
 
-&#8203;
+
 &#8203;
 ## Get Prefix Blocks Common to List of Addresses
 This is precisely how the address trie works, it organizes by common prefix.
@@ -407,6 +411,7 @@ The common prefixes, in order from largest block size to smallest:
 195.231.4.128/25
 212.253.90.0/25
 ```
+
 
 &#8203;
 ## Longest Prefix Match
@@ -504,6 +509,7 @@ All matching prefixes:
   └─● 8.9.8.8/29 (2)
     └─● 8.9.8.12/30 (1)
 ```
+
 
 &#8203;
 ## Select Addresses and Subnets within Arbitrary Address Range
@@ -653,6 +659,7 @@ The compact trie view is
 └─● 2a00:5a60::ad2:ff
 ```
 
+
 &#8203;
 ## Select Address Ranges Containing Arbitrary Address or Subnet
 
@@ -771,6 +778,7 @@ The trie has 421 blocks
 The 10 containing ranges are: [26.154.36.255 -> 192.250.200.250, 37.99.32.76 -> 141.101.231.182, 37.99.32.144 -> 185.148.82.122, 37.99.32.144 -> 194.59.250.237, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 82.200.127.52 -> 103.192.63.244, 62.109.3.240 -> 91.87.64.89, 88.250.248.235 -> 188.18.253.203, 88.250.248.235 -> 212.74.202.30]
 ```
 
+
 &#8203;
 ## Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block
 Given a list of CIDR blocks and addresses, we find which ones intersect with a given subnet.
@@ -867,6 +875,7 @@ contained by [2001:4800:7825:103::/64, 2001:4800:7825:103:be76::/80, 2001:4800:7
 contains [2001:4800:7825:103:be76:4efe::/96, 2001:4800:7825:103:be76:4eff::/96, 2001:4800:7825:103:be76:4eff:fe10:2e48, 2001:4800:7825:103:be76:4eff:fe10:2e49]
 ```
 
+
 &#8203;
 ## Select Address Ranges Intersecting with Arbitrary Range
 Given a list of sequential address ranges, we find which ones intersect with a given range.
@@ -946,17 +955,17 @@ intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.10
 
 
 &#8203;
-## Select address closest to arbitrary address
+## Select Address Closest to Arbitrary Address
 We reuse the IPv4 addresses in the variable addrStrs in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and the corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show three ways to find the address closest to the 190.0.0.0 address.
-```
+```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
 One way is to do a binary list search.
-```
+```java
 printAddr(near(ipv4Addresses, candidate));
 
 static <E extends Address> E near(ArrayList<E> addresses, E candidate) {
-	addresses = (ArrayList<E>) addresses.clone(); // don't alter the original list
+	addresses = (ArrayList<E>) addresses.clone(); // don't alter original list
 	Collections.sort(addresses);
 	int index = Collections.binarySearch(addresses, candidate);
 	if(index >= 0) {
@@ -965,9 +974,12 @@ static <E extends Address> E near(ArrayList<E> addresses, E candidate) {
 	}
 	index = -1 - index;
 	int size = addresses.size();
-	if(index == size) {
+	if(index == 0) {
+		return addresses.get(0);
+	} else if(index == size) {
 		return addresses.get(size - 1);
 	}
+
 	// We get the address closest from below, and the address closest from above
 	E lower = addresses.get(index - 1), higher = addresses.get(index);
 
@@ -991,7 +1003,7 @@ Output:
 188.18.253.203
 ```
 Another way is to do a binary trie search.
-```
+```java
 IPv4AddressTrie addrTrie = new IPv4AddressTrie();
 for(IPv4Address addr : ipv4Addresses) {
 	addrTrie.add(addr);
@@ -1015,7 +1027,7 @@ Output:
 188.18.253.203
 ```
 Another way is to do a binary tree search.
-```
+```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
 for(IPv4Address addr : ipv4Addresses) {
 	addrTree.add(addr);
@@ -1154,6 +1166,7 @@ employee 3, department A2, building A, region R1
 details for 1.1.3.11:
 department A3, building A, region R1
 ```
+
 
 &#8203;
 ## Search Text of Database for Addresses in a CIDR Prefix Block Subnet
