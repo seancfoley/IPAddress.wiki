@@ -1026,7 +1026,7 @@ Output:
 ```
 188.18.253.203
 ```
-Another way is to do a binary tree search, here we use the java.util.TreeSet standard library type.
+Another way is to do a binary tree search, here we use the `java.util.TreeSet` standard library type.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
 for(IPv4Address addr : ipv4Addresses) {
