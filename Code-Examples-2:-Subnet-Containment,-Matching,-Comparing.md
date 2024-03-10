@@ -8,6 +8,7 @@
 * [Select Address Ranges Containing Arbitrary Address or Subnet](#select-address-ranges-containing-arbitrary-address-or-subnet)
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
 * [Select Address Ranges Intersecting with Arbitrary Address Range](#select-address-ranges-intersecting-with-arbitrary-range)
+* [Select Address Closest to Arbitrary Address](#select-address-closest-to-arbitrary-address)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 * [Search Text of Database for Addresses in a CIDR Prefix Block Subnet](#search-text-of-database-for-addresses-in-a-cidr-prefix-block-subnet)
 
@@ -159,7 +160,7 @@ String addrStrs[] = {
 	"109.197.13.149", "212.253.90.11", "194.59.250.237", "37.99.32.144",
 	"185.148.82.122", "141.101.231.182", "37.99.32.76", "62.192.232.40",
 	"62.109.11.226"};
-List<IPv4Address> addresses = new ArrayList<>();
+ArrayList<IPv4Address> addresses = new ArrayList<>();
 for(String str : addrStrs) {
 	addresses.add(new IPAddressString(str).getAddress().toIPv4());
 }
@@ -517,16 +518,16 @@ String ipv6AddrStrs [] = {
 	"2001:4801:7825:103:be76:4eff:fe10:2e49",
 	"2a00:5a60::ad1:0ff", "2a00:5a60::ad2:0ff",
 };
-List<IPv6Address> addresses = new ArrayList<>();
+List<IPv6Address> ipv6Addresses = new ArrayList<>();
 for(String str : ipv6AddrStrs) {
-	addresses.add(new IPAddressString(str).getAddress().toIPv6());
+	ipv6Addresses.add(new IPAddressString(str).getAddress().toIPv6());
 }
 ```
 The simplest way is to sort the list, here we could have sorted the list directly but we convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
 ```java
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
-IPv6Address arr[] = addresses.toArray(new IPv6Address[addresses.size()]);
+IPv6Address arr[] = ipv6Addresses.toArray(new IPv6Address[ipv6Addresses.size()]);
 Arrays.sort(arr, Address.DEFAULT_ADDRESS_COMPARATOR);
 System.out.println("The selected addresses are:");
 for(int i = 0; i < arr.length; i++)  { 
@@ -557,7 +558,7 @@ The selected addresses are:
 Another way is to use an address trie. Create an address trie and add the addresses to it.
 ```java
 IPv6AddressTrie addressTrie = new IPv6AddressTrie();
-for(IPv6Address addr : addresses) {
+for(IPv6Address addr : ipv6Addresses) {
 	addressTrie.add(addr);
 }
 System.out.println("There are " + addressTrie.size() +
@@ -942,7 +943,103 @@ System.out.println("intersects: " + intersectingRanges);
 Output:
 ```java
 intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.109.3.240 -> 91.87.64.89, 62.109.11.226 -> 62.192.232.40, 26.154.36.255 -> 192.250.200.250, 37.99.32.144 -> 185.148.82.122, 37.99.32.76 -> 141.101.231.182, 82.200.127.52 -> 103.192.63.244, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 37.99.32.144 -> 194.59.250.237]
-```	
+```
+
+
+&#8203;
+## Select address closest to arbitrary address
+We reuse the IPv4 addresses in the variable addrStrs in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and the corresponding list `ArrayList<IPv4Address> addresses`.  We will show three ways to find the address closest to the 190.0.0.0 address.
+```
+IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
+```
+One way is to do a binary list search.
+```
+printAddr(near(addresses, candidate));
+
+static <E extends Address> E near(ArrayList<E> addresses, E candidate) {
+	addresses = (ArrayList<E>) addresses.clone(); // don't alter the original list
+	Collections.sort(addresses);
+	int index = Collections.binarySearch(addresses, candidate);
+	if(index >= 0) {
+		// exact match
+		return addresses.get(index);
+	}
+	index = -1 - index;
+	int size = addresses.size();
+	if(index == size) {
+		return addresses.get(size - 1);
+	}
+	// We get the address closest from below, and the address closest from above
+	E lower = addresses.get(index - 1), higher = addresses.get(index);
+
+	// Find the closest of the two
+	return closest(candidate, lower, higher);
+}
+
+static <E extends Address> E closest(E candidate, E lower, E higher) {
+	// We use the enumerate method to find which one is closest
+	BigInteger lowerDistance = lower.enumerate(candidate);
+	BigInteger higherDistance = candidate.enumerate(higher);
+	int comp = lowerDistance.compareTo(higherDistance);
+	if(comp <= 0) {
+		return lower;
+	}
+	return higher;
+}
+```
+Output:
+```
+188.18.253.203
+```
+Another way is to do a binary trie search.
+```
+IPv4AddressTrie addrTrie = new IPv4AddressTrie();
+for(IPv4Address addr : addresses) {
+	addrTrie.add(addr);
+}
+printAddr(near(addrTrie, candidate));
+
+static <E extends Address> E near(AddressTrie<E> trie, E candidate) {
+	// We find the address closest from below, and the address closest from above
+	E lower = trie.lower(candidate), higher = trie.higher(candidate);;
+	if(lower == null) {
+		return higher;
+	} else if(higher == null) {
+		return lower;
+	}
+	// Find the closest of the two
+	return closest(candidate, lower, higher);
+}
+```
+Output:
+```
+188.18.253.203
+```
+Another way is to do a binary tree search.
+```
+TreeSet<IPv4Address> addrTree = new TreeSet<>();
+for(IPv4Address addr : addresses) {
+	addrTree.add(addr);
+}
+printAddr(near(addrTree, candidate));
+
+static <E extends Address> E near(TreeSet<E> tree, E candidate) {
+	// We find the address closest from below, and the address closest from above
+	E lower = tree.lower(candidate), higher = tree.higher(candidate);
+	if(lower == null) {
+		return higher;
+	} else if(higher == null) {
+		return lower;
+	}
+	// Find the closest of the two
+	return closest(candidate, lower, higher);
+}
+```
+Output:
+```
+188.18.253.203
+```
+
 
 &#8203;
 ## Look up Associated IP Address Data by Containing Subnet or Matching Address
