@@ -92,6 +92,7 @@ This is a list of some of the many users of this library, some in [Maven themsel
 * [LakeSoul](https://lakesoul-io.github.io/)
 * [LG](https://www.lg.com/)
 * [Line](https://linecorp.com/)
+* [LinkSheet](https://github.com/1fexd/LinkSheet)
 * [LogicMonitor](https://logicmonitor.com)
 * [Lumen](https://www.lumen.com)
 * [Microsoft](https://www.microsoft.com/)
