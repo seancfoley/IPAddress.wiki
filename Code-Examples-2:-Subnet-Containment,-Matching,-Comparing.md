@@ -962,9 +962,9 @@ IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
 One way is to do a binary list search.
 ```java
-printAddr(near(ipv4Addresses, candidate));
+printAddr(listNear(ipv4Addresses, candidate));
 
-static <E extends Address> E near(ArrayList<E> addresses, E candidate) {
+static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 	addresses = (ArrayList<E>) addresses.clone(); // don't alter original list
 	Collections.sort(addresses);
 	int index = Collections.binarySearch(addresses, candidate);
@@ -1008,9 +1008,9 @@ IPv4AddressTrie addrTrie = new IPv4AddressTrie();
 for(IPv4Address addr : ipv4Addresses) {
 	addrTrie.add(addr);
 }
-printAddr(near(addrTrie, candidate));
+printAddr(trieNear(addrTrie, candidate));
 
-static <E extends Address> E near(AddressTrie<E> trie, E candidate) {
+static <E extends Address> E trieNear(AddressTrie<E> trie, E candidate) {
 	// We find the address closest from below, and the address closest from above
 	E lower = trie.lower(candidate), higher = trie.higher(candidate);;
 	if(lower == null) {
@@ -1026,15 +1026,15 @@ Output:
 ```
 188.18.253.203
 ```
-Another way is to do a binary tree search, here we use the `java.util.TreeSet` standard library type.
+Another way is to do a binary tree search, here we use the `java.util.TreeSet` standard library type, and the code is not much different than the code above using AddressTrie.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
 for(IPv4Address addr : ipv4Addresses) {
 	addrTree.add(addr);
 }
-printAddr(near(addrTree, candidate));
+printAddr(setNear(addrTree, candidate));
 
-static <E extends Address> E near(TreeSet<E> tree, E candidate) {
+static <E extends Address> E setNear(NavigableSet<E> tree, E candidate) {
 	// We find the address closest from below, and the address closest from above
 	E lower = tree.lower(candidate), higher = tree.higher(candidate);
 	if(lower == null) {
@@ -1045,6 +1045,14 @@ static <E extends Address> E near(TreeSet<E> tree, E candidate) {
 	// Find the closest of the two
 	return closest(candidate, lower, higher);
 }
+```
+Output:
+```
+188.18.253.203
+```
+In fact, we chose `NavigableSet` instead of `TreeSet` as the first parameter for a reason.  We can actually reuse the above method with the trie, since it takes `NavigableSet` as an argument, and a trie can be viewed as a `NavigableSet`.
+```java
+printAddr(setNear(addrTrie.asSet(), candidate));
 ```
 Output:
 ```
