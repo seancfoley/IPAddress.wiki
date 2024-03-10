@@ -7,7 +7,7 @@
 ## Users
 From [Maven Central](https://central.sonatype.com/search?name=ipaddress&namespace=com.github.seancfoley), this library has over 400,000 downloads from over 90,000 unique IP addresses monthly.  IPAddress is a part of seven influential [Apache](https://www.apache.org/) projects today, and a part of many leading projects and products, large and small.
 
-This is a list of some of the many users of this library, some in [Maven themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages):
+This is a list of some of the many users of this library, some in [Maven Central themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages):
 * [3D City DB](https://www.3dcitydb.org/)
 * [Absolute](https://www.absolute.com/)
 * [AdoptOpenJDK](https://adoptopenjdk.net/) IcedTeaWeb
