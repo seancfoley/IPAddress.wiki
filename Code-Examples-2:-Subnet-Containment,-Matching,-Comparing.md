@@ -956,7 +956,7 @@ intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.10
 
 &#8203;
 ## Select Address Closest to Arbitrary Address
-We reuse the IPv4 addresses in the variable addrStrs in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and the corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show three ways to find the address in the list closest to the 190.0.0.0 address.
+We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and its corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show three ways to find the address in the list closest to the 190.0.0.0 address.
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
