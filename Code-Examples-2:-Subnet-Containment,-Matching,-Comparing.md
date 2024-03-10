@@ -160,16 +160,16 @@ String addrStrs[] = {
 	"109.197.13.149", "212.253.90.11", "194.59.250.237", "37.99.32.144",
 	"185.148.82.122", "141.101.231.182", "37.99.32.76", "62.192.232.40",
 	"62.109.11.226"};
-ArrayList<IPv4Address> addresses = new ArrayList<>();
+ArrayList<IPv4Address> ipv4Addresses = new ArrayList<>();
 for(String str : addrStrs) {
-	addresses.add(new IPAddressString(str).getAddress().toIPv4());
+	ipv4Addresses.add(new IPAddressString(str).getAddress().toIPv4());
 }
 ```
 For this example, the CIDR prefix blocks will be /24 block of every address.  We construct a trie, adding those blocks to it:
 ```java
 int prefixBlockLen = 24;
 IPv4AddressTrie blocksTrie = new IPv4AddressTrie();
-for(IPv4Address addr : addresses) {
+for(IPv4Address addr : ipv4Addresses) {
 	blocksTrie.add(addr.toPrefixBlock(prefixBlockLen));
 }
 System.out.println("From the list of " + addrStrs.length +
@@ -246,7 +246,7 @@ For address 188.18.253.203 containing block is 188.18.253.0/24
 Using the addresses from the previous example, we construct a trie from those addresses:
 ```java
 IPv4AddressTrie addressTrie = new IPv4AddressTrie();
-for(IPv4Address addr : addresses) {
+for(IPv4Address addr : ipv4Addresses) {
 	addressTrie.add(addr);
 }
 System.out.println("There are " + addressTrie.size() + 
@@ -653,7 +653,6 @@ The compact trie view is
 └─● 2a00:5a60::ad2:ff
 ```
 
-
 &#8203;
 ## Select Address Ranges Containing Arbitrary Address or Subnet
 
@@ -948,13 +947,13 @@ intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.10
 
 &#8203;
 ## Select address closest to arbitrary address
-We reuse the IPv4 addresses in the variable addrStrs in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and the corresponding list `ArrayList<IPv4Address> addresses`.  We will show three ways to find the address closest to the 190.0.0.0 address.
+We reuse the IPv4 addresses in the variable addrStrs in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and the corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show three ways to find the address closest to the 190.0.0.0 address.
 ```
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
 One way is to do a binary list search.
 ```
-printAddr(near(addresses, candidate));
+printAddr(near(ipv4Addresses, candidate));
 
 static <E extends Address> E near(ArrayList<E> addresses, E candidate) {
 	addresses = (ArrayList<E>) addresses.clone(); // don't alter the original list
@@ -994,7 +993,7 @@ Output:
 Another way is to do a binary trie search.
 ```
 IPv4AddressTrie addrTrie = new IPv4AddressTrie();
-for(IPv4Address addr : addresses) {
+for(IPv4Address addr : ipv4Addresses) {
 	addrTrie.add(addr);
 }
 printAddr(near(addrTrie, candidate));
@@ -1018,7 +1017,7 @@ Output:
 Another way is to do a binary tree search.
 ```
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
-for(IPv4Address addr : addresses) {
+for(IPv4Address addr : ipv4Addresses) {
 	addrTree.add(addr);
 }
 printAddr(near(addrTree, candidate));
