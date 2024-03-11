@@ -956,11 +956,35 @@ intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.10
 
 &#8203;
 ## Select Address Closest to Arbitrary Address
-We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and its corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show three ways to find the address in the list closest to the 190.0.0.0 address.
+We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and its corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show different ways to find the address in the list closest to the 190.0.0.0 address.
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
-One way is to do a binary list search.
+One way is to check the distance to each address.
+```java
+printAddr(eachNear(ipv4Addresses, candidate));
+
+static <E extends Address> E eachNear(ArrayList<E> addresses, E candidate) {
+	E currentClosest = addresses.get(0);
+	BigInteger currentDistance = candidate.enumerate(currentClosest).abs();
+	for(int i = 1; i < addresses.size(); i++) {
+		E addr = addresses.get(i);
+		BigInteger distance = candidate.enumerate(addr).abs();
+		if(distance.compareTo(currentDistance) < 0) {
+			currentClosest = addr;
+			currentDistance = distance;
+		}
+	}
+	return currentClosest;
+}
+
+static void printAddr(Address addr) {
+	System.out.println(addr);
+}
+```
+If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
+
+First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
 
@@ -996,10 +1020,6 @@ static <E extends Address> E closest(E candidate, E lower, E higher) {
 		return lower;
 	}
 	return higher;
-}
-
-static void printAddr(Address addr) {
-	System.out.println(addr);
 }
 ```
 Output:
