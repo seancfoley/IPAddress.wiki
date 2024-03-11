@@ -1050,7 +1050,7 @@ Output:
 ```
 188.18.253.203
 ```
-Another way is to do a binary tree search, here we use the `java.util.TreeSet` standard library type, and the code is not much different than the code above using AddressTrie.
+Another way is to do a binary tree search with the `java.util.TreeSet` standard library type.  The code is not much different than the code above using AddressTrie.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
 for(IPv4Address addr : ipv4Addresses) {
@@ -1074,7 +1074,7 @@ Output:
 ```
 188.18.253.203
 ```
-In fact, we chose `NavigableSet` instead of `TreeSet` as the first parameter for a reason.  We can actually reuse the above method with the trie, since it takes `NavigableSet` as an argument, and a trie can be viewed as a `NavigableSet`.
+In fact, we chose `NavigableSet` instead of `TreeSet` as the first parameter for a reason.  We can actually reuse the above method with the trie, since it takes `NavigableSet` as an argument, and a trie can also be viewed as a `NavigableSet`.
 ```java
 printAddr(setNear(addrTrie.asSet(), candidate));
 ```
