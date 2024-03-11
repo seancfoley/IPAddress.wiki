@@ -960,7 +960,7 @@ We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
-One way is to check the distance to each address.
+One way is to check the distance to each and every address to find the closest.
 ```java
 printAddr(eachNear(ipv4Addresses, candidate));
 
@@ -981,6 +981,10 @@ static <E extends Address> E eachNear(ArrayList<E> addresses, E candidate) {
 static void printAddr(Address addr) {
 	System.out.println(addr);
 }
+```
+Output:
+```
+188.18.253.203
 ```
 If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
 
