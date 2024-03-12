@@ -150,6 +150,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Spotify](https://newsroom.spotify.com/company-info/)
 * [SPRYLAB](https://sprylab.com/en/)
 * [Sky](https://www.skygroup.sky/)
+* [SSL Search](https://medium.com/@harsh8v/ssl-search-a-tool-to-identify-infrastructure-and-discover-attack-surfaces-449c83269574)
 * [Stryker Project](https://zalex.dev/stryker/)
 * [Tabnine](https://www.tabnine.com/)
 * [Tenable](https://www.tenable.com/)
