@@ -116,6 +116,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Oracle](https://www.oracle.com/)
 * [Overleaf](https://www.overleaf.com/)
 * [Palantir](https://www.palantir-project.eu/)
+* [PeerBanHelper](https://github.com/Ghost-chu/PeerBanHelper)
 * [Pinpoint](https://pinpoint-apm.gitbook.io/pinpoint/)
 * [Play-iO](https://playio.cloud/) QWE Protocol
 * [Poly](https://www.poly.com/) Clariti Relay
