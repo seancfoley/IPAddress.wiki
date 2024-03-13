@@ -1,5 +1,7 @@
 * [Check if Subnet Contains Address or Subnet](#check-if-subnet-contains-address-or-subnet)
-* [Check if Address or Subnet Falls within Arbitrary Address Range](#check-if-address-or-subnet-falls-within-arbitrary-address-range)
+* [Get Position of Address in Subnet](#get-position-of-address-in-subnet)
+* [Get Distance between Two Addresses](#get-distance-between-two-addresses)
+* [Check if Address or Subnet Falls within Address Range](#check-if-address-or-subnet-falls-within-address-range)
 * [Select CIDR Prefix Block Subnets Containing an Address](#select-cidr-prefix-block-subnets-containing-an-address)
 * [Select Addresses Contained by a CIDR Prefix Block Subnet](#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](#get-prefix-blocks-common-to-list-of-addresses)
@@ -120,7 +122,200 @@ Output:
 
 
 &#8203;
-## Check if Address or Subnet Falls within Arbitrary Address Range
+## Get Position of Address in Subnet
+To find the position of the address relative to the subnet, we use the `enumerate` method.  The method is the inverse of the `increment` method, as shown with this pseudo-code:
+```
+subnet.increment(subnet.enumerate(address)) -> address
+subnet.enumerate(subnet.increment(value)) -> value
+```
+Applying the `enumerate` method returns the position as a `BigInteger`.  The argument to `enumerate` must be an individual address and not multi-valued, otherwise `null` is returned.
+```java
+static PositionResult findPosition(String subnetStr, String addressStr) {
+	IPAddress subnet = new IPAddressString(subnetStr).getAddress();
+	IPAddress address = new IPAddressString(addressStr).getAddress();
+	BigInteger position = subnet.enumerate(address);
+	return new PositionResult(subnet, address, position);
+}
+
+static void printPosition(String subnetStr, String addressStr) {
+	System.out.println(findPosition(subnetStr, addressStr));
+}
+```
+Simply for the purposes of this example, we provide a helper class `PositionResult` to illustrate interpreting the values returned from `enumerate`.
+```java
+static class PositionResult {
+	final IPAddress subnet, address;
+	final BigInteger position;
+	final String description;
+	
+	PositionResult(IPAddress subnet, IPAddress address, 
+			BigInteger position) {
+		this.subnet = subnet;
+		this.address = address;
+		this.position = position;
+		if(subnet.isMultiple()) {
+			if(position == null) {
+				description = "The address " + address + 
+					" is within the bounds but is not " +
+					"contained by the subnet " + subnet;
+			} else if(position.signum() < 0) {
+				description = "The address " + address + 
+					diff(position) + " the smallest element " + 
+					subnet.getLower() + " of subnet "  + subnet;
+			} else {
+				BigInteger count = subnet.getCount();
+				if(position.compareTo(count) < 0) {
+					description = "The address " + address +
+						" is address at index " + position + 
+						" in the subnet " + subnet;
+				} else {
+					description = "The address " + address + 
+						diff(position.subtract(count)) + 
+						" the largest element " + 
+						subnet.getUpper() + 
+						" of subnet " + subnet;
+				}
+			}
+		} else {
+			description = "The address " + address + diff(position) +
+				" the address " + subnet;
+		}
+	}
+
+	private static String diff(BigInteger diff) {
+		if(diff.signum() == 0) {
+			return " matches";
+		} else if(diff.compareTo(BigInteger.ONE) > 0) {
+			return " is " + diff + " addresses above";
+		} else if(diff.compareTo(BigInteger.ONE.negate()) < 0) {
+			return " is " + diff.negate() + " addresses below";
+		} else if(diff.signum() == 1) {
+			return " is 1 address above";
+		}
+		return " is 1 address below";
+	}
+
+	public String toString() {
+		return description;
+	}
+		
+	public boolean contains() {
+		return position.signum() >= 0 && 
+			position.compareTo(subnet.getCount()) < 0;
+	}
+}
+```
+Here are some example results.  Here are a couple of cases in which the address lies above the subnet bounds.
+```java
+printPosition("1000::/125", "1000::15ff");
+printPosition("1000-2000::/125", "2000::15ff");
+```
+Output:
+```
+The address 1000::15ff is 5623 addresses above the largest element 1000::7/125 of subnet 1000::/125
+The address 2000::15ff is 5623 addresses above the largest element 2000::7/125 of subnet 1000-2000::/125
+```
+Here are a couple of cases in which the address is within the subnet.
+```java
+printPosition("1000::/125", "1000::7");
+printPosition("1000-2000::/125", "2000::7");
+```
+Output:
+```
+The address 1000::7 is address at index 7 in the subnet 1000::/125
+The address 2000::7 is address at index 32775 in the subnet 1000-2000::/125
+```
+Here is a case in which the address is neither above, nor below, nor within the subnet.
+```java
+printPosition("1000-2000::/125", "1a00::8");
+```
+Output:
+```
+The address 1a00::8 is within the bounds but is not contained by the subnet 1000-2000::/125
+```
+Switching to IPv4, a few example results:
+```java
+printPosition("0.0.0.0/16", "0.0.2.2");
+printPosition("0.0.1-3.1-3", "0.0.2.2");
+printPosition("0.0.2.0/24", "0.0.2.2");
+```
+Output:
+```
+The address 0.0.2.2 is address at index 514 in the subnet 0.0.0.0/16
+The address 0.0.2.2 is address at index 4 in the subnet 0.0.1-3.1-3
+The address 0.0.2.2 is address at index 2 in the subnet 0.0.2.0/24
+```
+The enumerate method provides one more way of checking containment, although not the most efficient.  You can check if the index of an address in a subnet is non-negative and is less than the subnet element count.
+```java
+printContains("10.10.20.0/30", "10.10.20.3");
+printContains("10.10.20.0/30", "10.10.20.5");
+
+static void printContains(String subnetStr, String addressStr) {
+	PositionResult result = findPosition(subnetStr, addressStr);
+	System.out.println(result.subnet +  " contains " + result.address + " " + 
+			result.contains());
+}
+```
+Output:
+```
+10.10.20.0/30 contains 10.10.20.3 true
+10.10.20.0/30 contains 10.10.20.5 false
+```
+
+
+&#8203;
+## Get Distance between Two Addresses
+An address can be considered a subnet with a single element.  In this library the same type is used for both.
+
+As indicated in the [previous example](#get-position-of-address-in-subnet), if an address is above the bounds of a subnet, then the subnet's enumerate method returns the distance from the address to the subnet's upper bound added to 1 less than the subnet size.  If an address is below the bounds of a subnet, then the enumerate method returns the distance from the address to the subnet's lower bound.
+
+Translating this to a one-element subnet, the enumerate method returns the distance from the address to the one-element subnet, or put more simply, the distance between the two addresses.
+
+Reusing code from the [previous example](#get-position-of-address-in-subnet):
+```java
+printPosition("1a00::ffff", "1a00::ffff");
+printPosition("1a00::ffff", "1a00::1:0");
+printPosition("1a00::8", "1a00::ffff");
+```
+Output:
+```
+The address 1a00::ffff matches the address 1a00::ffff
+The address 1a00::1:0 is 1 address above the address 1a00::ffff
+The address 1a00::ffff is 65527 addresses above the address 1a00::8
+```
+Switching the two address args gives the negative:
+```java
+printPosition("1a00::ffff", "1a00::8");
+```
+Output:
+```
+The address 1a00::8 is 65527 addresses below the address 1a00::ffff
+```
+Here is the full IPv4 address space size, and the same for IPv6:
+```java	
+printPosition("0.0.0.0", "255.255.255.255");
+printPosition("::", "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff");
+```
+Output:
+```
+The address 255.255.255.255 is 4294967295 addresses above the address 0.0.0.0
+The address ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff is 340282366920938463463374607431768211455 addresses above the address ::
+```	
+The size of the IPv4 address space can fit into a long.  The `enumerateIPv4` method in `IPv4Address` returns a long.
+```java
+IPv4Address subnet = new IPAddressString("0.0.0.0").getAddress().toIPv4();
+IPv4Address address = new IPAddressString("255.255.255.255").getAddress().toIPv4();
+long position = subnet.enumerateIPv4(address);
+System.out.println("255.255.255.255 position in 0.0.0.0 is " + position);
+```
+Output:
+```
+255.255.255.255 position in 0.0.0.0 is 4294967295
+```
+
+
+&#8203;
+## Check if Address or Subnet Falls within Address Range
 ```java
 static void range(String lowerStr, String upperStr, String str)
 		throws AddressStringException  {
