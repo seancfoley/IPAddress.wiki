@@ -15,7 +15,9 @@ Creating, Parsing, Extracting Address/Subnet Info
 Subnet or Range Containment, Matching, and Comparing
 
 * [Check if Subnet Contains Address or Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#check-if-subnet-contains-address-or-subnet)
-* [Check if Address or Subnet Falls within Arbitrary Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#check-if-address-or-subnet-falls-within-arbitrary-address-range)
+* [Get Position of Address in Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#get-position-of-address-in-subnet)
+* [Get Distance between Two Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#get-distance-between-two-addresses)
+* [Check if Address or Subnet Falls within Address Range](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#check-if-address-or-subnet-falls-within-address-range)
 * [Select CIDR Prefix Block Subnets Containing an Address](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-cidr-prefix-block-subnets-containing-an-address)
 * [Select Addresses Contained by a CIDR Prefix Block Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-contained-by-a-cidr-prefix-block-subnet)
 * [Get Prefix Blocks Common to List of Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#get-prefix-blocks-common-to-list-of-addresses)
