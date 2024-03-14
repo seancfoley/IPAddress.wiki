@@ -123,7 +123,7 @@ Output:
 
 &#8203;
 ## Get Position of Address in Subnet
-To find the position of the address relative to the subnet, we use the `enumerate` method.  The method is the inverse of the `increment` method, as shown with this pseudo-code:
+To find the position of an address relative to a subnet, we use the `enumerate` method.  The method is the inverse of the `increment` method, as shown with this pseudo-code:
 ```
 subnet.increment(subnet.enumerate(address)) -> address
 subnet.enumerate(subnet.increment(value)) -> value
