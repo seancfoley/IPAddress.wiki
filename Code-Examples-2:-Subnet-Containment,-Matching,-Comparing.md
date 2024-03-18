@@ -245,7 +245,7 @@ The address 0.0.2.2 is address at index 514 in the subnet 0.0.0.0/16
 The address 0.0.2.2 is address at index 4 in the subnet 0.0.1-3.1-3
 The address 0.0.2.2 is address at index 2 in the subnet 0.0.2.0/24
 ```
-The enumerate method provides one more way of checking containment, although not the most efficient.  You can check if the index of an address in a subnet is non-negative and is less than the subnet element count.
+The `enumerate` method provides one more way of [checking containment](#check-if-subnet-contains-address-or-subnet), although not the most efficient.  You can check if the index of an address in a subnet is non-negative and is less than the subnet element count.
 ```java
 printContains("10.10.20.0/30", "10.10.20.3");
 printContains("10.10.20.0/30", "10.10.20.5");
