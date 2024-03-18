@@ -166,7 +166,7 @@ static class PositionResult {
 				BigInteger count = subnet.getCount();
 				if(position.compareTo(count) < 0) {
 					description = "The address " + address +
-						" is address at index " + position + 
+						" is at index " + position + 
 						" in the subnet " + subnet;
 				} else {
 					description = "The address " + address + 
@@ -222,8 +222,8 @@ printPosition("1000-2000::/125", "2000::7");
 ```
 Output:
 ```
-The address 1000::7 is address at index 7 in the subnet 1000::/125
-The address 2000::7 is address at index 32775 in the subnet 1000-2000::/125
+The address 1000::7 is at index 7 in the subnet 1000::/125
+The address 2000::7 is at index 32775 in the subnet 1000-2000::/125
 ```
 Here is a case in which the address is neither above, nor below, nor within the subnet.
 ```java
@@ -241,9 +241,9 @@ printPosition("0.0.2.0/24", "0.0.2.2");
 ```
 Output:
 ```
-The address 0.0.2.2 is address at index 514 in the subnet 0.0.0.0/16
-The address 0.0.2.2 is address at index 4 in the subnet 0.0.1-3.1-3
-The address 0.0.2.2 is address at index 2 in the subnet 0.0.2.0/24
+The address 0.0.2.2 is at index 514 in the subnet 0.0.0.0/16
+The address 0.0.2.2 is at index 4 in the subnet 0.0.1-3.1-3
+The address 0.0.2.2 is at index 2 in the subnet 0.0.2.0/24
 ```
 The `enumerate` method provides one more way of [checking containment](#check-if-subnet-contains-address-or-subnet), although not the most efficient.  You can check if the index of an address in a subnet is non-negative and is less than the subnet element count.
 ```java
