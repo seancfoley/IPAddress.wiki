@@ -13,6 +13,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [AdoptOpenJDK](https://adoptopenjdk.net/) IcedTeaWeb
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
+* [Akamai](https://www.akamai.com/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Anva](https://anva.nl/)
