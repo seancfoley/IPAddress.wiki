@@ -14,6 +14,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Adscore](https://www.adscore.com/) Client Libraries
 * [Ailleron](https://ailleron.com/)
 * [Akamai](https://www.akamai.com/)
+* [akto](https://www.akto.io/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Anva](https://anva.nl/)
