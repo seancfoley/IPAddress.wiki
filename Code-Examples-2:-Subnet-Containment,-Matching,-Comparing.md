@@ -1139,7 +1139,7 @@ We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
-One way is to check the distance to each and every address to find the closest.
+One way is to check the distance to each and every address, to find the closest.
 ```java
 printAddr(eachNear(ipv4Addresses, candidate));
 
