@@ -205,32 +205,22 @@ static class PositionResult {
 	}
 }
 ```
-Here are some example results.  Here are a couple of cases in which the address lies above the subnet bounds.
+Here are some example results.  Here are a couple of cases in which the address lies above the subnet bounds, 
+followed by a couple of cases in which the address is within the subnet, 
+followed by a case in which the address is neither above, below, nor within the subnet.
 ```java
 printPosition("1000::/125", "1000::15ff");
 printPosition("1000-2000::/125", "2000::15ff");
+printPosition("1000::/125", "1000::7");
+printPosition("1000-2000::/125", "2000::7");
+printPosition("1000-2000::/125", "1a00::8");
 ```
 Output:
 ```
 The address 1000::15ff is 5623 addresses above the largest element 1000::7/125 of subnet 1000::/125
 The address 2000::15ff is 5623 addresses above the largest element 2000::7/125 of subnet 1000-2000::/125
-```
-Here are a couple of cases in which the address is within the subnet.
-```java
-printPosition("1000::/125", "1000::7");
-printPosition("1000-2000::/125", "2000::7");
-```
-Output:
-```
 The address 1000::7 is at index 7 in the subnet 1000::/125
 The address 2000::7 is at index 32775 in the subnet 1000-2000::/125
-```
-Here is a case in which the address is neither above, nor below, nor within the subnet.
-```java
-printPosition("1000-2000::/125", "1a00::8");
-```
-Output:
-```
 The address 1a00::8 is within the bounds but is not contained by the subnet 1000-2000::/125
 ```
 Switching to IPv4, a few example results:
