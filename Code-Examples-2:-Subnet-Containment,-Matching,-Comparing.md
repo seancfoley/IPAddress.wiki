@@ -141,7 +141,7 @@ static void printPosition(String subnetStr, String addressStr) {
 	System.out.println(findPosition(subnetStr, addressStr));
 }
 ```
-Simply for the purposes of this example, we provide a helper class `PositionResult` to illustrate interpreting the values returned from `enumerate`.
+Simply for the purposes of this example, we provide a helper class `PositionResult` to illustrate how to interpret the values returned from `enumerate`.
 ```java
 static class PositionResult {
 	final IPAddress subnet, address;
@@ -261,24 +261,18 @@ As indicated in the [previous example](#get-position-of-address-in-subnet), if a
 
 Translating this to a one-element subnet, the `enumerate` method returns the distance from the address to the one-element subnet, or put more simply, the distance between the two addresses.
 
-Reusing code from the [previous example](#get-position-of-address-in-subnet):
+Reusing the printPosition function from the [previous example](#get-position-of-address-in-subnet):
 ```java
 printPosition("1a00::ffff", "1a00::ffff");
 printPosition("1a00::ffff", "1a00::1:0");
 printPosition("1a00::8", "1a00::ffff");
+printPosition("1a00::ffff", "1a00::8"); // flip the args
 ```
 Output:
 ```
 The address 1a00::ffff matches the address 1a00::ffff
 The address 1a00::1:0 is 1 address above the address 1a00::ffff
 The address 1a00::ffff is 65527 addresses above the address 1a00::8
-```
-Switching the two address args gives the negative:
-```java
-printPosition("1a00::ffff", "1a00::8");
-```
-Output:
-```
 The address 1a00::8 is 65527 addresses below the address 1a00::ffff
 ```
 Here is the full IPv4 address space size, and the same for IPv6:
@@ -291,16 +285,16 @@ Output:
 The address 255.255.255.255 is 4294967295 addresses above the address 0.0.0.0
 The address ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff is 340282366920938463463374607431768211455 addresses above the address ::
 ```	
-The size of the IPv4 address space can fit into a long.  The `enumerateIPv4` method in `IPv4Address` returns a long.
+We can instead use a 64-bit long integer for IPv4, since the size of the IPv4 address space can fit into a `long`.  The `enumerateIPv4` method of `IPv4Address` returns a `long`.
 ```java
 IPv4Address subnet = new IPAddressString("0.0.0.0").getAddress().toIPv4();
 IPv4Address address = new IPAddressString("255.255.255.255").getAddress().toIPv4();
 long position = subnet.enumerateIPv4(address);
-System.out.println("255.255.255.255 position in 0.0.0.0 is " + position);
+System.out.println("The distance of 255.255.255.255 from 0.0.0.0 is " + position);
 ```
 Output:
 ```
-255.255.255.255 position in 0.0.0.0 is 4294967295
+The distance of 255.255.255.255 from 0.0.0.0 is 4294967295
 ```
 
 
