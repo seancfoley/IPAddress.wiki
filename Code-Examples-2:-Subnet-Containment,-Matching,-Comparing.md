@@ -141,7 +141,7 @@ static void printPosition(String subnetStr, String addressStr) {
 	System.out.println(findPosition(subnetStr, addressStr));
 }
 ```
-Simply for the purposes of this example, we provide a helper class `PositionResult` to illustrate how to interpret the values returned from `enumerate`.  This helper class might not look sample, but it really just boils down to 4 possibilities: below a subnet, above a subnet, within a subnet, and neither above nor below nor within.  When the subnet is just an address, as shown in the example to follow this one, they all translate to the distance to an address.
+Simply for the purposes of this example, we provide a helper class `PositionResult` to illustrate how to interpret the values returned from `enumerate`.  This helper class might not look simple, but it really just boils down to 4 possibilities: below a subnet, above a subnet, within a subnet, and neither above nor below nor within.  When the subnet is just an address, as shown in the example to follow this one, all 4 translate to the distance to an address.
 ```java
 static class PositionResult {
 	final IPAddress subnet, address;
