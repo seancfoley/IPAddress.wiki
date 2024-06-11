@@ -56,7 +56,6 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Disney](https://www.disney.com/)
 * [Dell](https://www.dellemc.com/)
 * [DN42](https://dn42.dev)
-* [Ecosia](https://www.ecosia.org/)
 * [Ecotel](https://www.ecotel.de/)
 * [ecovaci](https://github.com/ecovaci) winfoom
 * [Edgeness](https://edgeness.leeds.ac.uk/) onos
