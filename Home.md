@@ -36,6 +36,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Azisaba Network](https://www.azisaba.net/) SimpleProxy
 * [BanManagement](https://banmanagement.com/) BanManager
 * [Basenet](https://www.basenet.us/)
+* [BetterBe](https://www.betterbe.com/)
 * [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
 * [Broadcom](https://www.broadcom.com/)
 * [Buddhist Digital Resource Center Auth Library](https://www.tbrc.org/)
