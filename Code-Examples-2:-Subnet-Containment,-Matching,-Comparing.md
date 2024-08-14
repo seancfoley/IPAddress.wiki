@@ -249,9 +249,9 @@ printPosition("1a00::ffff", "1a00::8"); // flip the args
 ```
 Output:
 ```
-1a00::ffff is 65527 above 1a00::8
 1a00::ffff matches 1a00::ffff
 1a00::1:0 is 1 above 1a00::ffff
+1a00::ffff is 65527 above 1a00::8
 1a00::8 is 65527 below 1a00::ffff
 ```
 Here is the full IPv4 address space size, and the same for IPv6:
