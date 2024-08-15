@@ -108,6 +108,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [NAVER](https://navercorp.com/en)
 * [Needham Software](https://needhamsoftware.com/) jesterj
 * [Neo4j](https://neo4j.com/)
+* [Netflix](https://www.netflix.com/)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
 * [Nube iO](http://nube-io.com/)
