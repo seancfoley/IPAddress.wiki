@@ -35,7 +35,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [ATT](https://www.att.com/)
 * [Azisaba Network](https://www.azisaba.net/) SimpleProxy
 * [BanManagement](https://banmanagement.com/) BanManager
-* [Basenet](https://www.basenet.us/)
+* [Basenet](https://basenet.com/)
 * [BetterBe](https://www.betterbe.com/)
 * [bit4woo](https://www.bilibili.com/video/BV1eA411P7xC/) Domain Hunter Pro 
 * [Broadcom](https://www.broadcom.com/)
@@ -51,7 +51,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Coc Coc](https://coccoc.com/)
 * [Comcast](https://corporate.comcast.com/)
 * [Commonwealth Bank of Australia](https://www.commbank.com.au/)
-* [DI2E](https://www.di2e.net/)
+* DI2E
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
 * [Disney](https://www.disney.com/)
@@ -146,7 +146,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [SET](https://set-sas.fr/)
 * [Siemens](https://www.siemens.com/)
 * [Silver Peak](https://www.silver-peak.com/)
-* [Simplexi](https://www.simplexi.co/)
+* [Simplexi](https://www.simplexi.io/)
 * [Screenovate](https://www.screenovate.com/)
 * [Snowplow](https://snowplowanalytics.com/) IAB Spiders And Robots Client
 * [Softailor](https://softailor.ru/)
@@ -157,7 +157,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Sky](https://www.skygroup.sky/)
 * [SSL Search](https://medium.com/@harsh8v/ssl-search-a-tool-to-identify-infrastructure-and-discover-attack-surfaces-449c83269574)
 * [StarRocks](https://starrocks.io/)
-* [Stryker Project](https://zalex.dev/stryker/)
+* [Stryker Project](https://github.com/stryker-project)
 * [Tabnine](https://www.tabnine.com/)
 * [Tenable](https://www.tenable.com/)
 * [Teradata](https://www.teradata.com/)
