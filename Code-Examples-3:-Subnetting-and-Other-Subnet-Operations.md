@@ -1,5 +1,5 @@
 * [Iterate through Subnet](#iterate-through-subnet)  
-* [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
+* [Iterate at Subnet Boundaries](#iterate-at-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
 * [From Start and End Address, Get Minimal List of CIDR Blocks Spanning the Range](#from-start-and-end-address-get-minimal-list-of-cidr-blocks-spanning-the-range)
 * [From Start and End Address, Get Single CIDR Block Covering Both](#from-start-and-end-address-get-single-cidr-block-covering-both)
@@ -110,7 +110,7 @@ Output:
 ```
 
 &#8203;
-## Iterate through Subnet Boundaries
+## Iterate at Subnet Boundaries
 List addresses at the beginning and end of a subnet's address range.  Unlike the [previous example](#iterate-through-subnet), no caution is required with large subnets.
 ```java
 show("2001:db8:abcd:0012::/64");
