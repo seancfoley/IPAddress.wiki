@@ -1,16 +1,16 @@
 * [Iterate through Subnet](#iterate-through-subnet)  
 * [Iterate through Subnet Boundaries](#iterate-through-subnet-boundaries)
 * [Sequential or Parallel Operations on Subnets using Streams](#sequential-or-parallel-operations-on-subnets-using-streams)
-* [From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range](#from-start-and-end-address-get-a-minimal-list-of-cidr-blocks-spanning-the-range)
-* [From Start and End Address, Get a Single CIDR Block Covering Both](#from-start-and-end-address-get-a-single-cidr-block-covering-both)
-* [Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks](#merge-a-list-of-addresses-or-subnets-into-a-minimal-list-of-cidr-blocks)
-* [Break a CIDR Prefix Block into Direct Component Blocks](#break-a-cidr-prefix-block-into-direct-component-blocks)
-* [Iteratively Break a CIDR Prefix Block into Component Blocks](#iteratively-break-a-cidr-prefix-block-into-component-blocks)
+* [From Start and End Address, Get Minimal List of CIDR Blocks Spanning the Range](#from-start-and-end-address-get-minimal-list-of-cidr-blocks-spanning-the-range)
+* [From Start and End Address, Get Single CIDR Block Covering Both](#from-start-and-end-address-get-single-cidr-block-covering-both)
+* [Merge List of Addresses or Subnets into Minimal List of CIDR Blocks](#merge-list-of-addresses-or-subnets-into-minimal-list-of-cidr-blocks)
+* [Break CIDR Prefix Block into Direct Component Blocks](#break-cidr-prefix-block-into-direct-component-blocks)
+* [Iteratively Break CIDR Prefix Block into Component Blocks](#iteratively-break-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
 * [Variable Length Subnetting](#variable-length-subnetting)
 * [Automatic Subnetting](#automatic-subnetting)
-* [From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range](#from-start-and-end-address-get-a-minimal-list-of-spanning-subnets-each-with-segments-either-single-valued-or-full-range)
+* [From Start and End Address, Get Minimal List of Spanning Subnets with Single-Valued or Full-Range Segments](#from-start-and-end-address-get-minimal-list-of-spanning-subnets-with-single-valued-or-full-range-segments)
 
 &#8203;
 ## Iterate through Subnet
@@ -213,7 +213,7 @@ Output:
 
 
 &#8203;
-## From Start and End Address, Get a Minimal List of CIDR Blocks Spanning the Range
+## From Start and End Address, Get Minimal List of CIDR Blocks Spanning the Range
 ```java
 toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 toPrefixBlocks("1.1.1.111", "1.1.1.120");
@@ -239,7 +239,7 @@ CIDR prefix blocks are [1.1.1.111/32, 1.1.1.112/29, 1.1.1.120/32]
 ```
 
 &#8203;
-## From Start and End Address, Get a Single CIDR Block Covering Both
+## From Start and End Address, Get Single CIDR Block Covering Both
 In the example above, the prefix blocks span the range exactly.  If you are looking for just a single prefix block including both addresses:
 ```java
 toPrefixBlock("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
@@ -265,7 +265,7 @@ Output:
 
 
 &#8203;
-## Merge a List of Addresses or Subnets into a Minimal List of CIDR Blocks
+## Merge List of Addresses or Subnets into Minimal List of CIDR Blocks
 ```java
 print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
 print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
@@ -291,7 +291,7 @@ blocks are [209.152.214.112/30, 209.152.214.116/32, 209.152.214.118/31]
 blocks are [1:2:3:4::/63]
 ```
 &#8203;
-## Break a CIDR Prefix Block into Direct Component Blocks
+## Break CIDR Prefix Block into Direct Component Blocks
 
 Starting with a prefix block subnet, you can increase the prefix length of the subnet, while not changing the address values themselves.  Then the set of addresses have multiple different prefixes.  Then you can iterate through those prefix blocks.
 
@@ -319,7 +319,7 @@ Output:
     subnets: [192.168.0.0/30, 192.168.0.4/30, 192.168.0.8/30, 192.168.0.12/30]
 
 &#8203;
-## Iteratively Break a CIDR Prefix Block into Component Blocks
+## Iteratively Break CIDR Prefix Block into Component Blocks
 
 You can iterate through prefixes repeatedly, in different orders.
 
@@ -770,7 +770,7 @@ Allocating subnets from [192.168.10.0/24] for blocks of size [30, 20, 2, 2, 2]
 ```
 
 &#8203;
-## From Start and End Address, Get a Minimal List of Spanning Subnets, each with Segments either Single-Valued or Full-Range
+## From Start and End Address, Get Minimal List of Spanning Subnets with Single-Valued or Full-Range Segments
 Given an address range, we can first split into a minimal list of sequential blocks.  From there, we can split them further so that no segment in the final list is neither single-valued nor full-range.  As in many examples, this code works for both IPv4 and IPv6.
 ```java
 static void example(String lowerStr, String upperStr) {
