@@ -10,6 +10,7 @@
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
 * [Variable Length Subnetting](#variable-length-subnetting)
 * [Automatic Subnetting](#automatic-subnetting)
+* [Allocate Multi-Nested Equal-Size Subnet Blocks](#allocate-multi-nested-equal-size-subnet-blocks)
 * [From Start and End Address, Get Minimal List of Spanning Subnets with Single-Valued or Full-Range Segments](#from-start-and-end-address-get-minimal-list-of-spanning-subnets-with-single-valued-or-full-range-segments)
 
 &#8203;
@@ -768,6 +769,184 @@ Allocating subnets from [192.168.10.0/24] for blocks of size [30, 20, 2, 2, 2]
 4 192.168.10.68/30 for 2 hosts and 2 reserved addresses
 5 192.168.10.72/30 for 2 hosts and 2 reserved addresses
 ```
+
+
+&#8203;
+## Allocate Multi-Nested Equal-Size Subnet Blocks
+In this example we assign address blocks to subnets in cloud availability zones.
+
+Suppose we had a list of cloud accounts, and suppose we had the private blocks 10.0.0.0/8 and fd00::/64 available to use.  For each account, we wish to allocate a subnet of about 2000 addresses for each availability zone in a list of cloud regions.
+```java
+String accounts[] = new String[] {"Account A", "Account B"};
+	
+static class Region {
+	String name, availabilityZones[];
+		
+	Region(String name, String availabilityZones[]) {
+		this.name = name;
+		this.availabilityZones = availabilityZones;
+	}
+}
+	
+Region regions[] = new Region[] {
+	new Region("eu-west-1", new String[] {"a", "b", "c"}),
+	new Region("ap-southeast-1", new String[] {"a", "b"}),
+};
+```
+We want to organize the addresses so there is a subnet for each region, from which we allocate subnets for each account, from which we allocate subnets for each availability zone.
+
+Each subnet would be associated with an instance of `AssignedBlock`.
+```java
+static class AssignedBlock {
+	String account, region, availabilityZone;
+		
+	AssignedBlock(String account, String region, String availabilityZone) {
+		this.account = account;
+		this.region = region;
+		this.availabilityZone = availabilityZone;
+	}
+		
+	@Override
+	public String toString() {
+		String str = availabilityZone;
+		if (str == null) {
+			str = account;
+			if (str == null) {
+				str = region; // a regional subnet
+			} // else an account subnet
+		} else {
+			// an availability zone subnet
+			str = account + " " + region + availabilityZone;
+		}
+		return str;
+	}
+}
+```
+To do this, we will map the allocated subnets to instances of `AssignedBlock`.  To store the mappings, we will use IPv4 and IPv6 tries, which will maintain the subnet containment structure.  We will use the dual trie type `DualIPv4v6AssociativeTries`, allowing the `allocateSubnets` function to be IP-version agnostic.  At each level, given a block to be used for allocation, it adjusts the prefix length, and then dishes out blocks with a prefix block iterator.  
+
+The initial bits in the subnets' prefix designate the region, the next 6 bits designate the account, the next 3 bits designate the availability zone, and the final 11 host bits form the availability zone subnet block.
+```java
+void allocate() {
+	DualIPv4v6AssociativeTries<AssignedBlock> tries = new DualIPv4v6AssociativeTries<>();
+
+	allocateSubnets("10.0.0.0/8", accounts, regions, tries);
+	allocateSubnets("fd00::/64", accounts, regions, tries);
+
+	System.out.println(tries);
+}
+
+void allocateSubnets(
+	String addressBlockStr,
+	String accounts[],
+	Region regions[],
+	DualIPv4v6AssociativeTries<AssignedBlock> tries) {
+		
+	IPAddress block = new IPAddressString(addressBlockStr).getAddress();
+		
+	// add the base block to the tries
+	tries.add(block);
+		
+	// add the root ::0/0 or 0.0.0.0/0 to be a part of the hierarchy
+	tries.add(block.setPrefixLength(0).toPrefixBlock());
+
+	// 11-bit blocks for each availability zone,
+	// 3 preceding prefix bits for each availability zone,
+	// 6 preceding prefix bits for each account, 
+	// the remaining initial bits for each region
+	int addrBlockSize = 11, avZoneBlockSize = 3, accountBlockSize = 6;
+	int totalBlockSize = addrBlockSize + avZoneBlockSize + accountBlockSize;
+		
+	// set the prefix length for the regional subnets, then create the subnet iterator
+	int regionPrefixLen = block.getBitCount() - totalBlockSize;
+	IPAddress regionBlocks = block.setPrefixLength(regionPrefixLen, false);
+	Iterator<? extends IPAddress> regionIterator = regionBlocks.prefixBlockIterator();
+		
+	for(Region region: regions) {
+		// each region gets a block
+		IPAddress regionBlock = regionIterator.next();
+		tries.put(regionBlock, new AssignedBlock(null, region.name, null));
+
+		int accountPrefixLen = regionPrefixLen + accountBlockSize;
+		IPAddress accountBlocks = regionBlock.setPrefixLength(accountPrefixLen, false);
+		Iterator<? extends IPAddress> accountBlockIterator = accountBlocks.prefixBlockIterator();
+
+		for(String account: accounts) {
+			// each account gets a block in each region
+			IPAddress accountBlock = accountBlockIterator.next();
+			tries.put(accountBlock, new AssignedBlock(account, null, null));
+
+			int avZonePrefixLen = accountPrefixLen + avZoneBlockSize;
+			IPAddress avZoneBlocks = accountBlock.setPrefixLength(avZonePrefixLen, false);
+			Iterator<? extends IPAddress> avZoneBlockIterator = avZoneBlocks.prefixBlockIterator();
+
+			for (String avZone: region.availabilityZones) {
+				// each availability zone gets a block in each account
+				tries.put(avZoneBlockIterator.next(),
+					new AssignedBlock(account, region.name, avZone));
+			}
+		}
+	}
+}
+```
+The nested block allocations are clear when the trie is printed.
+```
+○ * (36)
+├─● 0.0.0.0/0 (18)
+│ └─● 10.0.0.0/8 (17)
+│   └─○ 10.0.0.0/11 (16)
+│     ├─● 10.0.0.0/12 = eu-west-1 (9)
+│     │ └─○ 10.0.0.0/17 (8)
+│     │   ├─● 10.0.0.0/18 = Account A (4)
+│     │   │ └─○ 10.0.0.0/19 (3)
+│     │   │   ├─○ 10.0.0.0/20 (2)
+│     │   │   │ ├─● 10.0.0.0/21 = Account A eu-west-1a (1)
+│     │   │   │ └─● 10.0.8.0/21 = Account A eu-west-1b (1)
+│     │   │   └─● 10.0.16.0/21 = Account A eu-west-1c (1)
+│     │   └─● 10.0.64.0/18 = Account B (4)
+│     │     └─○ 10.0.64.0/19 (3)
+│     │       ├─○ 10.0.64.0/20 (2)
+│     │       │ ├─● 10.0.64.0/21 = Account B eu-west-1a (1)
+│     │       │ └─● 10.0.72.0/21 = Account B eu-west-1b (1)
+│     │       └─● 10.0.80.0/21 = Account B eu-west-1c (1)
+│     └─● 10.16.0.0/12 = ap-southeast-1 (7)
+│       └─○ 10.16.0.0/17 (6)
+│         ├─● 10.16.0.0/18 = Account A (3)
+│         │ └─○ 10.16.0.0/20 (2)
+│         │   ├─● 10.16.0.0/21 = Account A ap-southeast-1a (1)
+│         │   └─● 10.16.8.0/21 = Account A ap-southeast-1b (1)
+│         └─● 10.16.64.0/18 = Account B (3)
+│           └─○ 10.16.64.0/20 (2)
+│             ├─● 10.16.64.0/21 = Account B ap-southeast-1a (1)
+│             └─● 10.16.72.0/21 = Account B ap-southeast-1b (1)
+└─● ::/0 (18)
+  └─● fd00::/64 (17)
+    └─○ fd00::/107 (16)
+      ├─● fd00::/108 = eu-west-1 (9)
+      │ └─○ fd00::/113 (8)
+      │   ├─● fd00::/114 = Account A (4)
+      │   │ └─○ fd00::/115 (3)
+      │   │   ├─○ fd00::/116 (2)
+      │   │   │ ├─● fd00::/117 = Account A eu-west-1a (1)
+      │   │   │ └─● fd00::800/117 = Account A eu-west-1b (1)
+      │   │   └─● fd00::1000/117 = Account A eu-west-1c (1)
+      │   └─● fd00::4000/114 = Account B (4)
+      │     └─○ fd00::4000/115 (3)
+      │       ├─○ fd00::4000/116 (2)
+      │       │ ├─● fd00::4000/117 = Account B eu-west-1a (1)
+      │       │ └─● fd00::4800/117 = Account B eu-west-1b (1)
+      │       └─● fd00::5000/117 = Account B eu-west-1c (1)
+      └─● fd00::10:0/108 = ap-southeast-1 (7)
+        └─○ fd00::10:0/113 (6)
+          ├─● fd00::10:0/114 = Account A (3)
+          │ └─○ fd00::10:0/116 (2)
+          │   ├─● fd00::10:0/117 = Account A ap-southeast-1a (1)
+          │   └─● fd00::10:800/117 = Account A ap-southeast-1b (1)
+          └─● fd00::10:4000/114 = Account B (3)
+            └─○ fd00::10:4000/116 (2)
+              ├─● fd00::10:4000/117 = Account B ap-southeast-1a (1)
+              └─● fd00::10:4800/117 = Account B ap-southeast-1b (1)
+```
+
 
 &#8203;
 ## From Start and End Address, Get Minimal List of Spanning Subnets with Single-Valued or Full-Range Segments
