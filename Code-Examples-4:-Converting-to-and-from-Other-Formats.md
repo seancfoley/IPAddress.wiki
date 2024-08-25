@@ -6,9 +6,10 @@
 * [Convert to/from IPv4 Address from/to IPv6 Address](#convert-tofrom-ipv4-address-fromto-ipv6-address)
 * [Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address](#extend-address-classes-for-customized-conversion-tofrom-ipv4-address-fromto-ipv6-address)
 * [Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order](#writeread-addresses-tofrom-direct-byte-buffer-in-native-byte-order)
+* [Range over Trie Iterators of Subnet Mappings to Produce Nested Subnet Yaml](#range-over-trie-iterators-of-subnet-mappings-to-produce-nested-subnet-yaml)
+
 
 &#8203;
-
 ## Produce a Variety of Strings of an Address for Text Search
 ```java
 strings("ffff::a000:0/108");
@@ -242,7 +243,8 @@ static ConvertedIPv4Address convert(IPv6Address ipv6Address)  {
 	IPv4Address result;
 	ConversionFlags flags= new ConversionFlags();
 	if(flags.isTeredo = ipv6Address.isTeredo()) {
-		IPv4AddressSection section = new IPv4AddressSection(~ipv6Address.getEmbeddedIPv4Address().intValue());
+		IPv4AddressSection section = new IPv4AddressSection(
+			~ipv6Address.getEmbeddedIPv4Address().intValue());
 		result = ipv6Address.getIPv4Network().getAddressCreator().createAddress(section);
 		flags.teredoServer = ipv6Address.getEmbeddedIPv4Address(4);
 		flags.teredoFlags = ipv6Address.getSegment(4).getSegmentValue();
@@ -791,3 +793,147 @@ Output:
 
     IPv4: [1.2.3.4, 127.0.0.1]
     IPv6: [1:2:3:4:5:6:7:8, ::1]
+
+
+&#8203;
+## Range over Trie Iterators of Subnet Mappings to Produce Nested Subnet Yaml
+In a [preceding example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#allocate-multi-nested-equal-size-subnet-blocks) we produced dual IPv4/IPv6 tries of subnet mappings.
+
+In this example, the dual tries are converted to a yaml string showing the subnet containment and mappings.
+
+The instance of `ipaddr.DualIPv4v6AssociativeTries<AssignedBlock>` does not provide node iterators directly, but you can still get a node iterator from each individual trie.  Starting with the `tries` variable created in the function named `allocate` of the [preceding example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#allocate-multi-nested-equal-size-subnet-blocks), the yaml is created from each individual trie. 
+```java
+StringBuilder builder = new StringBuilder();
+builder.append("---\n");
+trieYaml(tries.getIPv4Trie(), builder);
+trieYaml(tries.getIPv6Trie(), builder);
+String str = builder.toString();
+System.out.println(str);
+```
+For the proper nested structure in the yaml, each child subnet follows each parent, but with an indentation.  This requires a [pre-order trie traversal](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/format/util/AddressTrie.html).  The methods [`containingFirstIterator`](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/format/util/AddressTrie.html#containingFirstIterator-boolean-) or [`containingFirstAllNodeIterator`](https://seancfoley.github.io/IPAddress/IPAddress/apidocs/inet/ipaddr/format/util/AddressTrie.html#containingFirstAllNodeIterator-boolean-) provide a node iterator with this ordering.  Needing to show only the assigned subnets, not all subnets in the trie, `containingFirstIterator` is sufficient.
+
+The indentation of each yaml line is calculated by following each iterated node to the root of the trie, to determine that node's depth.
+```java
+<K extends IPAddress> void trieYaml(
+	AssociativeAddressTrie<K, AssignedBlock> trie, 
+	Appendable out) throws IOException {
+
+	Iterator<? extends AssociativeTrieNode<K, AssignedBlock>> iterator =
+		trie.containingFirstIterator(true);
+	
+	while(iterator.hasNext()) {
+		AssociativeTrieNode<K, AssignedBlock> node = iterator.next();
+			
+		// The indentation of each line corresponds to the subnet depth,
+		// the number of containing subnets per subnet,
+		// which is the number of added parent nodes for each subnet.
+		int parentCount = 0;
+		for(AssociativeTrieNode<K,AssignedBlock> parent = node.getParent(); 
+				parent != null; parent = parent.getParent()) {
+			if(parent.isAdded()) {
+				parentCount++;
+			}
+		}
+		int indentation = 4 * parentCount; // each indent is 4 spaces
+		if(indentation > spaces.length()) {
+			spaces += spaces;
+		}
+		out.append(spaces.substring(0, indentation));
+		out.append(node.getKey().toString());
+		AssignedBlock block = node.getValue();
+		String valStr = block == null ? "" : block.toString();
+		if(node.size() > 1 && valStr.length() > 0) {
+			out.append(": # ");
+		} else {
+			out.append(": ");
+		}
+		out.append(valStr);
+		out.append("\n");
+	}
+}
+	
+String spaces = "    "; // 4 spaces to start, for the first indent
+```
+The yaml follows:
+```
+---
+0.0.0.0/0: 
+    10.0.0.0/8: 
+        10.0.0.0/12: # eu-west-1
+            10.0.0.0/18: # Account A
+                10.0.0.0/21: Account A eu-west-1a
+                10.0.8.0/21: Account A eu-west-1b
+                10.0.16.0/21: Account A eu-west-1c
+            10.0.64.0/18: # Account B
+                10.0.64.0/21: Account B eu-west-1a
+                10.0.72.0/21: Account B eu-west-1b
+                10.0.80.0/21: Account B eu-west-1c
+        10.16.0.0/12: # ap-southeast-1
+            10.16.0.0/18: # Account A
+                10.16.0.0/21: Account A ap-southeast-1a
+                10.16.8.0/21: Account A ap-southeast-1b
+            10.16.64.0/18: # Account B
+                10.16.64.0/21: Account B ap-southeast-1a
+                10.16.72.0/21: Account B ap-southeast-1b
+::/0: 
+    fd00::/64: 
+        fd00::/108: # eu-west-1
+            fd00::/114: # Account A
+                fd00::/117: Account A eu-west-1a
+                fd00::800/117: Account A eu-west-1b
+                fd00::1000/117: Account A eu-west-1c
+            fd00::4000/114: # Account B
+                fd00::4000/117: Account B eu-west-1a
+                fd00::4800/117: Account B eu-west-1b
+                fd00::5000/117: Account B eu-west-1c
+        fd00::10:0/108: # ap-southeast-1
+            fd00::10:0/114: # Account A
+                fd00::10:0/117: Account A ap-southeast-1a
+                fd00::10:800/117: Account A ap-southeast-1b
+            fd00::10:4000/114: # Account B
+                fd00::10:4000/117: Account B ap-southeast-1a
+                fd00::10:4800/117: Account B ap-southeast-1b
+```
+The iteration can be made more efficient with a bit more code.  With the code above, the chain of parent nodes is visited with every node iteration.  Caching the depth with each parent's sub-nodes avoids those traversals.  For the caching to be pervasive across the trie iteration, all nodes must be visited, not just the "added" nodes, so it becomes necessary to use `containingFirstAllNodeIterator`.
+```go
+<K extends IPAddress> void trieYaml(
+	AssociativeAddressTrie<K, AssignedBlock> trie,
+	Appendable out) throws IOException {
+
+	CachingIterator<? extends AssociativeTrieNode<K, AssignedBlock>, K, Integer> iterator =
+		trie.containingFirstAllNodeIterator(true);
+	
+	while(iterator.hasNext()) {
+		AssociativeTrieNode<K, AssignedBlock> node = iterator.next();
+			
+		Integer parentCount = 0;
+		Integer cachedDepth = iterator.getCached();
+		if(cachedDepth != null) {
+			// subnet depth was previously cached
+			parentCount = cachedDepth;
+		}
+
+		if(node.isAdded()) { // only print added nodes
+			int indentation = 4 * parentCount; // each indent is 4 spaces
+			if(indentation > spaces.length()) {
+				spaces += spaces;
+			}
+			out.append(spaces.substring(0, indentation));
+			out.append(node.getKey().toString());
+			String valStr = node.getValue().toString();
+			if(node.size() > 1 && valStr.length() > 0) {
+				out.append(": # ");
+			} else {
+				out.append(": ");
+			}
+			out.append(valStr).append("\n");
+			parentCount++;
+		}
+
+		// cache the subnet depth with each sub-node
+		iterator.cacheWithLowerSubNode(parentCount);
+		iterator.cacheWithUpperSubNode(parentCount);
+	}
+}
+```
+This produces yaml identical to the yaml shown above.
