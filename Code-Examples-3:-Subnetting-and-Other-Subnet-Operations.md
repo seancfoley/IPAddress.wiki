@@ -827,7 +827,8 @@ To do this, we will map the allocated subnets to instances of `AssignedBlock`.  
 The initial bits in the subnets' prefix designate the region, the next 6 bits designate the account, the next 3 bits designate the availability zone, and the final 11 host bits form the availability zone subnet block.
 ```java
 void allocate() {
-	DualIPv4v6AssociativeTries<AssignedBlock> tries = new DualIPv4v6AssociativeTries<>();
+	DualIPv4v6AssociativeTries<AssignedBlock> tries =
+		new DualIPv4v6AssociativeTries<>();
 
 	allocateSubnets("10.0.0.0/8", accounts, regions, tries);
 	allocateSubnets("fd00::/64", accounts, regions, tries);
@@ -867,8 +868,10 @@ void allocateSubnets(
 		tries.put(regionBlock, new AssignedBlock(null, region.name, null));
 
 		int accountPrefixLen = regionPrefixLen + accountBlockSize;
-		IPAddress accountBlocks = regionBlock.setPrefixLength(accountPrefixLen, false);
-		Iterator<? extends IPAddress> accountBlockIterator = accountBlocks.prefixBlockIterator();
+		IPAddress accountBlocks =
+			regionBlock.setPrefixLength(accountPrefixLen, false);
+		Iterator<? extends IPAddress> accountBlockIterator =
+			accountBlocks.prefixBlockIterator();
 
 		for(String account: accounts) {
 			// each account gets a block in each region
@@ -876,8 +879,10 @@ void allocateSubnets(
 			tries.put(accountBlock, new AssignedBlock(account, null, null));
 
 			int avZonePrefixLen = accountPrefixLen + avZoneBlockSize;
-			IPAddress avZoneBlocks = accountBlock.setPrefixLength(avZonePrefixLen, false);
-			Iterator<? extends IPAddress> avZoneBlockIterator = avZoneBlocks.prefixBlockIterator();
+			IPAddress avZoneBlocks =
+				accountBlock.setPrefixLength(avZonePrefixLen, false);
+			Iterator<? extends IPAddress> avZoneBlockIterator =
+				avZoneBlocks.prefixBlockIterator();
 
 			for (String avZone: region.availabilityZones) {
 				// each availability zone gets a block in each account
