@@ -245,7 +245,8 @@ static ConvertedIPv4Address convert(IPv6Address ipv6Address)  {
 	if(flags.isTeredo = ipv6Address.isTeredo()) {
 		IPv4AddressSection section = new IPv4AddressSection(
 			~ipv6Address.getEmbeddedIPv4Address().intValue());
-		result = ipv6Address.getIPv4Network().getAddressCreator().createAddress(section);
+		result = ipv6Address.getIPv4Network().getAddressCreator().
+			createAddress(section);
 		flags.teredoServer = ipv6Address.getEmbeddedIPv4Address(4);
 		flags.teredoFlags = ipv6Address.getSegment(4).getSegmentValue();
 		flags.teredoPort = ~ipv6Address.getSegment(5).getSegmentValue();
@@ -284,8 +285,10 @@ static class ConversionFlags {
 			segs = new IPv6AddressSegment[IPv6Address.SEGMENT_COUNT];
 			segs[0] = creator.createSegment(0x2001);
 			segs[1] = zero;
-			segs[2] = teredoServer.getSegment(0).join(creator, teredoServer.getSegment(1));
-			segs[3] = teredoServer.getSegment(2).join(creator, teredoServer.getSegment(3));
+			segs[2] = teredoServer.getSegment(0).join(
+				creator, teredoServer.getSegment(1));
+			segs[3] = teredoServer.getSegment(2).join(
+				creator, teredoServer.getSegment(3));
 			segs[4] = creator.createSegment(teredoFlags);
 			segs[5] = creator.createSegment(~teredoPort);
 			int embeddedVal = ~address.intValue();
