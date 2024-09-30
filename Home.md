@@ -49,6 +49,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Cloudera](https://www.cloudera.com/)
 * [cloudimed](https://cloudimed.pl/)
 * [Coc Coc](https://coccoc.com/)
+* [Colvir](https://colvir.com/en)
 * [Comcast](https://corporate.comcast.com/)
 * [Commonwealth Bank of Australia](https://www.commbank.com.au/)
 * DI2E
