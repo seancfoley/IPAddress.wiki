@@ -168,6 +168,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Viasat](https://www.viasat.com/)
 * [VMware](https://www.vmware.com/)
 * [VinylDNS](http://vinyldns.io/)
+* [VK](https://vk.company/en/)
 * [Wiley](https://www.wiley.com/)
 * [Xylink](http://xylink.us/)
 * [Yahoo](https://www.yahooinc.com/)
