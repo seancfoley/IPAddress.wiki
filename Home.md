@@ -140,6 +140,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Resolution](https://www.resolution.de/)
 * [RethinkDNS](https://rethinkdns.com/) Rethink App
 * [REWE digital](https://www.rewe-digital.com/)
+* [RiseSoft](https://www.risesoft.net/)
 * [Rudder](https://www.rudder.io/)
 * [Samsung](https://www.samsung.com/)
 * [Search Guard](https://search-guard.com/)
