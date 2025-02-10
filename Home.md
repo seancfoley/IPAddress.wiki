@@ -127,6 +127,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [PeerBanHelper](https://github.com/Ghost-chu/PeerBanHelper)
 * [Pinpoint](https://pinpoint-apm.gitbook.io/pinpoint/)
 * [Play-iO](https://playio.cloud/) QWE Protocol
+* [PointClickCare](https://pointclickcare.com/)
 * [Poly](https://www.poly.com/) Clariti Relay
 * [Prebid](https://prebid.org/)
 * [Proofpoint](https://www.proofpoint.com/)
