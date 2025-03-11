@@ -120,6 +120,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [OpenNMS](https://www.opennms.com/)
 * [OpenSearch](https://opensearch.org/)
 * [Oracle](https://www.oracle.com/)
+* [ORCID](https://orcid.org/)
 * [Overleaf](https://www.overleaf.com/)
 * [Pango](https://www.pango.co/) Pango Unified Vpn SDK
 * [Palantir](https://www.palantir-project.eu/)
