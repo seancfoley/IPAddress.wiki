@@ -106,7 +106,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Mohaymen](https://www.mohaymen.ir/en/)
 * [MongoDB](https://www.mongodb.com/)
 * [Mobile Platform](https://mplat.io/)
-* [MTS](http://ir.mts.ru/home/default.aspx)
+* [MTS](https://ir.mts.ru/en/home)
 * [NAVER](https://navercorp.com/en)
 * [Needham Software](https://needhamsoftware.com/) jesterj
 * [Neo4j](https://neo4j.com/)
