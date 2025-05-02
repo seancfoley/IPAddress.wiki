@@ -58,6 +58,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Dice](https://github.com/DiceTechnology) Where
 * [Disney](https://www.disney.com/)
 * [Dell](https://www.dellemc.com/)
+* [Deloitte](https://www2.deloitte.com/)
 * [DN42](https://dn42.dev)
 * [Ecotel](https://www.ecotel.de/)
 * [ecovaci](https://github.com/ecovaci) winfoom
