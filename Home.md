@@ -148,7 +148,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [RiseSoft](https://www.risesoft.net/)
 * [Rudder](https://www.rudder.io/)
 * [Samsung](https://www.samsung.com/)
-* [SAP](https://www.sap.com/products/spend-management.html) SAP Ariba
+* [SAP](https://www.sap.com/products/spend-management.html) Ariba
 * [Search Guard](https://search-guard.com/)
 * [SecureAuth](https://www.secureauth.com/)
 * [SET](https://set-sas.fr/)
