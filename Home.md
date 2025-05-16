@@ -80,7 +80,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [FTL](http://ftl.vn/)
 * [Google](https://about.google/)
 * [Hewlett Packard Enterprise](https://www.hpe.com/us/en/home.html)
-* [Huawei](https://www.huawei.com/) futurewei alcor
+* [Huawei](https://www.huawei.com/) futurewei alcor onebox
 * [Hulu](https://www.hulu.com/)
 * [HM Courts & Tribunals](https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service)
 * [IBM](https://www.ibm.com/)
