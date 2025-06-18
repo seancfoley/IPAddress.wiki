@@ -173,6 +173,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [TNG](https://www.tngtech.com/en/index.html)
 * [Union Pacific](https://www.up.com/index.htm)
 * [United Kingdom Government Statistical Service](https://www.gov.uk/government/organisations/civil-service-government-statistical-service)
+* [Verizon](https://www.verizon.com/)
 * [Viasat](https://www.viasat.com/)
 * [VMware](https://www.vmware.com/)
 * [VinylDNS](http://vinyldns.io/)
