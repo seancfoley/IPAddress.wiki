@@ -5,7 +5,7 @@
 * See a [list of users of the Go library](https://github.com/seancfoley/ipaddress-go/wiki)
 
 ## Users
-From [Maven Central](https://central.sonatype.com/search?name=ipaddress&namespace=com.github.seancfoley), this library has over 600,000 downloads from over 100,000 unique IP addresses monthly.  IPAddress is a part of seven influential [Apache](https://www.apache.org/) projects today, and a part of many leading projects and products, large and small.
+From [Maven Central](https://central.sonatype.com/search?name=ipaddress&namespace=com.github.seancfoley), this library has over 600,000 downloads from over 100,000 unique IP addresses monthly.  IPAddress is a part of eight influential [Apache](https://www.apache.org/) projects today, and a part of many leading projects and products, large and small.
 
 This is a list of some of the many users of this library, some in [public Maven repositories themselves](https://mvnrepository.com/artifact/com.github.seancfoley/ipaddress/usages).  Others are in the [list of dependents](https://github.com/seancfoley/IPAddress/network/dependents).
 * [3D City DB](https://www.3dcitydb.org/)
@@ -19,6 +19,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Amazon](https://www.amazon.com/)
 * [Anva](https://anva.nl/)
 * [Apache Cassandra](https://cassandra.apache.org/)
+* [Apache CloudStack](https://cloudstack.apache.org/)
 * [Apache Druid](https://druid.apache.org/)
 * [Apache EventMesh](https://eventmesh.apache.org/)
 * [Apache Guacamole](https://guacamole.apache.org/)
@@ -74,10 +75,12 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [FD.io](https://fd.io/) Lisp2vpp
 * [Fit2cloud](https://fit2cloud.com/cloudexplorer-lite/) CloudExplorer-Lite
 * [FizzGate](http://www.fizzgate.com/) Fizz Gateway
+* [Folio](https://dev.folio.org/) [edge-sip2](https://github.com/folio-org/edge-sip2)
 * [Fortinet](https://www.fortinet.com/)
 * [France Life Imaging](https://project.inria.fr/fli/) Shanoir-NG
 * [freshworks](https://www.freshworks.com/)
 * [FTL](http://ftl.vn/)
+* [GeoSolutions](https://www.geosolutionsgroup.com/) [geostore](https://github.com/geosolutions-it/geostore)
 * [Google](https://about.google/)
 * [Hewlett Packard Enterprise](https://www.hpe.com/us/en/home.html)
 * [Huawei](https://www.huawei.com/) futurewei alcor onebox
