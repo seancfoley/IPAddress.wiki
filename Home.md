@@ -168,6 +168,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Sky](https://www.skygroup.sky/)
 * [SSL Search](https://medium.com/@harsh8v/ssl-search-a-tool-to-identify-infrastructure-and-discover-attack-surfaces-449c83269574)
 * [StarRocks](https://starrocks.io/)
+* [Streaming Attribute Policy Language](https://sapl.io/) [Engine](https://github.com/heutelbeck/sapl-policy-engine)
 * [Stryker Project](https://github.com/stryker-project)
 * [Tabnine](https://www.tabnine.com/)
 * [Tenable](https://www.tenable.com/)
