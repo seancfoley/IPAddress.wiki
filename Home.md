@@ -183,6 +183,6 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [VinylDNS](http://vinyldns.io/)
 * [VK](https://vk.company/en/)
 * [Wiley](https://www.wiley.com/)
-* [Xylink](http://xylink.us/)
+* [Xylink](https://www.xylink.com/en-US)
 * [Yahoo](https://www.yahooinc.com/)
 
