@@ -285,7 +285,7 @@ static void range(String lowerStr, String upperStr, String str)
 	IPAddress lower = new IPAddressString(lowerStr).toAddress();
 	IPAddress upper = new IPAddressString(upperStr).toAddress();
 	IPAddress addr = new IPAddressString(str).toAddress();
-	IPAddressSeqRange range = lower.toSequentialRange(upper);
+	IPAddressSeqRange range = lower.spanWithRange(upper);
 	System.out.println(range + " contains " + addr + " " + 
 		range.contains(addr));
 }
@@ -687,7 +687,8 @@ for(String str : ipv6AddrStrs) {
 	ipv6Addresses.add(new IPAddressString(str).getAddress().toIPv6());
 }
 ```
-The simplest way is to sort the list, here we could have sorted the list directly but we convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
+### *Option 1: Loop through Sorted Array*
+The most direct way is to sort the list, here we could have sorted the ArrayList but we first convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
 ```java
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
@@ -719,6 +720,7 @@ The selected addresses are:
 2a00:5a60::ad1:ff
 2a00:5a60::ad2:ff
 ```
+### *Option 2: Use an Address Trie Bounded Subset*
 Another way is to use an address trie. Create an address trie and add the addresses to it.
 ```java
 IPv6AddressTrie addressTrie = new IPv6AddressTrie();
@@ -816,6 +818,37 @@ The compact trie view is
 ├─● 2a00:5a60::ad1:ff
 └─● 2a00:5a60::ad2:ff
 ```
+### *Option 3: Use Sequential Range List Intersection*
+A third option is to use an IPAddressSeqRangeList.
+The above options work with both subnets and addresses.  This option works with addresses only, because the list is backed by sequential ranges, so subnets are not necessarily preserved when added to the list.  This example uses addresses, so we proceed regardless.
+We create a list and add the addresses to it.
+```java
+IPAddressSeqRangeList list = new IPAddressSeqRangeList();
+for(IPv6Address addr : ipv6Addresses) {
+	list.add(addr);
+}
+```
+The intersection operation does the job.
+```java
+list.intersect(lowerBound.spanWithRange(upperBound));
+```
+Because the list is composed of ranges, printing the list directly is verbose, instead we iterate the list to print the addresses.
+```java
+for(IPAddress next : list.getIterable()) {
+	System.out.println(next);
+}
+```
+Output:
+```
+2620:74:1b::1:1
+2620:74:1c::2:2
+2620:fe::9
+2620:fe::fe
+2620:119:35::35
+2620:119:53::53
+2a00:5a60::ad1:ff
+2a00:5a60::ad2:ff
+```
 
 
 &#8203;
@@ -905,7 +938,6 @@ for(IPAddressSeqRange range : ipRanges) {
 	}
 }
 System.out.println("The trie has " + trie.size() + " blocks");
-//print the trie with: System.out.println(trie)
 ```
 We look up the trie elements containing the address `88.255.1.1`.  This is a constant time operation that requires at most 32 comparisons because IPv4 address bit-size is 32.  On average, it will do log(n) comparisons where n is the number of items in the trie.  So in this example, the average is 9 comparisons (trie size is 421), less than the 28 comparisons required with the previous code.
 
