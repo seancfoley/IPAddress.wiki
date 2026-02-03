@@ -1095,7 +1095,7 @@ Output:
 ```
 intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.109.3.240 -> 91.87.64.89, 62.109.11.226 -> 62.192.232.40, 26.154.36.255 -> 192.250.200.250, 37.99.32.144 -> 185.148.82.122, 37.99.32.76 -> 141.101.231.182, 82.200.127.52 -> 103.192.63.244, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 37.99.32.144 -> 194.59.250.237]
 ```
-### *Option 1: Binary Search an Address Trie*
+### *Option 2: Binary Search an Address Trie*
 Much like the previous example, when you need to repeat this operation many times against the same list of ranges,
 and that list of ranges may be large, then comparing with each and every range in the list is expensive.
 Once again, a more efficient option is to use a trie.
