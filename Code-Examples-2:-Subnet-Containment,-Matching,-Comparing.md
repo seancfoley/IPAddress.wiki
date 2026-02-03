@@ -672,6 +672,8 @@ All matching prefixes:
 
 &#8203;
 ## Select Addresses and Subnets within Arbitrary Address Range
+From a list of addresses or subnets, we wish to find those in the list that fall within an arbitrary address range.
+
 Starting with a list of address strings, we convert to addresses.  They will be the addresses used for the example.
 ```java
 String ipv6AddrStrs [] = {
