@@ -1108,8 +1108,10 @@ To find the common addresses, we use the intersection operation.   The result is
 ```java
 IPAddressSeqRangeList result = list1.intersectIntoList(list2).intersectIntoList(list3);
 System.out.println("The resulting intersection is: " + result + "\n");
-System.out.println("Expressed as prefix blocks: " + Arrays.asList(result.spanWithPrefixBlocks()) + "\n");
-System.out.println("Expressed as sequential blocks: " + Arrays.asList(result.spanWithSequentialBlocks()) + "\n");
+System.out.println("Expressed as prefix blocks: " + 
+	Arrays.asList(result.spanWithPrefixBlocks()) + "\n");
+System.out.println("Expressed as sequential blocks: " + 
+	Arrays.asList(result.spanWithSequentialBlocks()) + "\n");
 ```
 Output:
 ```
