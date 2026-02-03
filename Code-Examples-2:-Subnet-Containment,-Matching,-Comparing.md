@@ -1014,9 +1014,9 @@ String ipv6BlockStrs[] = {
 	"2620:119:53::53",
 };
 		
-List<IPAddress> blocks = new ArrayList<>();
+List<IPAddress> ipv6Blocks = new ArrayList<>();
 for(String str : ipv6BlockStrs) {
-	blocks.add(new IPAddressString(str).getAddress());
+	ipv6Blocks.add(new IPAddressString(str).getAddress());
 }
 ```
 Our example block to check for intersection is 2001:4800:7825:103:be76:4000::/84
@@ -1029,7 +1029,7 @@ One way is to simply iterate through the ranges:
 ```java
 List<IPAddress> containing = new ArrayList<>();
 List<IPAddress> contained = new ArrayList<>();
-for(IPAddress block : blocks) {
+for(IPAddress block : ipv6Blocks) {
 	if(block.contains(candidate)) {
 		containing.add(block);
 	} else if(candidate.contains(block)) {
@@ -1051,7 +1051,7 @@ In such cases a more efficient option is to use a trie.
 Create a trie with all the addresses, and use that to check for containment.
 ```java
 IPv6AddressTrie ipv6AddressTrie = new IPv6AddressTrie();
-for(IPAddress block : blocks) {
+for(IPAddress block : ipv6Blocks) {
 	ipv6AddressTrie.add(block.toIPv6());
 }
 
@@ -1066,6 +1066,57 @@ Output:
 ```
 contained by [2001:4800:7825:103::/64, 2001:4800:7825:103:be76::/80, 2001:4800:7800::/40]
 contains [2001:4800:7825:103:be76:4efe::/96, 2001:4800:7825:103:be76:4eff::/96, 2001:4800:7825:103:be76:4eff:fe10:2e48, 2001:4800:7825:103:be76:4eff:fe10:2e49]
+```
+
+
+&#8203;
+## Select Addresses Common to Lists of Subnets or Address Ranges
+Given a series of lists of subnets and/or address ranges and/or individual addresses, we find the individual addresses present in all lists.
+		
+In the previous example we determined which CIDR block subnets intersected with an arbitrary block.  Now we take it a step further, finding the intersection itself.  To start, we reuse that same set of IP address blocks from the previous example, ipv6Blocks, to form the first sequential range list.
+```java
+IPAddressSeqRangeList list1 = new IPAddressSeqRangeList();
+for(IPAddress block : ipv6Blocks) {
+	list1.add(block);
+}
+System.out.println("list 1 is: " + list1 + "\n");
+```
+Output:
+```
+list 1 is: [2001:4800:7800:: -> 2001:4800:78ff:ffff:ffff:ffff:ffff:ffff, 2001:4801:7825:103:be75:: -> 2001:4801:7825:103:be77:ffff:ffff:ffff, 2001:4860:4860:: -> 2001:4860:4860:0:ffff:ffff:ffff:ffff, 2620:fe::9 -> 2620:fe::9, 2620:fe::fe -> 2620:fe::fe, 2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+```
+Our second list will consist of the union of several address ranges:
+```java
+static void addRangeToList(IPAddressSeqRangeList list, String lower, String upper) {
+	list.add(new IPAddressString(lower).getAddress().spanWithRange(
+		new IPAddressString(upper).getAddress()));
+}
+
+IPAddressSeqRangeList list2 = new IPAddressSeqRangeList();
+addRangeToList(list2, "2001:4800:7800::", "2001:4860:4860::8844");
+addRangeToList(list2, "2001:4800:7830::", "2001:4800:7800::");
+addRangeToList(list2, "2620::", "2620:119::");
+```		
+Our third list will be the union of one address range and one CIDR block subnet: 
+```java
+IPAddressSeqRangeList list3 = new IPAddressSeqRangeList();
+list3.add(new IPAddressString("2001::/16").getAddress());
+addRangeToList(list3, "2001:4800::", "2001:4855::");
+```
+To find the common addresses, we use the intersection operation.   The result is represented as a series of sequential ranges, but can also be expressed as a list of CIDR prefix blocks, or as a list of sequential blocks:
+```java
+IPAddressSeqRangeList result = list1.intersectIntoList(list2).intersectIntoList(list3);
+System.out.println("The resulting intersection is: " + result + "\n");
+System.out.println("Expressed as prefix blocks: " + Arrays.asList(result.spanWithPrefixBlocks()) + "\n");
+System.out.println("Expressed as sequential blocks: " + Arrays.asList(result.spanWithSequentialBlocks()) + "\n");
+```
+Output:
+```
+The resulting intersection is: [2001:4800:7800:: -> 2001:4800:78ff:ffff:ffff:ffff:ffff:ffff, 2001:4801:7825:103:be75:: -> 2001:4801:7825:103:be77:ffff:ffff:ffff, 2001:4860:4860:: -> 2001:4860:4860::8844]
+
+Expressed as prefix blocks: [2001:4800:7800::/40, 2001:4801:7825:103:be75::/80, 2001:4801:7825:103:be76::/79, 2001:4860:4860::/113, 2001:4860:4860::8000/117, 2001:4860:4860::8800/122, 2001:4860:4860::8840/126, 2001:4860:4860::8844/128]
+
+Expressed as sequential blocks: [2001:4800:7800-78ff:*:*:*:*:*, 2001:4801:7825:103:be75-be77:*:*:*, 2001:4860:4860::0-8844]
 ```
 
 
