@@ -1151,6 +1151,7 @@ We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
+### *Option 1: Linear Search*
 One way is to check the distance to each and every address, to find the closest.
 ```java
 printAddr(eachNear(ipv4Addresses, candidate));
@@ -1179,6 +1180,7 @@ Output:
 ```
 If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
 
+### *Option 2: Binary Search an ArrayList*
 First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
@@ -1221,6 +1223,7 @@ Output:
 ```
 188.18.253.203
 ```
+### *Option 3: Binary Search an Address Trie*
 Another way is to do a binary trie search.
 ```java
 IPv4AddressTrie addrTrie = new IPv4AddressTrie();
@@ -1245,6 +1248,7 @@ Output:
 ```
 188.18.253.203
 ```
+### *Option 4: Binary Search a Standard TreeSet*
 Another way is to do a binary tree search with the `java.util.TreeSet` standard library type.  The code is not much different than the code above using AddressTrie.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
