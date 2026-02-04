@@ -723,7 +723,7 @@ The selected addresses are:
 2a00:5a60::ad1:ff
 2a00:5a60::ad2:ff
 ```
-### *Option 2: Use an Address Trie Bounded Subset*
+### *Option 2: Use an Address Trie's Bounded Subset*
 Another way is to use an address trie. Create an address trie and add the addresses to it.
 ```java
 IPv6AddressTrie addressTrie = new IPv6AddressTrie();
