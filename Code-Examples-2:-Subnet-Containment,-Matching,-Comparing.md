@@ -877,7 +877,7 @@ String ipRangeStrs[][] = new String[][]{
 };
 ```
 We will select those ranges which contain the address `88.255.1.1`.
-### *Option 1: Linear Search Sequential Ranges*
+### *Option 1: Linear Search the Sequential Ranges Individually*
 One way is to use sequential ranges, iterating through each. This is O(n), where n is the number of ranges.
 ```java
 IPAddressSeqRange ipRanges[] = new IPAddressSeqRange[ipRangeStrs.length];
@@ -1214,7 +1214,7 @@ We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
-### *Option 1: Linear Search*
+### *Option 1: Linear Search the Addresses*
 One way is to check the distance to each and every address, to find the closest.
 ```java
 printAddr(eachNear(ipv4Addresses, candidate));
