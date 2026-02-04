@@ -911,7 +911,7 @@ range 8 82.200.127.52 -> 103.192.63.244 contains 88.255.1.1
 range 9 88.250.248.235 -> 188.18.253.203 contains 88.255.1.1
 range 10 88.250.248.235 -> 212.74.202.30 contains 88.255.1.1
 ```
-### *Option 2: Binary Search of an Associative Address Trie*
+### *Option 2: Binary Search in an Associative Address Trie*
 The following is an alternative algorithm, using a trie.  Each search is a constant time operation O(1).  Building the trie is O(n).  So this is best for cases where you may be doing multiple searches to find the containing ranges, and the list of ranges is fixed, or is not changing much.
 
 We convert each range to spanning blocks that can be added to an associative address trie, and map each block to the original range.
@@ -1047,7 +1047,7 @@ Output:
 contained by [2001:4800:7800::/40, 2001:4800:7825:103::/64, 2001:4800:7825:103:be76::/80]
 contains [2001:4800:7825:103:be76:4eff:fe10:2e49, 2001:4800:7825:103:be76:4eff:fe10:2e48, 2001:4800:7825:103:be76:4eff::/96, 2001:4800:7825:103:be76:4efe::/96]
 ```
-### *Option 2: Binary Search of an Address Trie*
+### *Option 2: Binary Search in an Address Trie*
 Suppose you wanted to repeat this operation many times against the same set of blocks.
 Then comparing every block in the list, every time, is expensive, especially if the list is large or the check is repeated many times.
 In such cases a more efficient option is to use a trie.
@@ -1098,7 +1098,7 @@ Output:
 ```
 intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.109.3.240 -> 91.87.64.89, 62.109.11.226 -> 62.192.232.40, 26.154.36.255 -> 192.250.200.250, 37.99.32.144 -> 185.148.82.122, 37.99.32.76 -> 141.101.231.182, 82.200.127.52 -> 103.192.63.244, 46.56.236.163 -> 186.169.171.32, 46.56.236.163 -> 195.231.4.217, 37.99.32.144 -> 194.59.250.237]
 ```
-### *Option 2: Binary Search of an Address Trie*
+### *Option 2: Binary Search in an Address Trie*
 Much like the previous example, when you need to repeat this operation many times against the same list of ranges,
 and that list of ranges may be large, then comparing with each and every range in the list is expensive.
 Once again, a more efficient option is to use a trie.
@@ -1243,7 +1243,7 @@ Output:
 ```
 If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
 
-### *Option 2: Binary Search of an ArrayList*
+### *Option 2: Binary Search in an ArrayList*
 First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
@@ -1286,7 +1286,7 @@ Output:
 ```
 188.18.253.203
 ```
-### *Option 3: Binary Search of an Address Trie*
+### *Option 3: Binary Search in an Address Trie*
 Another way is to do a binary trie search.
 ```java
 IPv4AddressTrie addrTrie = new IPv4AddressTrie();
@@ -1311,7 +1311,7 @@ Output:
 ```
 188.18.253.203
 ```
-### *Option 4: Binary Search of a Standard TreeSet*
+### *Option 4: Binary Search in a Standard TreeSet*
 Another way is to do a binary tree search with the `java.util.TreeSet` standard library type.  The code is not much different than the code above using AddressTrie.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
