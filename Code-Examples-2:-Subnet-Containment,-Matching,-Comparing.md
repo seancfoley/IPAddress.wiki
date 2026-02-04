@@ -1169,6 +1169,10 @@ list 1 is: [2001:4800:7800:: -> 2001:4800:78ff:ffff:ffff:ffff:ffff:ffff, 2001:48
 ```
 Our second list will consist of the union of several address ranges:
 ```java
+static void addAddrToList(IPAddressSeqRangeList list, String addr) {
+	list.add(new IPAddressString(addr).getAddress());
+}
+
 static void addRangeToList(IPAddressSeqRangeList list, String lower, String upper) {
 	list.add(new IPAddressString(lower).getAddress().spanWithRange(
 		new IPAddressString(upper).getAddress()));
@@ -1182,7 +1186,7 @@ addRangeToList(list2, "2620::", "2620:119::");
 Our third list will be the union of one address range and one CIDR block subnet: 
 ```java
 IPAddressSeqRangeList list3 = new IPAddressSeqRangeList();
-list3.add(new IPAddressString("2001::/16").getAddress());
+addAddrToList(list3, "2001::/16");
 addRangeToList(list3, "2001:4800::", "2001:4855::");
 ```
 To find the common addresses, we use the intersection operation.   The result is represented as a series of sequential ranges, but can also be expressed as a list of CIDR prefix blocks, or as a list of sequential blocks:
