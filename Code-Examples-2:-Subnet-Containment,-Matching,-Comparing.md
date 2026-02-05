@@ -11,6 +11,7 @@
 * [Select CIDR Prefix Block Subnets Intersecting with Arbitrary Block](#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block)
 * [Select Address Ranges Intersecting with Arbitrary Address Range](#select-address-ranges-intersecting-with-arbitrary-range)
 * [Select Addresses Common to Lists of Subnets or Address Ranges](#select-addresses-common-to-lists-of-subnets-or-address-ranges)
+* [Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses](#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-subnets-and-addresses)
 * [Select Address Closest to Arbitrary Address](#select-address-closest-to-arbitrary-address)
 * [Look up Associated IP Address Data by Containing Subnet or Matching Address](#look-up-associated-ip-address-data-by-containing-subnet-or-matching-address)
 * [Search Text of Database for Addresses in a CIDR Prefix Block Subnet](#search-text-of-database-for-addresses-in-a-cidr-prefix-block-subnet)
@@ -1155,7 +1156,7 @@ intersects: [26.154.36.255 -> 82.200.127.52, 37.99.32.76 -> 62.192.232.40, 62.10
 ## Select Addresses Common to Lists of Subnets or Address Ranges
 Given a series of lists of subnets and/or address ranges and/or individual addresses, we find the individual addresses present in all lists.
 		
-In the second-previous example we determined which CIDR block subnets intersected with an arbitrary block.  In the previous example, we determined which IP address sequential ranges intersected with an arbitrary IP address range.  Now we take it a step further, finding the intersection itself.  To start, we reuse that same set of IP address blocks from the second-previous example, ipv6Blocks, to form the first sequential range list.
+In the [second-previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block) we determined which CIDR block subnets intersected with an arbitrary block.  In the [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-address-ranges-intersecting-with-arbitrary-range), we determined which IP address sequential ranges intersected with an arbitrary IP address range.  Now we take it a step further, finding the intersection itself.  To start, we reuse that same set of IP address blocks from the [second-previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-cidr-prefix-block-subnets-intersecting-with-arbitrary-block), ipv6Blocks, to form the first sequential range list.
 ```java
 IPAddressSeqRangeList list1 = new IPAddressSeqRangeList();
 for(IPAddress block : ipv6Blocks) {
@@ -1205,6 +1206,87 @@ The resulting intersection is: [2001:4800:7800:: -> 2001:4800:78ff:ffff:ffff:fff
 Expressed as prefix blocks: [2001:4800:7800::/40, 2001:4801:7825:103:be75::/80, 2001:4801:7825:103:be76::/79, 2001:4860:4860::/113, 2001:4860:4860::8000/117, 2001:4860:4860::8800/122, 2001:4860:4860::8840/126, 2001:4860:4860::8844/128]
 
 Expressed as sequential blocks: [2001:4800:7800-78ff:*:*:*:*:*, 2001:4801:7825:103:be75-be77:*:*:*, 2001:4860:4860::0-8844]
+```
+
+
+&#8203;
+## Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses
+
+### *Option 1: Use Sequential Range Lists*
+We reuse list1, list2 and list 2 from the [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
+
+This time, we will remove the second and third from the first to produce the result, once again leaving all original lists unchanged.
+```java
+IPAddressSeqRangeList resultList = list1.removeIntoList(list2).removeIntoList(list3);
+System.out.println("The remaining addresses are: " + resultList + "\n");
+```	
+The remaining addresses are represented as a series of sequential ranges, but can also expressed as a list of CIDR prefix blocks or as a list of sequential blocks.
+```java
+System.out.println("Expressed as prefix blocks: " + Arrays.asList(resultList.spanWithPrefixBlocks()) + "\n");
+System.out.println("Expressed as sequential blocks: " + Arrays.asList(resultList.spanWithSequentialBlocks()) + "\n");
+```
+Output:
+```
+The remaining addresses are: [2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+
+Expressed as prefix blocks: [2620:119:35::/64, 2620:119:53::53/128]
+
+Expressed as sequential blocks: [2620:119:35:0:*:*:*:*, 2620:119:53::53]
+```
+
+### *Option 2: Use a Containment Trie*
+We can also use the other `IPAddressCollection` implementation, `IPAddressContainmentTrie`, to get the same result.
+We populate the collection using the original addresses used to create the first list.  The containment trie converts to prefix blocks before adding elements, and the originals used to populate the first list were already prefix blocks, so no conversion will be required when adding those original blocks.
+```java
+IPAddressContainmentTrie trieCollection = new IPAddressContainmentTrie();
+for(IPAddress block: ipv6Blocks) {
+	trieCollection.add(block);
+}
+```
+When removing from the containment trie, we iterate through the component ranges rather than each individual address to remove them all more quickly.
+```java
+for(IPAddressSeqRange rng: list2.getSeqRangeIterable()) {
+	trieCollection.remove(rng);
+}
+for(IPAddressSeqRange rng: list3.getSeqRangeIterable()) {
+	trieCollection.remove(rng);
+}
+System.out.println("The remaining addresses are: " + trieCollection);
+```
+When printing a containment trie, it displays the number of added address elements underneath each sub-node,
+rather than the number of added nodes (like with an IPAddressTrie).  So it=n this example, we can see that this collection has 18446744073709551617 elements.  
+
+A containment trie will change shape, to have minimal size.  At this time the collection elements are represented by an individual address and a /64 block of 18446744073709551616 addresses.
+```Output
+The remaining addresses are: 
+○ ::/0 (18446744073709551617)
+└─○ 2620:119::/41 (18446744073709551617)
+  ├─● 2620:119:35::/64 (18446744073709551616)
+  └─● 2620:119:53::53 (1)
+```
+The prefix blocks shown are the same as those we obtained when expressing the result as prefix blocks from the range list above.
+
+We do not need to convert back to an `IPAddressSeqRange` to get a list of CIDR prefix blocks or sequential blocks representing this result.
+We can convert to blocks more directly.  Much like we iterated the range list more efficiently with the sequential range iterator, 
+here we iterate the containment trie most efficiently one prefix block at time with the prefix block iterator.
+```java
+Iterator<IPAddress> iterator = trieCollection.prefixBlockIterator();
+IPAddress sequentialBlocks[] = null;
+ArrayList<IPAddress> prefixBlocks = new ArrayList<>();
+while(iterator.hasNext()) {
+	IPAddress next = iterator.next();
+	prefixBlocks.add(next);
+	sequentialBlocks = sequentialBlocks == null ? next.spanWithSequentialBlocks() :
+		next.mergeToSequentialBlocks(sequentialBlocks);
+}
+System.out.println("Expressed as prefix blocks: " + prefixBlocks + "\n");
+System.out.println("Expressed as sequential blocks: " + Arrays.asList(sequentialBlocks) + "\n");
+```
+Output:
+```
+Expressed as prefix blocks: [2620:119:35::/64, 2620:119:53::53]
+
+Expressed as sequential blocks: [2620:119:35:0:*:*:*:*, 2620:119:53::53]
 ```
 
 
