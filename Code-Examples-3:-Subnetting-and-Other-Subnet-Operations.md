@@ -520,7 +520,7 @@ converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 ## Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses
 
 ### *Option 1: Use Sequential Range Lists*
-We reuse list1, list2 and list 2 from the [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
+We reuse list1, list2 and list 2 from a [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
 
 This time, we will remove the second and third from the first to produce the result, once again leaving all original lists unchanged.
 ```java
