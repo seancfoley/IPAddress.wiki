@@ -1222,8 +1222,10 @@ System.out.println("The remaining addresses are: " + resultList + "\n");
 ```	
 The remaining addresses are represented as a series of sequential ranges, but can also expressed as a list of CIDR prefix blocks or as a list of sequential blocks.
 ```java
-System.out.println("Expressed as prefix blocks: " + Arrays.asList(resultList.spanWithPrefixBlocks()) + "\n");
-System.out.println("Expressed as sequential blocks: " + Arrays.asList(resultList.spanWithSequentialBlocks()) + "\n");
+System.out.println("Expressed as prefix blocks: " + 
+	Arrays.asList(resultList.spanWithPrefixBlocks()) + "\n");
+System.out.println("Expressed as sequential blocks: " + 
+	Arrays.asList(resultList.spanWithSequentialBlocks()) + "\n");
 ```
 Output:
 ```
