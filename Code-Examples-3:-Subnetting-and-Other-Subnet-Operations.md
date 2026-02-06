@@ -520,9 +520,24 @@ converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 ## Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses
 
 ### *Option 1: Use Sequential Range Lists*
-We reuse list1, list2 and list 2 from a [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
+We reuse list1, list2 and list3 from a [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges), in which we showed how to find the addresses common to those 3 lists.  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
 
-This time, we will remove the second and third from the first to produce the result, once again leaving all original lists unchanged.
+We show the lists again here.
+```java
+System.out.println("list 1 is: " + list1 + "\n");
+System.out.println("list 2 is: " + list2 + "\n");
+System.out.println("list 3 is: " + list3 + "\n");
+```
+Output:
+```
+list 1 is: [2001:4800:7800:: -> 2001:4800:78ff:ffff:ffff:ffff:ffff:ffff, 2001:4801:7825:103:be75:: -> 2001:4801:7825:103:be77:ffff:ffff:ffff, 2001:4860:4860:: -> 2001:4860:4860:0:ffff:ffff:ffff:ffff, 2620:fe::9 -> 2620:fe::9, 2620:fe::fe -> 2620:fe::fe, 2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+
+list 2 is: [2001:4800:7800:: -> 2001:4860:4860::8844, 2620:: -> 2620:119::]
+
+list 3 is: [2001:: -> 2001:ffff:ffff:ffff:ffff:ffff:ffff:ffff]
+```
+
+This time, we will remove the second and third from the first to produce the result, once again leaving all original lists unchanged.  We should see all addresses in the block 2001::/16 disappear from list 1.
 ```java
 IPAddressSeqRangeList resultList = list1.removeIntoList(list2).removeIntoList(list3);
 System.out.println("The remaining addresses are: " + resultList + "\n");
