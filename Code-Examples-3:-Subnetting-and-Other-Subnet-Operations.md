@@ -252,7 +252,7 @@ static void toPrefixBlock(String str1, String str2) {
 		string2 = new IPAddressString(str2);
 	IPAddress addr1 = string1.getAddress(),
 		addr2 = string2.getAddress();
-	System.out.println("Starting with range " + addr1.toSequentialRange(addr2) +
+	System.out.println("Starting with range " + addr1.spanWithRange(addr2) +
 		",\nCIDR prefix block is " + addr1.coverWithPrefixBlock(addr2) +
 		"\n");
 }
@@ -1136,7 +1136,7 @@ static void reverse(IPAddressSeqRange range, ArrayList<IPAddress> allSplits) {
 		
 	// switch to ranges so we can merge to a minimal list of ranges
 	List<IPAddressSeqRange> ranges = new ArrayList<>(mergedList.size());
-	mergedList.forEach(addr -> ranges.add(addr.toSequentialRange()));
+	mergedList.forEach(addr -> ranges.add(addr.coverWithSequentialRange()));
 	System.out.println("Merged back to range again:");
 		
 	IPAddressSeqRange rngs[] = IPAddressSeqRange.join(
