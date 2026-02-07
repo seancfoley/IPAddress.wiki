@@ -636,10 +636,10 @@ For this example, we start with a large subnet, 192.168.1.0/24 containing smalle
 We add the two smaller subnets to an `IPAddressSeqRangeList` so that we can take the complement within the whole address space.
 ```java
 IPAddressSeqRangeList list = new IPAddressSeqRangeList();
-		IPAddress smaller1 = new IPAddressString("192.168.0.0/28").getAddress();
-		IPAddress smaller2 = new IPAddressString("192.168.1.0/29").getAddress();
-		list.add(smaller1);
-		list.add(smaller2);
+IPAddress smaller1 = new IPAddressString("192.168.0.0/28").getAddress();
+IPAddress smaller2 = new IPAddressString("192.168.1.0/29").getAddress();
+list.add(smaller1);
+list.add(smaller2);
 
 IPAddressSeqRangeList complement = list.complementIntoList();
 ```
