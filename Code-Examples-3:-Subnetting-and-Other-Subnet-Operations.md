@@ -8,7 +8,8 @@
 * [Iteratively Break CIDR Prefix Block into Component Blocks](#iteratively-break-cidr-prefix-block-into-component-blocks)
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
-* [Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses](#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-subnets-and-addresses)
+* [Remove Lists of Subnets or Address Ranges from a Collection of IP Addresses](#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-ip-addresses)
+* [Find the complement of a collection of subnets within a larger subnet](#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
 * [Variable Length Subnetting](#variable-length-subnetting)
 * [Automatic Subnetting](#automatic-subnetting)
 * [Allocate Multi-Nested Equal-Size Subnet Blocks](#allocate-multi-nested-equal-size-subnet-blocks)
@@ -517,7 +518,7 @@ converted to prefix blocks: [192.0.10.0/31, 192.0.10.4/30, 192.0.10.8/29]
 
 
 &#8203;
-## Remove Lists of Subnets or Address Ranges from a Collection of Subnets and Addresses
+## Remove Lists of Subnets or Address Ranges from a Collection of IP Addresses
 
 ### *Option 1: Use Sequential Range Lists*
 We reuse list1, list2 and list3 from a [previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges), in which we showed how to find the addresses common to those 3 lists.  They were all unchanged in that example, because we used the `IPAddressSeqRangeList` intersection methods that put the result into a new list.
@@ -578,7 +579,7 @@ for(IPAddressSeqRange rng: list3.getSeqRangeIterable()) {
 System.out.println("The remaining addresses are: " + trieCollection);
 ```
 When printing a containment trie, it displays the number of added address elements underneath each sub-node,
-rather than the number of added nodes (like with an IPAddressTrie).  So it=n this example, we can see that this collection has 18446744073709551617 elements.  
+rather than the number of added nodes (like with an IPAddressTrie).  Below we can see that this collection has 18446744073709551617 elements.  
 
 A containment trie will change shape, to have minimal size.  At this time the collection elements are represented by an individual address and a /64 block of 18446744073709551616 addresses.
 ```Output
@@ -600,7 +601,8 @@ ArrayList<IPAddress> prefixBlocks = new ArrayList<>();
 while(iterator.hasNext()) {
 	IPAddress next = iterator.next();
 	prefixBlocks.add(next);
-	sequentialBlocks = sequentialBlocks == null ? next.spanWithSequentialBlocks() :
+	sequentialBlocks = sequentialBlocks == null ? 
+		next.spanWithSequentialBlocks() :
 		next.mergeToSequentialBlocks(sequentialBlocks);
 }
 System.out.println("Expressed as prefix blocks: " + prefixBlocks + "\n");
@@ -611,6 +613,71 @@ Output:
 Expressed as prefix blocks: [2620:119:35::/64, 2620:119:53::53]
 
 Expressed as sequential blocks: [2620:119:35:0:*:*:*:*, 2620:119:53::53]
+```
+To express as a list of sequential ranges again, we can add them to another IPAddressSeqRangeList.
+```java
+IPAddressSeqRangeList again = new IPAddressSeqRangeList();
+for(IPAddress seqBlock : sequentialBlocks) {
+	again.add(seqBlock);
+}
+System.out.println("Expressed as sequential ranges: " + again + "\n");
+```
+Output:
+```
+Expressed as sequential ranges: [2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+```
+
+
+&#8203;
+## Find the complement of a collection of subnets within a larger subnet
+For this example, we start with a large subnet, 192.168.1.0/24 containing smaller subnets 192.168.0.0/28 and 192.168.1.0/29.
+		
+### *Option 1: Take Complement then Intersect*
+We add the two smaller subnets to an `IPAddressSeqRangeList` so that we can take the complement within the whole address space.
+```java
+IPAddressSeqRangeList list = new IPAddressSeqRangeList();
+		IPAddress smaller1 = new IPAddressString("192.168.0.0/28").getAddress();
+		IPAddress smaller2 = new IPAddressString("192.168.1.0/29").getAddress();
+		list.add(smaller1);
+		list.add(smaller2);
+
+IPAddressSeqRangeList complement = list.complementIntoList();
+```
+We are only interested in the part of the complement that lies within the larger subnet, so we intersect with that larger subnet.
+```java
+IPAddress larger = new IPAddressString("192.168.0.0/23").getAddress();
+complement.intersect(larger);
+
+System.out.println("The complement of the subnets:\n" + list + 
+	"\nwithin:\n" + subnet + "\nis:\n" + complement);
+```
+Output:
+```
+The complement of the subnets:
+[192.168.0.0 -> 192.168.0.15, 192.168.1.0 -> 192.168.1.7]
+within:
+192.168.0.0/23
+is:
+[192.168.0.16 -> 192.168.0.255, 192.168.1.8 -> 192.168.1.255]
+```
+### *Option 2: Remove from List with Larger Subnet*
+Alternatively, we could have removed the smaller subnets from a list with the larger.
+```java
+complement.clear();
+complement.add(larger);
+complement.remove(smaller1);
+complement.remove(smaller2);
+		
+System.out.println("The complement of the subnets:\n" + list + "\nwithin:\n" + larger + "\nis:\n" + complement);
+```
+Output:
+```
+The complement of the subnets:
+[192.168.0.0 -> 192.168.0.15, 192.168.1.0 -> 192.168.1.7]
+within:
+192.168.0.0/23
+is:
+[192.168.0.16 -> 192.168.0.255, 192.168.1.8 -> 192.168.1.255]
 ```
 
 
