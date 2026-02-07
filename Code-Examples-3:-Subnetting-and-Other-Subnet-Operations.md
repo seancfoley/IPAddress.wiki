@@ -9,7 +9,7 @@
 * [Derive New Subnet from Existing CIDR Subnet](#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
 * [Remove Lists of Subnets or Address Ranges from a Collection of IP Addresses](#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-ip-addresses)
-* [Find the complement of a collection of subnets within a larger subnet](#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
+* [Find the Complement of a Collection of Subnets within a Larger Subnet](#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
 * [Variable Length Subnetting](#variable-length-subnetting)
 * [Automatic Subnetting](#automatic-subnetting)
 * [Allocate Multi-Nested Equal-Size Subnet Blocks](#allocate-multi-nested-equal-size-subnet-blocks)
@@ -629,7 +629,7 @@ Expressed as sequential ranges: [2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:f
 
 
 &#8203;
-## Find the complement of a collection of subnets within a larger subnet
+## Find the Complement of a Collection of Subnets within a Larger Subnet
 For this example, we start with a large subnet, 192.168.1.0/24 containing smaller subnets 192.168.0.0/28 and 192.168.1.0/29.
 		
 ### *Option 1: Take Complement then Intersect*
