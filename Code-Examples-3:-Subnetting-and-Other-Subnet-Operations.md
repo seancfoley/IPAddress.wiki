@@ -541,7 +541,7 @@ list 3 is: [2001:: -> 2001:ffff:ffff:ffff:ffff:ffff:ffff:ffff]
 This time, we will remove the second and third from the first to produce the result, once again leaving all original lists unchanged.  We should see all addresses in the block 2001::/16 disappear from list 1.
 ```java
 IPAddressSeqRangeList resultList = list1.removeIntoList(list2).removeIntoList(list3);
-System.out.println("The remaining addresses are: " + resultList + "\n");
+System.out.println("The remaining addresses are:\n" + resultList + "\n");
 ```	
 The remaining addresses are represented as a series of sequential ranges, but can also expressed as a list of CIDR prefix blocks or as a list of sequential blocks.
 ```java
@@ -552,7 +552,8 @@ System.out.println("Expressed as sequential blocks: " +
 ```
 Output:
 ```
-The remaining addresses are: [2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+The remaining addresses are:
+[2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
 
 Expressed as prefix blocks: [2620:119:35::/64, 2620:119:53::53/128]
 
@@ -620,11 +621,12 @@ IPAddressSeqRangeList again = new IPAddressSeqRangeList();
 for(IPAddress seqBlock : sequentialBlocks) {
 	again.add(seqBlock);
 }
-System.out.println("Expressed as sequential ranges: " + again + "\n");
+System.out.println("Expressed as sequential ranges:\n" + again + "\n");
 ```
 Output:
 ```
-Expressed as sequential ranges: [2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
+Expressed as sequential ranges:
+[2620:119:35:: -> 2620:119:35:0:ffff:ffff:ffff:ffff, 2620:119:53::53 -> 2620:119:53::53]
 ```
 
 
