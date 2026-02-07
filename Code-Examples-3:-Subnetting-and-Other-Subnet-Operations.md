@@ -668,7 +668,8 @@ complement.add(larger);
 complement.remove(smaller1);
 complement.remove(smaller2);
 		
-System.out.println("The complement of the subnets:\n" + list + "\nwithin:\n" + larger + "\nis:\n" + complement);
+System.out.println("The complement of the subnets:\n" + list +
+	"\nwithin:\n" + larger + "\nis:\n" + complement);
 ```
 Output:
 ```
