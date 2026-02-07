@@ -44,7 +44,7 @@ Subnetting and Other Subnet Operations
 * [Derive New Subnet from Existing CIDR Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#derive-new-subnet-from-existing-cidr-subnet)
 * [Remove Address or Subnet from Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#remove-address-or-subnet-from-subnet)
 * [Remove Lists of Subnets or Address Ranges from a Collection of IP Addresses](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-ip-addresses)
-* [Find the complement of a collection of subnets within a larger subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
+* [Find the Complement of a Collection of Subnets within a Larger Subnet](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
 * [Variable Length Subnetting](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#variable-length-subnetting)
 * [Automatic Subnetting](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#automatic-subnetting)
 * [Allocate Multi-Nested Equal-Size Subnet Blocks](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-3:-Subnetting-and-Other-Subnet-Operations#allocate-multi-nested-equal-size-subnet-blocks)
