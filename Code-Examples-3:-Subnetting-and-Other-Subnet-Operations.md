@@ -10,6 +10,7 @@
 * [Remove Address or Subnet from Subnet](#remove-address-or-subnet-from-subnet)
 * [Remove Lists of Subnets or Address Ranges from a Collection of IP Addresses](#remove-lists-of-subnets-or-address-ranges-from-a-collection-of-ip-addresses)
 * [Find the Complement of a Collection of Subnets within a Larger Subnet](#find-the-complement-of-a-collection-of-subnets-within-a-larger-subnet)
+* [De Morgan's Laws of Set Theory](#de-morgans-laws-of-set-theory)
 * [Variable Length Subnetting](#variable-length-subnetting)
 * [Automatic Subnetting](#automatic-subnetting)
 * [Allocate Multi-Nested Equal-Size Subnet Blocks](#allocate-multi-nested-equal-size-subnet-blocks)
@@ -680,6 +681,83 @@ within:
 192.168.0.0/23
 is:
 [192.168.0.16 -> 192.168.0.255, 192.168.1.8 -> 192.168.1.255]
+```
+
+
+&#8203;
+## De Morgan's Laws of Set Theory
+In this example we illustrate De Morgan's laws of set theory as applied to IP address collections.
+
+For this example we will use the following two lists of sequential ranges:
+```java
+String ipRangeStrs1[][] = new String[][] {
+	{"200.250.200.0", "200.250.200.10"}, 
+	{"200.250.200.20", "200.250.200.30"}, 
+	{"200.250.200.40", "200.252.200.10"}, 
+	{"200.252.200.20", "200.252.200.30"}, 
+	{"200.252.200.40", "200.252.200.50"}
+};
+String ipRangeStrs2[][] = new String[][] {
+	{"200.248.200.25", "200.248.200.45"}, 
+	{"200.249.200.25", "200.249.200.45"}, 
+	{"200.250.200.25", "200.250.200.45"}, 
+	{"200.251.200.25", "200.251.200.45"}, 
+	{"200.252.200.25", "200.252.200.45"}, 
+	{"200.253.200.25", "200.253.200.45"}, 
+	{"200.254.200.25", "200.254.200.45"}, 
+	{"200.255.200.25", "200.255.200.45"}
+};
+```
+We create a sequential range list for each and add the ranges to the lists using the simple `addRangeToList` method [defined in a previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).
+```java
+IPAddressSeqRangeList first = new IPAddressSeqRangeList();
+for(String strs[]: ipRangeStrs1) {
+	addRangeToList(first, strs[0], strs[1]);
+}
+IPAddressSeqRangeList second = new IPAddressSeqRangeList();
+for(String strs[]: ipRangeStrs2) {
+	addRangeToList(second, strs[0], strs[1]);
+}
+```
+De Morgan's "Negation of a Conjunction" law states that the union of two sets is the same as the intersections of the complements of those two sets.  In set notation, this is expressed `(A ∪ B)’ = A’ ∩ B’` for two sets A and B. 
+
+We start with the complement of the union of these sets.
+```java
+IPAddressSeqRangeList unionComplement = first.joinIntoList(second).complementIntoList();
+```
+We now obtain the intersection of the complement of each set.
+```java
+IPAddressSeqRangeList complementsIntersection = first.complementIntoList().intersectIntoList(second.complementIntoList());
+```
+According to De Morgan's "Negation of a Conjunction" law, these two are equal.  We verify that is the case, and then print the list.
+```java
+System.out.println("Lists are equal: " + unionComplement.equals(complementsIntersection));
+System.out.println("Result list is " + unionComplement);
+```
+Output:
+```
+Lists are equal: true
+Result list is [0.0.0.0 -> 200.248.200.24, 200.248.200.46 -> 200.249.200.24, 200.249.200.46 -> 200.250.199.255, 200.250.200.11 -> 200.250.200.19, 200.252.200.11 -> 200.252.200.19, 200.252.200.51 -> 200.253.200.24, 200.253.200.46 -> 200.254.200.24, 200.254.200.46 -> 200.255.200.24, 200.255.200.46 -> 255.255.255.255]
+```	
+Demorgan's "Negation of a Disjunction" law states that the complement of the intersection of two sets is the same as union of the complements of those two sets.  In set notation, this is `(A ∩ B)’ = A’ ∪ B’` for two sets A and B.
+
+We start with the complement of the intersection of these two sets.
+```java
+IPAddressSeqRangeList intersectionComplement = first.intersectIntoList(second).complementIntoList();
+```
+We now obtain the union of the complement of each set.
+```java
+IPAddressSeqRangeList complementsUnion = first.complementIntoList().joinIntoList(second.complementIntoList());
+```		
+According to De Morgan's "Negation of a Disjunction" law, these two are equal.  We verify that is the case, and then print the list.
+```java
+System.out.println("Lists are equal: " + intersectionComplement.equals(complementsUnion));
+System.out.println("Result list is " + intersectionComplement);
+```
+Output:
+```
+Lists are equal: true
+Result list is [0.0.0.0 -> 200.250.200.24, 200.250.200.31 -> 200.250.200.39, 200.250.200.46 -> 200.251.200.24, 200.251.200.46 -> 200.252.200.24, 200.252.200.31 -> 200.252.200.39, 200.252.200.46 -> 255.255.255.255]
 ```
 
 
