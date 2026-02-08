@@ -665,8 +665,7 @@ is:
 ### *Option 2: Remove from List with Larger Subnet*
 Alternatively, we could have removed the smaller subnets from a list with the larger.
 ```java
-complement.clear();
-complement.add(larger);
+complement = larger.intoSequentialRangeList();
 complement.remove(smaller1);
 complement.remove(smaller2);
 		
