@@ -739,7 +739,7 @@ Output:
 Lists are equal: true
 Result list is [0.0.0.0 -> 200.248.200.24, 200.248.200.46 -> 200.249.200.24, 200.249.200.46 -> 200.250.199.255, 200.250.200.11 -> 200.250.200.19, 200.252.200.11 -> 200.252.200.19, 200.252.200.51 -> 200.253.200.24, 200.253.200.46 -> 200.254.200.24, 200.254.200.46 -> 200.255.200.24, 200.255.200.46 -> 255.255.255.255]
 ```	
-Demorgan's "Negation of a Disjunction" law states that the complement of the intersection of two sets is the same as union of the complements of those two sets.  In set notation, this is `(A ∩ B)’ = A’ ∪ B’` for two sets A and B.
+Demorgan's "Negation of a Disjunction" law states that the complement of the intersection of two sets is the same as the union of the complements of those two sets.  In set notation, this is `(A ∩ B)’ = A’ ∪ B’` for two sets A and B.
 
 We start with the complement of the intersection of these two sets.
 ```java
@@ -747,7 +747,8 @@ IPAddressSeqRangeList intersectionComplement = first.intersectIntoList(second).c
 ```
 We now obtain the union of the complement of each set.
 ```java
-IPAddressSeqRangeList complementsUnion = first.complementIntoList().joinIntoList(second.complementIntoList());
+IPAddressSeqRangeList complementsUnion = 
+	first.complementIntoList().joinIntoList(second.complementIntoList());
 ```		
 According to De Morgan's "Negation of a Disjunction" law, these two are equal.  We verify that is the case, and then print the list.
 ```java
@@ -770,7 +771,7 @@ For the quick and easy solution see the [next example](#automatic-subnetting). T
 We have a number of groups of hosts, each group to be allocated a subnet.  We will represent each host group with the `HostGroup` class, and each resulting subnet allocation with the `Allocation` class:
 ```java
 class HostGroup {
-	String name;
+ 	String name;
 	int count;
 		
 	HostGroup(String name, int count) {
