@@ -727,7 +727,8 @@ IPAddressSeqRangeList unionComplement = first.joinIntoList(second).complementInt
 ```
 We now obtain the intersection of the complement of each set.
 ```java
-IPAddressSeqRangeList complementsIntersection = first.complementIntoList().intersectIntoList(second.complementIntoList());
+IPAddressSeqRangeList complementsIntersection =
+	first.complementIntoList().intersectIntoList(second.complementIntoList());
 ```
 According to De Morgan's "Negation of a Conjunction" law, these two are equal.  We verify that is the case, and then print the list.
 ```java
