@@ -719,7 +719,7 @@ for(String strs[]: ipRangeStrs2) {
 	addRangeToList(second, strs[0], strs[1]);
 }
 ```
-De Morgan's "Negation of a Conjunction" law states that the union of two sets is the same as the intersections of the complements of those two sets.  In set notation, this is expressed `(A ∪ B)’ = A’ ∩ B’` for two sets A and B. 
+De Morgan's "Negation of a Conjunction" law states that the complement of the union of two sets is the same as the intersections of the complements of those two sets.  In set notation, this is expressed `(A ∪ B)’ = A’ ∩ B’` for two sets A and B. 
 
 We start with the complement of the union of these sets.
 ```java
