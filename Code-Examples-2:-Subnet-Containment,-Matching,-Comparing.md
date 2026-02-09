@@ -691,7 +691,7 @@ for(String str : ipv6AddrStrs) {
 }
 ```
 ### *Option 1: Loop through Sorted Array*
-The most direct way is to sort the list, here we could have sorted the ArrayList but we first convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
+The most direct way is to sort the list, here we could have sorted the `ArrayList` but we first convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
 ```java
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
@@ -1243,7 +1243,7 @@ Output:
 ```
 If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
 
-### *Option 2: Binary Search in an ArrayList*
+### *Option 2: Binary Search in an `ArrayList`*
 First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
