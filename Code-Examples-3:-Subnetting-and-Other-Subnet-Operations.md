@@ -744,7 +744,8 @@ Demorgan's "Negation of a Disjunction" law states that the complement of the int
 
 We start with the complement of the intersection of these two sets.
 ```java
-IPAddressSeqRangeList intersectionComplement = first.intersectIntoList(second).complementIntoList();
+IPAddressSeqRangeList intersectionComplement =
+	first.intersectIntoList(second).complementIntoList();
 ```
 We now obtain the union of the complement of each set.
 ```java
