@@ -1345,7 +1345,7 @@ Output:
 188.18.253.203
 ```
 ### *Option 5: Binary Search in an IPAddressSeqRangeList*
-With the latest version of this library, more options exist. When using the new IPAddressCollection implementations, searching can be more efficient with data sets in which some addresses are sequential, because the collection types consolidate their contained addresses into a minimal set of ranges or prefix blocks. 
+With the latest version of this library, more options exist. When using the new `IPAddressCollection` implementations, searching can be more efficient with data sets in which some addresses are sequential, because the collection types consolidate their contained addresses into a minimal set of ranges or prefix blocks. 
 
 The collection options also provide a straightforward API, simplifying your code, as shown with the `collectionNear` method.
 
@@ -1369,7 +1369,7 @@ Output:
 188.18.253.203
 ```
 ### *Option 6: Binary Search in an IPAddressContainmentTrie*
-The `collectionNear` method accepts any implementation of IPAddressCollection, so we reuse it with an IPAddressContainmentTrie:
+The `collectionNear` method accepts any implementation of `IPAddressCollection`, so we reuse it with an `IPAddressContainmentTrie`:
 ```java
 printAddr(collectionNear(new IPAddressContainmentTrie(), ipv4Addresses, candidate));
 ``` 
