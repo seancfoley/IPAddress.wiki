@@ -724,7 +724,7 @@ for(String strs[]: ipRangeStrs2) {
 	addRangeToList(second, strs[0], strs[1]);
 }
 ```
-De Morgan's "Negation of a Conjunction" law states that the complement of the union of two sets is the same as the intersections of the complements of those two sets.  In set notation, this is expressed `(A ∪ B)’ = A’ ∩ B’` for two sets A and B. 
+De Morgan's "Negation of a Conjunction" law states that the complement of the union of two sets is the same as the intersections of the complements of those two sets.  In set notation, this is expressed as `(A ∪ B)’ = A’ ∩ B’` for two sets A and B. 
 
 We start with the complement of the union of these sets.
 ```java
@@ -745,7 +745,7 @@ Output:
 Lists are equal: true
 Result list is [0.0.0.0 -> 200.248.200.24, 200.248.200.46 -> 200.249.200.24, 200.249.200.46 -> 200.250.199.255, 200.250.200.11 -> 200.250.200.19, 200.252.200.11 -> 200.252.200.19, 200.252.200.51 -> 200.253.200.24, 200.253.200.46 -> 200.254.200.24, 200.254.200.46 -> 200.255.200.24, 200.255.200.46 -> 255.255.255.255]
 ```	
-Demorgan's "Negation of a Disjunction" law states that the complement of the intersection of two sets is the same as the union of the complements of those two sets.  In set notation, this is `(A ∩ B)’ = A’ ∪ B’` for two sets A and B.
+Demorgan's "Negation of a Disjunction" law states that the complement of the intersection of two sets is the same as the union of the complements of those two sets.  In set notation, this is expressed as `(A ∩ B)’ = A’ ∪ B’` for two sets A and B.
 
 We start with the complement of the intersection of these two sets.
 ```java
