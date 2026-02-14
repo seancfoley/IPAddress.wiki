@@ -708,8 +708,13 @@ String ipRangeStrs2[][] = new String[][] {
 	{"200.255.200.25", "200.255.200.45"}
 };
 ```
-We create a sequential range list for each and add the ranges to the lists using the simple `addRangeToList` method [defined in a previous example](https://github.com/seancfoley/IPAddress/wiki/Code-Examples-2:-Subnet-Containment,-Matching,-Comparing#select-addresses-common-to-lists-of-subnets-or-address-ranges).
+We create a sequential range list for each and add the ranges to the lists.
 ```java
+static void addRangeToList(IPAddressSeqRangeList list, String lower, String upper) {
+	list.add(new IPAddressString(lower).getAddress().spanWithRange(
+		new IPAddressString(upper).getAddress()));
+}
+
 IPAddressSeqRangeList first = new IPAddressSeqRangeList();
 for(String strs[]: ipRangeStrs1) {
 	addRangeToList(first, strs[0], strs[1]);
