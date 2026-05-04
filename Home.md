@@ -102,6 +102,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [LG](https://www.lg.com/)
 * [Line](https://linecorp.com/)
 * [LinkSheet](https://github.com/1fexd/LinkSheet)
+* [Lockheed Martin](https://www.lockheedmartin.com/)
 * [LogicMonitor](https://logicmonitor.com)
 * [Lumen](https://www.lumen.com)
 * [Microsoft](https://www.microsoft.com/)
