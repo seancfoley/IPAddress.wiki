@@ -33,6 +33,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Atlas](https://atlas-iac.com/)
 * [Atlas of Living Australia](http://www.ala.org.au/) ALA WS Security Library
 * [Atlassian](https://www.atlassian.com/)
+* [Atruvia](https://atruvia.de/)
 * [ATT](https://www.att.com/)
 * [Azisaba Network](https://www.azisaba.net/) SimpleProxy
 * [BanManagement](https://banmanagement.com/) BanManager
