@@ -12,6 +12,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Absolute](https://www.absolute.com/)
 * [AdoptOpenJDK](https://adoptopenjdk.net/) IcedTeaWeb
 * [Adscore](https://www.adscore.com/) Client Libraries
+* [agent-studio](https://github.com/openJiuwen-ai/agent-studio)
 * [Ailleron](https://ailleron.com/)
 * [Akamai](https://www.akamai.com/)
 * [akto](https://www.akto.io/)
@@ -54,6 +55,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Coc Coc](https://coccoc.com/)
 * [Colvir](https://colvir.com/en)
 * [Comcast](https://corporate.comcast.com/)
+* [commafeed](https://www.commafeed.com/)
 * [Commonwealth Bank of Australia](https://www.commbank.com.au/)
 * DI2E
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
