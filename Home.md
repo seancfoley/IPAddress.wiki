@@ -16,6 +16,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Ailleron](https://ailleron.com/)
 * [Akamai](https://www.akamai.com/)
 * [akto](https://www.akto.io/)
+* [Alfa Bank](https://alfabank.ru/en/)
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Anva](https://anva.nl/)
