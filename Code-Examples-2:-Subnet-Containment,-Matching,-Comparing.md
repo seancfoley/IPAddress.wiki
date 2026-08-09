@@ -690,11 +690,14 @@ for(String str : ipv6AddrStrs) {
 	ipv6Addresses.add(new IPAddressString(str).getAddress().toIPv6());
 }
 ```
-### *Option 1: Loop through Sorted Array*
-The most direct way is to sort the list, here we could have sorted the `ArrayList` but we first convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
+The arbitrary address range we choose for the example is 2610:: to 2a08::, so we will now show how to find the addresses within that range.
 ```java
 IPv6Address lowerBound = new IPAddressString("2610::").getAddress().toIPv6();
 IPv6Address upperBound = new IPAddressString("2a08::").getAddress().toIPv6();
+```
+### *Option 1: Loop through Sorted Array*
+The most direct way is to sort the list, here we could have sorted the `ArrayList` but we first convert to an array instead.  The library offers multiple comparators based on subnet size and address values, but when comparing individual addresses they are generally equivalent, they compare by address value.  So here we choose the default comparator.  Once sorted, we can iterate through the array first comparing with the lower bound of our range, and then the upper, which are 2610:: and 2a08:: in this example.
+```java
 IPv6Address arr[] = ipv6Addresses.toArray(new IPv6Address[ipv6Addresses.size()]);
 Arrays.sort(arr, Address.DEFAULT_ADDRESS_COMPARATOR);
 System.out.println("The selected addresses are:");
