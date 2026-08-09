@@ -1213,7 +1213,7 @@ Expressed as sequential blocks: [2001:4800:7800-78ff:*:*:*:*:*, 2001:4801:7825:1
 
 &#8203;
 ## Select Address Closest to Arbitrary Address
-We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and its corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show different ways to find the address in the list closest to the 190.0.0.0 address.
+We reuse the IPv4 addresses in the variable `addrStrs` in a [previous example](#select-cidr-prefix-block-subnets-containing-an-address) and its corresponding list `ArrayList<IPv4Address> ipv4Addresses`.  We will show different ways to find the address in the list closest but not equal to the 190.0.0.0 address.
 ```java
 IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 ```
@@ -1228,7 +1228,7 @@ static <E extends Address> E eachNear(ArrayList<E> addresses, E candidate) {
 	for(int i = 1; i < addresses.size(); i++) {
 		E addr = addresses.get(i);
 		BigInteger distance = candidate.enumerate(addr).abs();
-		if(distance.compareTo(currentDistance) < 0) {
+		if(distance.signum() != 0 && distance.compareTo(currentDistance) < 0) {
 			currentClosest = addr;
 			currentDistance = distance;
 		}
@@ -1257,7 +1257,16 @@ static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 	int index = Collections.binarySearch(addresses, candidate);
 	if(index >= 0) {
 		// exact match
-		return addresses.get(index);
+		if(index == 0) {
+			if(index < size - 1) {
+				return addresses.get(index + 1);
+			}
+			// no address other than candidate in list
+			return null; 
+		} else if(index == size - 1) {
+			return addresses.get(index - 1);
+		}
+		return closest(candidate, addresses.get(index - 1), addresses.get(index + 1));
 	}
 	index = -1 - index;
 	int size = addresses.size();
