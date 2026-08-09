@@ -1254,6 +1254,7 @@ printAddr(listNear(ipv4Addresses, candidate));
 static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 	addresses = (ArrayList<E>) addresses.clone(); // don't alter original list
 	Collections.sort(addresses);
+	int size = addresses.size();
 	int index = Collections.binarySearch(addresses, candidate);
 	if(index >= 0) {
 		// exact match
@@ -1269,7 +1270,6 @@ static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 		return closest(candidate, addresses.get(index - 1), addresses.get(index + 1));
 	}
 	index = -1 - index;
-	int size = addresses.size();
 	if(index == 0) {
 		return addresses.get(0);
 	} else if(index == size) {
