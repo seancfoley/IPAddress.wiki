@@ -1259,8 +1259,8 @@ static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 	if(index >= 0) {
 		// exact match
 		if(index == 0) {
-			if(index < size - 1) {
-				return addresses.get(index + 1);
+			if(size > 1) {
+				return addresses.get(1);
 			}
 			// no address other than candidate in list
 			return null; 
