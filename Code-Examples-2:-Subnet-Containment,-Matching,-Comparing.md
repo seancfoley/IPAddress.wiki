@@ -1246,7 +1246,7 @@ Output:
 ```
 If you were to repeat this operation many times with different candidates, you might want to do it more efficiently.  The following options use binary search to avoid comparisons with each and every address in the list.
 
-### *Option 2: Binary Search in an `ArrayList`*
+### *Option 2: Binary Search an `ArrayList`*
 First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
@@ -1289,7 +1289,7 @@ Output:
 ```
 188.18.253.203
 ```
-### *Option 3: Binary Search in an Address Trie*
+### *Option 3: Binary Search an Address Trie*
 Another way is to do a binary trie search.
 ```java
 IPv4AddressTrie addrTrie = new IPv4AddressTrie();
@@ -1314,7 +1314,7 @@ Output:
 ```
 188.18.253.203
 ```
-### *Option 4: Binary Search in a Standard TreeSet*
+### *Option 4: Binary Search a Standard TreeSet*
 Another way is to do a binary tree search with the `java.util.TreeSet` standard library type.  The code is not much different than the code above using AddressTrie.
 ```java
 TreeSet<IPv4Address> addrTree = new TreeSet<>();
@@ -1347,7 +1347,7 @@ Output:
 ```
 188.18.253.203
 ```
-### *Option 5: Binary Search in an `IPAddressSeqRangeList`*
+### *Option 5: Binary Search an `IPAddressSeqRangeList`*
 With the latest version of this library, more options exist. When using the new `IPAddressCollection` implementations, searching can be more efficient with data sets in which some addresses are sequential, because the collection types consolidate their contained addresses into a minimal set of ranges or prefix blocks. 
 
 The collection options also provide a straightforward API, simplifying your code, as shown with the `collectionNear` method.
