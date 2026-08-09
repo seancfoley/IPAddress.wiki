@@ -1164,7 +1164,7 @@ IPAddressSeqRangeList list1 = new IPAddressSeqRangeList();
 for(IPAddress block : ipv6Blocks) {
 	list1.add(block);
 }
-System.out.println("list 1 is: " + list1 + "\n");
+System.out.println("list 1 is: " + list1);
 ```
 Output:
 ```
