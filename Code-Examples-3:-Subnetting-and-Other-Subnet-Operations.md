@@ -652,7 +652,7 @@ IPAddress larger = new IPAddressString("192.168.0.0/23").getAddress();
 complement.intersect(larger);
 
 System.out.println("The complement of the subnets:\n" + list + 
-	"\nwithin:\n" + subnet + "\nis:\n" + complement);
+	"\nwithin:\n" + larger + "\nis:\n" + complement);
 ```
 Output:
 ```
