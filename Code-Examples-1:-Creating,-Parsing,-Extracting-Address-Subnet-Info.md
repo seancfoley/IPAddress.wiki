@@ -500,7 +500,8 @@ class MyStringClass extends IPAddressString {
 }
 addrStr = new MyStringClass(str);
 check(addrStr);
-	
+```
+```java
 static void check(HostIdentifierString addrStr) {
 	try {
 		System.out.println("address: " + addrStr.toAddress());
