@@ -37,7 +37,8 @@ The call to `withoutPrefixLength()` is optional, it removes the prefix length fr
 Here we iterate through all, but print only beginning and end.  The same iterator can be obtained using the `Iterable` instance from `getIterable()`.  
 ```java
 show("192.168.5.0/24");
-
+```
+```java
 static void show(String subnetStr) throws AddressStringException {
 	iterateAll(new IPAddressString(subnetStr).toAddress(), 3);
 }
@@ -117,9 +118,10 @@ Output:
 ## Iterate at Subnet Boundaries
 List addresses at the beginning and end of a subnet's address range.  Unlike the [previous example](#iterate-through-subnet), no caution is required with large subnets.
 ```java
-show("2001:db8:abcd:0012::/64");
-
-static void show(String subnetStr) throws AddressStringException {
+showEdges("2001:db8:abcd:0012::/64");
+```
+```java
+static void showEdges(String subnetStr) throws AddressStringException {
 	iterateEdges(new IPAddressString(subnetStr).toAddress(), 3);
 }
 	
@@ -170,7 +172,8 @@ The output for the example shows the worker threads in use for parallel processi
 boolean inParallel = true;
 operate("1.2.3.8/29", inParallel);
 operate("::/124", inParallel);
-
+```
+```java
 static void operate(String str, boolean inParallel) {
 	forEach(str, inParallel, addr -> {
 		System.out.println("Handling " + addr + " in thread " +
@@ -221,7 +224,8 @@ Output:
 ```java
 toPrefixBlocks("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 toPrefixBlocks("1.1.1.111", "1.1.1.120");
-	
+```
+```java
 static void toPrefixBlocks(String str1, String str2) {
 	IPAddressString string1 = new IPAddressString(str1),
 		string2 = new IPAddressString(str2);
@@ -248,7 +252,8 @@ In the example above, the prefix blocks span the range exactly.  If you are look
 ```java
 toPrefixBlock("2001:db8:abcd:0012:1::","2001:db8:abcd:0012:3::");
 toPrefixBlock("1.1.1.111", "1.1.1.120");
-
+```
+```java
 static void toPrefixBlock(String str1, String str2) {
 	IPAddressString string1 = new IPAddressString(str1),
 		string2 = new IPAddressString(str2);
@@ -275,7 +280,8 @@ print(merge("209.152.214.112/30", "209.152.214.116/31", "209.152.214.118/31"));
 print(merge("209.152.214.112/30", "209.152.214.116/32", "209.152.214.118/31"));
 print(merge("1:2:3:4:8000::/65", "1:2:3:4::/66", "1:2:3:4:4000::/66", 
 	"1:2:3:5:4000::/66", "1:2:3:5::/66", "1:2:3:5:8000::/65"));
-	
+```
+```java
 static void print(IPAddress addresses[]) {
 	System.out.println("blocks are " + Arrays.toString(addresses));
 }
@@ -301,7 +307,8 @@ Starting with a prefix block subnet, you can increase the prefix length of the s
 
 ```java
 adjustBlock("192.168.0.0/28", 2);
-	
+```
+```java
 static void adjustBlock(String original, int bitShift) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
 	IPAddress newSubnets = subnet.setPrefixLength(subnet.getPrefixLength() + 
@@ -331,7 +338,8 @@ Iterate, ordered by block size (breadth-first traversal):
 ```java
 IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
 listByDecreasingSize(subnet, 1);
-
+```
+```java
 static void listByDecreasingSize(IPAddress subnet, int bitShift) {
 	PrintStream out = System.out;
 	int subnetPrefixLength = subnet.getPrefixLength();
@@ -390,7 +398,8 @@ Iterate, ordered by block containment (depth-first traversal):
 ```java
 IPAddress subnet = new IPAddressString("192.168.0.0/29").getAddress();
 listByContainment(subnet, 1);
-
+```
+```java
 static void listByContainment(IPAddress subnet, int bitShift) {
 	recurseBlocks(subnet, "", "", bitShift);
 }
@@ -452,7 +461,8 @@ The examples above iterate through prefixes, but if you want to derive a specifi
 ```java
 adjustSubnet("192.168.0.0/28", 2, "0.0.0.12");
 adjustSubnet("2001:0db8:85a3::/64", 3, "0:0:0:0:e000::");
-
+```
+```java
 static void adjustSubnet(String original, int bitShift, String additionalPrefStr) {
 	IPAddress subnet = new IPAddressString(original).getAddress();
 
@@ -494,7 +504,8 @@ back to original 2001:db8:85a3::/64 with count 18446744073709551616
 String subnet = "192.0.10.0/28";
 exclude(subnet, "192.0.10.1");
 exclude(subnet, "192.0.10.2/31");
-
+```
+```java
 static void exclude(String addrStr, String sub) {
 	IPAddress one = new IPAddressString(addrStr).getAddress();
 	IPAddress two = new IPAddressString(sub).getAddress();
@@ -714,7 +725,8 @@ static void addRangeToList(IPAddressSeqRangeList list, String lower, String uppe
 	list.add(new IPAddressString(lower).getAddress().spanWithRange(
 		new IPAddressString(upper).getAddress()));
 }
-
+```
+```java
 IPAddressSeqRangeList first = new IPAddressSeqRangeList();
 for(String strs[]: ipRangeStrs1) {
 	addRangeToList(first, strs[0], strs[1]);
@@ -1007,7 +1019,8 @@ int i = 0;
 for(AllocatedBlock<IPAddress> block : allocated) {
 	System.out.println(++i + " " + block);
 }
-	
+```
+```java
 static AllocatedBlock<IPAddress>[] alloc(String blockStrs[], long ...blockSizes) {
 	IPAddress blocks[] = new IPAddress[blockStrs.length];
 	for(int i = 0; i < blockStrs.length; i++) {
