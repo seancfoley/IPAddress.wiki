@@ -59,7 +59,8 @@ By default, CIDR IP addresses with a host of zero (or IPAddress ranges whose bou
 ```java
 parse("1.2.0.0/16"); // this is a subnet of 65536 addresses, the 0.0 host makes it a network
 parse("1.2.3.4/16"); // this is a single address, since the host is 3.4
-
+```
+```java
 static void parse(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress();
 	System.out.println("count of "+  addressStr + " is " + addr.getCount());
@@ -83,7 +84,8 @@ If you wish to see the network and host bits, use [`toBinaryString()`](https://s
 ```java
 parseAddress("1.2.0.0/16");
 parseAddress("1.2.3.4/16");
-		
+```
+```java
 static void parseAddress(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress().getLower();
 	System.out.println("count of "+  addr + " is " + addr.getCount());
@@ -98,7 +100,8 @@ Output:
 ```java
 parseAddressHost("1.2.0.0/16");
 parseAddressHost("1.2.3.4/16");
-		
+```
+```java
 static void parseAddressHost(String addressStr) {
 	IPAddress addr = new IPAddressString(addressStr).getAddress();
 	if(addr.isSinglePrefixBlock()) {
@@ -117,7 +120,8 @@ Output:
 ```java
 parseHostAddress("1.2.0.0/16");
 parseHostAddress("1.2.3.4/16");
-		
+```
+```java
 static void parseHostAddress(String addressStr) {
 	IPAddressString addrStr = new IPAddressString(addressStr);
 	IPAddress addr = addrStr.getHostAddress(); // ignores prefix length
@@ -135,7 +139,8 @@ Output:
 ```java
 parseSubnet("1.2.0.0/16");
 parseSubnet("1.2.3.4/16");
-
+```
+```java
 static void parseSubnet(String str) {
 	IPAddress addr = new IPAddressString(str).getAddress().toPrefixBlock();
 	System.out.println("count of "+  addr + " is " + addr.getCount());
@@ -159,7 +164,8 @@ check("1.2.a.4");
 check("::1");
 check("[::1]");
 check("1.2.?.4"); 
-
+```
+```java
 static void check(String hostStr) {
 	HostName host = new HostName(hostStr);
 	try {
@@ -310,7 +316,8 @@ The code is entirely polymorphic.  Note the [addresses are subnets since hosts a
 ```java
 cidr("192.168.10.0/24");
 cidr("2001:db8:abcd:0012::/64");
-
+```
+```java
 static void cidr(String str) {
 	IPAddressString addrString = new IPAddressString(str);
 	IPAddress addr = addrString.getAddress();
@@ -447,7 +454,8 @@ static void isMulticast(String addressStr) {
 	boolean result = addr.isMulticast();
 	System.out.println(addr +  " is multicast " + result);
 }
-
+```
+```java
 isMulticast("224.0.0.0/4");
 isMulticast("ff00::/64");
 isMulticast("224-239.0.0.1-5");
