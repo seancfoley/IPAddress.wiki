@@ -14,7 +14,8 @@
 ```java
 strings("ffff::a000:0/108");
 strings("ffff::8fff:ffff:0:ffff");	
-
+```
+```java
 static void strings(String str) {
 	IPAddress addr = new IPAddressString(str).getAddress();
 	String strings[] = addr.toStandardStrings();
@@ -168,7 +169,8 @@ System.out.println("base 85 string is " + base85Str);
 bytes = base85Str.getBytes(utf8);
 addr = new IPAddressString(new String(bytes, utf8)).toAddress().toIPv6();
 print(addr, bytes);
-
+```
+```java
 static void print(IPAddress addr, byte bytes[]) {
 	System.out.println("got " + addr + " from byte[] " + 
 		Arrays.toString(bytes) + " of length " + bytes.length);
@@ -188,7 +190,8 @@ In this example, subnets are first filtered as IPv4 or IPv6, then IPv4 operation
 boolean inParallel = true;
 collectInts(new String[] {"1.2.3.8/29", "2.2.3.8/29", "::/124", "1::/124"},
 	inParallel);
-	
+```
+```java
 static Stream<? extends IPAddress> toStream(List<? extends IPAddress> subnetList,
 		boolean inParallel) {
 	Stream<? extends IPAddress> joinedStream =
@@ -405,6 +408,8 @@ starting with fe80::5efe:c000:28f
 converted to 192.0.2.143
 converted back to fe80::5efe:c000:28f
 ```
+
+
 &#8203;
 ## Extend Address Classes for Customized Conversion to/from IPv4 Address from/to IPv6 Address
 
@@ -591,7 +596,8 @@ System.out.println("\n\nUsing customized conversion");
 for(String addrStr : addressStrs) {
 	convert(addrStr, MyIPAddressString::new);
 }
-
+```
+```java
 static void convert(String str, Function<String, IPAddressString> creator) {
 	IPAddress address = creator.apply(str).getAddress();
 	if(address.isIPv4()) {
@@ -691,6 +697,7 @@ Output:
 
 In the output, you can see the standard conversion co-existing with the customized conversion, since it is governed by the address types, starting with either IPAddressString or MyIPAddressString.  With the customized conversion, the IPv4 addresses "remember" the conversion to use to go back to their IPv6 counterparts.
 
+
 &#8203;
 ## Write/Read Addresses to/from Direct Byte Buffer in Native Byte Order
 
@@ -715,7 +722,8 @@ IPAddress ipv6Addresses[] = readFromBuffer(getBufferBytes(ipv6Bytes),
 	IPv6Address.BYTE_COUNT);
 System.out.println("IPv4: " + Arrays.toString(ipv4Addresses));
 System.out.println("IPv6: " + Arrays.toString(ipv6Addresses));
-
+```
+```java
 static IPAddressString[] getAddressStrings(String ...addrStr) {
 	return Arrays.stream(addrStr).
 		map(IPAddressString::new).
