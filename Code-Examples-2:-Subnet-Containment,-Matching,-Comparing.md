@@ -39,7 +39,8 @@ contains("1::/64", "1::/112");
 contains("1::3-4:5-6", "1::4:5");   	
 contains("1-2::/64", "2::");
 contains("bla", "foo");
-
+```
+```java
 static void contains(String network, String address) {
 	IPAddressString one = new IPAddressString(network);
 	IPAddressString two = new IPAddressString(address);
@@ -74,7 +75,8 @@ prefixedAddrStr = "1::f/64";
 addrStr = "1::1";
 contains(prefixedAddrStr, addrStr);
 enclosingBlockContains(prefixedAddrStr, addrStr);
-
+```
+```java
 static void enclosingBlockContains(String network, String address) {
 	IPAddressString one = new IPAddressString(network);
 	IPAddress oneAddr = one.getAddress().toPrefixBlock();
@@ -105,7 +107,8 @@ prefixedAddrStr = "1::f/64";
 addrStr = "1::1";
 contains(prefixedAddrStr, addrStr);
 prefixContains(prefixedAddrStr, addrStr);
-
+```
+```java
 static void prefixContains(String network, String address) {
 	IPAddressString one = new IPAddressString(network);
 	IPAddressString two = new IPAddressString(address);
@@ -189,7 +192,8 @@ printPosition("1000-2000::/125", "2000::15ff");
 printPosition("1000::/125", "1000::7");
 printPosition("1000-2000::/125", "2000::7");
 printPosition("1000-2000::/125", "1a00::8");
-
+```
+```java
 static void printPosition(String subnetStr, String addressStr) {
 	System.out.println(findPosition(subnetStr, addressStr));
 }
@@ -218,7 +222,8 @@ The `enumerate` method provides one more way of [checking containment](#check-if
 ```java
 printContains("10.10.20.0/30", "10.10.20.3");
 printContains("10.10.20.0/30", "10.10.20.5");
-
+```
+```java
 static void printContains(String subnetStr, String addressStr) {
 	PositionResult result = findPosition(subnetStr, addressStr);
 	BigInteger position = result.position;
@@ -290,7 +295,8 @@ static void range(String lowerStr, String upperStr, String str)
 	System.out.println(range + " contains " + addr + " " + 
 		range.contains(addr));
 }
-
+```
+```java
 range("192.200.0.0", "192.255.0.0", "192.200.3.0");
 range("2001:0db8:85a3::8a2e:0370:7334", "2001:0db8:85a3::8a00:ff:ffff",
 	"2001:0db8:85a3::8a03:a:b");
@@ -579,7 +585,8 @@ We find the subnet with the longest matching prefix, which is the the smallest s
 static void add(IPv4AddressTrie trie, String addrStr) {
 	trie.add(new IPAddressString(addrStr).getAddress().toIPv4());
 }
-
+```
+```java
 IPv4AddressTrie trie = new IPv4AddressTrie();
 trie.getRoot().setAdded(); // makes 0.0.0.0/0 an added node
 add(trie, "127.0.0.1");
@@ -619,7 +626,8 @@ longPrefMatch(trie, "8.9.8.11");
 longPrefMatch(trie, "8.9.8.12");
 longPrefMatch(trie, "8.9.8.13");
 longPrefMatch(trie, "8.9.8.14");
-
+```
+```java
 static void longPrefMatch(IPv4AddressTrie trie, String addrStr) {
 	IPv4Address addr = new IPAddressString(addrStr).getAddress().toIPv4();
 	IPv4Address result = trie.longestPrefixMatch(addr);
@@ -1180,7 +1188,8 @@ static void addRangeToList(IPAddressSeqRangeList list, String lower, String uppe
 	list.add(new IPAddressString(lower).getAddress().spanWithRange(
 		new IPAddressString(upper).getAddress()));
 }
-
+```
+```java
 IPAddressSeqRangeList list2 = new IPAddressSeqRangeList();
 addRangeToList(list2, "2001:4800:7800::", "2001:4860:4860::8844");
 addRangeToList(list2, "2001:4800:7830::", "2001:4800:7800::");
@@ -1221,7 +1230,8 @@ IPv4Address candidate = new IPAddressString("190.0.0.0").getAddress().toIPv4();
 One way is to check the distance to each and every address, to find the closest.
 ```java
 printAddr(eachNear(ipv4Addresses, candidate));
-
+```
+```java
 static <E extends Address> E eachNear(ArrayList<E> addresses, E candidate) {
 	E currentClosest = addresses.get(0);
 	BigInteger currentDistance = candidate.enumerate(currentClosest).abs();
@@ -1250,7 +1260,8 @@ If you were to repeat this operation many times with different candidates, you m
 First we show a binary list search.
 ```java
 printAddr(listNear(ipv4Addresses, candidate));
-
+```
+```java
 static <E extends Address> E listNear(ArrayList<E> addresses, E candidate) {
 	addresses = (ArrayList<E>) addresses.clone(); // don't alter original list
 	Collections.sort(addresses);
@@ -1306,7 +1317,8 @@ for(IPv4Address addr : ipv4Addresses) {
 	addrTrie.add(addr);
 }
 printAddr(trieNear(addrTrie, candidate));
-
+```
+```java
 static <E extends Address> E trieNear(AddressTrie<E> trie, E candidate) {
 	// We find the address closest from below, and the address closest from above
 	E lower = trie.lower(candidate), higher = trie.higher(candidate);
@@ -1331,7 +1343,8 @@ for(IPv4Address addr : ipv4Addresses) {
 	addrTree.add(addr);
 }
 printAddr(setNear(addrTree, candidate));
-
+```
+```java
 static <E extends Address> E setNear(NavigableSet<E> tree, E candidate) {
 	// We find the address closest from below, and the address closest from above
 	E lower = tree.lower(candidate), higher = tree.higher(candidate);
@@ -1371,7 +1384,8 @@ static IPAddress collectionNear(
 	IPAddress lower = collection.lower(candidate), higher = collection.higher(candidate);
 	return lower == null ? higher : (higher == null ? lower : closest(candidate, lower, higher));
 }
-
+```
+```java
 printAddr(collectionNear(new IPAddressSeqRangeList(), ipv4Addresses, candidate));
 ```
 Output:
@@ -1439,7 +1453,8 @@ static void addToTrie(IPv4AddressAssociativeTrie<Info> trie, String entry) {
 	trie.put(getAddr(entry.substring(index + 1)),
 		new Info(entry.substring(0, index)));
 }
-
+```
+```java
 IPv4AddressAssociativeTrie<Info> trie = new IPv4AddressAssociativeTrie<>();
 for(String entry : mappings) {
 	addToTrie(trie, entry);
@@ -1490,7 +1505,8 @@ static void printDetails(IPv4AddressAssociativeTrie<Info> trie, String addrStr) 
 	}
 	System.out.println();
 }
-
+```
+```java
 printDetails(trie, "1.1.2.2"); // known employee
 System.out.println();
 printDetails(trie, "1.1.3.11"); // unknown IP
