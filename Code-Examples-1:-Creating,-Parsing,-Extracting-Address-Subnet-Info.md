@@ -200,13 +200,17 @@ try {
 	HostName host = new HostName(hostName);
 	host.validate(); // to throw parse exception, rather than check for null
 	InetSocketAddress address = host.asInetSocketAddress();
+
 	HostName host2 = new HostName(hostName2);
 	host2.validate();
 	InetSocketAddress address2 = host2.asInetSocketAddress();
+
 	HostName host3 = new HostName(hostName3);
 	host3.validate();
 	InetSocketAddress address3 = host3.asInetSocketAddress();
+
 	// use socket addresses
+
 } catch (HostNameException e) {
 	String msg = e.getMessage();
 	// handle improperly formatted host name or address string
