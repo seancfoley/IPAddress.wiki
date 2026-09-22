@@ -104,6 +104,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Technical University of Munich, Department of Informatics](https://ase.in.tum.de) [Artemis](https://docs.artemis.ase.in.tum.de/)
 * [LakeSoul](https://lakesoul-io.github.io/)
 * [LG](https://www.lg.com/)
+* [LibertyBans](https://libertybans.org/)
 * [Line](https://linecorp.com/)
 * [LinkSheet](https://github.com/1fexd/LinkSheet)
 * [Lockheed Martin](https://www.lockheedmartin.com/)
