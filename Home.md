@@ -58,6 +58,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Comcast](https://corporate.comcast.com/)
 * [commafeed](https://www.commafeed.com/)
 * [Commonwealth Bank of Australia](https://www.commbank.com.au/)
+* [CSC Global](https://www.cscglobal.com/cscglobal/home/)
 * DI2E
 * [DataStax](https://www.datastax.com/) Third Party connectors for Apache Pulsar
 * [Dice](https://github.com/DiceTechnology) Where
