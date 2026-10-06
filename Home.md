@@ -20,6 +20,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Alibaba Cloud](https://alibabacloud.com/) ECS Plugin
 * [Amazon](https://www.amazon.com/)
 * [Anva](https://anva.nl/)
+* [AOCR](https://www.aocr.org/)
 * [Apache Cassandra](https://cassandra.apache.org/)
 * [Apache CloudStack](https://cloudstack.apache.org/)
 * [Apache Druid](https://druid.apache.org/)
