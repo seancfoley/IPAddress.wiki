@@ -126,7 +126,9 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [NGR Softlab](https://www.ngrsoftlab.ru/)
 * [NHN](https://www.nhn.com/en/index.nhn)
 * [NIST](https://www.nist.gov/)
+* [NPR Distribution](https://www.nprdistribution.org/)
 * [Nube iO](http://nube-io.com/)
+* [OneRecruit](https://onerecruit.com/)
 * [Open Distro](https://opendistro.github.io/)
 * [Open Networking Foundation](http://opennetworking.org) onos open network operating system
 * [OpenHAB](https://www.openhab.org/)
