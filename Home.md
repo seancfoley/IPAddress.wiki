@@ -52,6 +52,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [Cern](https://home.cern/) Cerndb SW Zkpolicy
 * [Cisco](https://www.cisco.com/)
 * [Citibank](https://www.citi.com/)
+* [ClkLog](https://clklog.com/)
 * [Cloudera](https://www.cloudera.com/)
 * [cloudimed](https://cloudimed.pl/)
 * [Coc Coc](https://coccoc.com/)
@@ -88,6 +89,7 @@ This is a list of some of the many users of this library, some in [public Maven 
 * [FTL](http://ftl.vn/)
 * [GeoSolutions](https://www.geosolutionsgroup.com/) [geostore](https://github.com/geosolutions-it/geostore)
 * [Google](https://about.google/)
+* [GrantForge](https://grantforge.devlive.org/en/)
 * [Hewlett Packard Enterprise](https://www.hpe.com/us/en/home.html)
 * [Huawei](https://www.huawei.com/) futurewei alcor onebox
 * [Hulu](https://www.hulu.com/)
